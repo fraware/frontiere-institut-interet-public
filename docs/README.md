@@ -26,6 +26,8 @@ Le dépôt conserve les données nécessaires aux [contrôles des chronologies](
 
 Pour les délibérations, le [relevé du 14 octobre](../donnees/archives/deliberations_2026_10_14.json) contient onze lignes. La révision [8b4c6b0](https://github.com/fraware/frontiere-institut-interet-public/tree/8b4c6b0b3ea8a9f42c3383052bcbf7c6baae73b6/institutionnel/deliberations_publiques) en contient douze. Les onze identifiants initiaux ont conservé la même empreinte de ligne. Pour sept d’entre eux, l’empreinte du fichier complet a changé. La comparaison porte sur les métadonnées enregistrées. La lecture des actes originaux reste distincte.
 
+Le [registre des relevés d’octobre et novembre 2026](../donnees/archives/README.md) permet de retrouver les versions intermédiaires des catalogues et des fichiers de collecte.
+
 Certaines études historiques s’appuient sur des fichiers temporaires de GitHub Actions. Au 20 décembre 2026, six exécutions ne présentent plus de fichiers téléchargeables dans leur inventaire.
 
 | Étude | Exécutions sources |

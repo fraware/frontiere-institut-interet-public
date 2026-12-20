@@ -1,0 +1,142 @@
+[
+  {
+    "source": "dgfip",
+    "titre": "Marchés de la direction générale des finances publiques",
+    "date_revision": "2026-10-14",
+    "revision": "0b00bd94c90f1707463b32db4251479d04b81e70",
+    "parent": "2d21d2630b0387674c096681c1abb01dd7cafd6f",
+    "arbre": "c484495553f9ecf8f421a72a81e29ab45bec080e",
+    "fichiers_modifies": 1,
+    "portee": "Le relevé XML cumule 50 fichiers. Les identités de marché doivent être rapprochées avant de recalculer le bilan commun."
+  },
+  {
+    "source": "referentiel",
+    "titre": "Annuaire et géographie administrative",
+    "date_revision": "2026-10-15",
+    "revision": "7090ab02468563ecbf1ac7df750a0a969dbc7cd6",
+    "parent": "22d03a033805c96a13ff15fdc019aa250cb9c0fe",
+    "arbre": "ad69211f25bcec5af9feddc0dce12cb07d328f2c",
+    "fichiers_modifies": 160,
+    "portee": "Les relations administratives dépendent du millésime des territoires et de l’annuaire. Utiliser les trois manifestes de cette révision ensemble."
+  },
+  {
+    "source": "sonde",
+    "titre": "Échantillon des attributions au format JSON",
+    "date_revision": "2026-10-17",
+    "revision": "85db615f1186730aeb879b168a42d010845bd4e8",
+    "parent": "0195a7688075e5d6e136a559feb41298a3bfc417",
+    "arbre": "6944ef2867614078a46fd021d924f3c2ab5e809e",
+    "fichiers_modifies": 1,
+    "portee": "Le relevé porte sur un fichier de l’Agence pour l’informatique financière de l’État. Il ne couvre pas le mois entier."
+  },
+  {
+    "source": "surveillance",
+    "titre": "Publications institutionnelles",
+    "date_revision": "2026-10-18",
+    "revision": "b988f5dd03665c30eaa165f9c8707b3134ab71f5",
+    "parent": "498f54e577423cc0f8b6d36114024389b81aed47",
+    "arbre": "342a704961eec9f84efa00c1c5248b41c0116fa0",
+    "fichiers_modifies": 2,
+    "portee": "Les 11 alertes sur les 15 sources suivies sont des signaux de vérification. Le changement d’une empreinte doit être interprété à partir des deux versions du document."
+  },
+  {
+    "source": "programmes",
+    "titre": "Publications de l’Agence nationale de la recherche",
+    "date_revision": "2026-10-18",
+    "revision": "0d3df68463b8af77ad694289f3df294327e9c52f",
+    "parent": "498f54e577423cc0f8b6d36114024389b81aed47",
+    "arbre": "4ef39d347e0c6d70935a08222ee2d80f64053b5e",
+    "fichiers_modifies": 1,
+    "portee": "Six points de consultation. Une révision de texte laisse ouverte la date de financement."
+  },
+  {
+    "source": "besoins",
+    "titre": "Avis de marchés et offres d’emploi",
+    "date_revision": "2026-10-19",
+    "revision": "6c5ed1a7d3d64bef5ab0380dd95a436d75daadd3",
+    "parent": "02f551fa42a57ea1ef9c37280932fcee79f3fec4",
+    "arbre": "a2d57779989b9a5166d6738db5ffd1ea540de01a",
+    "fichiers_modifies": 194,
+    "portee": "Le lot contient un état à 6 331 avis. L’index de référence à 6 297 avis repose sur une autre version. Comparer les identifiants avant toute interprétation de l’écart."
+  },
+  {
+    "source": "canaux",
+    "titre": "Canaux de publication",
+    "date_revision": "2026-10-19",
+    "revision": "2ab179780473ebd7ce06f1b2bf356c4f3921bd46",
+    "parent": "287c01c6bb7e81658b8d5df70bdc0b78e350bb21",
+    "arbre": "b164c0a9cea93577ee8390aa4fbed4b770193a0e",
+    "fichiers_modifies": 2,
+    "portee": "L’inventaire contient 601 entrées d’éditeurs. Cette unité diffère du nombre d’organismes distincts."
+  },
+  {
+    "source": "flux",
+    "titre": "Flux d’actualité",
+    "date_revision": "2026-10-19",
+    "revision": "63c413798d90f177180b25e92df18844f1fc3ad3",
+    "parent": "287c01c6bb7e81658b8d5df70bdc0b78e350bb21",
+    "arbre": "8d2d6204ddaf66d558eb88d7e23e0e11a7ee22ea",
+    "fichiers_modifies": 2,
+    "portee": "Le registre contient 330 observations, y compris des contenus révisés. Plusieurs observations peuvent renvoyer au même événement."
+  },
+  {
+    "source": "dmtg",
+    "titre": "Statistiques successorales",
+    "date_revision": "2026-10-20",
+    "revision": "7558038d3c1278a8af7d3349c21313dd028f2253",
+    "parent": "5d7af54ea1a705a65f3b7fda4880245d7a4352ba",
+    "arbre": "a54a8b9bcfcfa8bfbc8b5b0fedcf9c7bae1acaf7",
+    "fichiers_modifies": 1,
+    "portee": "Cinq ressources suivies. La modification d’une page de publication ne date pas la réalisation d’un traitement statistique."
+  },
+  {
+    "source": "sources",
+    "titre": "Catalogue national des données publiques",
+    "date_revision": "2026-10-21",
+    "revision": "57951b85caacfc8bae35ad978b275878fceffb2d",
+    "parent": "54e024d48eba8209fbac64b617d188db2bc5792c",
+    "arbre": "be6422245295eb0fa3e6b759ec084ea983520a83",
+    "fichiers_modifies": 18,
+    "portee": "Une requête a dépassé le délai imparti. La comparaison de couverture doit tenir compte de cette lacune."
+  },
+  {
+    "source": "beauamp",
+    "titre": "Marchés enrichis BeauAMP",
+    "date_revision": "2026-10-21",
+    "revision": "a99613e5851967e0dd87dcec65b0108cf9813d46",
+    "parent": "54e024d48eba8209fbac64b617d188db2bc5792c",
+    "arbre": "1f56a068acc5b4bbc20f8afb522fbadc2e796ad1",
+    "fichiers_modifies": 3,
+    "portee": "Le fichier du 20 octobre comporte 151 lignes pour 62 identifiants d’avis d’attribution. Les tailles et empreintes des 46 fichiers concordent avec le manifeste du lot."
+  },
+  {
+    "source": "decp",
+    "titre": "Inventaire de la commande publique",
+    "date_revision": "2026-10-21",
+    "revision": "3e8969cacb75d0bf36544ef50a6f3eab581be164",
+    "parent": "54e024d48eba8209fbac64b617d188db2bc5792c",
+    "arbre": "61f9941c361a6f0020ea63c7bb7a13d0f864fe05",
+    "fichiers_modifies": 1,
+    "portee": "Trois catalogues recensés. Le relevé porte sur les métadonnées des ressources."
+  },
+  {
+    "source": "deliberations",
+    "titre": "Délibérations locales",
+    "date_revision": "2026-10-23",
+    "revision": "c4aa41af5a22c515984205074d7bf1d19dfdce1a",
+    "parent": "54e024d48eba8209fbac64b617d188db2bc5792c",
+    "arbre": "0f39ee7f452ebf5004975885eb130598d1be0d2d",
+    "fichiers_modifies": 1,
+    "portee": "Six des neuf fichiers examinés lors de ce passage ont été téléchargés. Trois schémas ont été refusés. Le registre conserve douze pistes."
+  },
+  {
+    "source": "pieces",
+    "titre": "Documents municipaux",
+    "date_revision": "2026-11-01",
+    "revision": "87d38f082eed9385d7f2a58efbe90f9fda6119ab",
+    "parent": "25c5df5af565f751a2641333be2133609db2e83d",
+    "arbre": "2967df27ddf5989a3c712f0fd17cd81364bf36b7",
+    "fichiers_modifies": 1,
+    "portee": "Les trois empreintes restent identiques. Seule la date du contrôle change."
+  }
+]

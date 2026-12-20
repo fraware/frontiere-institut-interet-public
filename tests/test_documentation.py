@@ -6,7 +6,7 @@ RACINE = Path(__file__).resolve().parents[1]
 
 DOCUMENTS = [
     RACINE / "README.md",
-    *(RACINE / "donnees").glob("*.md"),
+    *(RACINE / "donnees").rglob("*.md"),
     RACINE / "institutionnel/README.md",
     RACINE / "CONTRIBUTING.md",
     RACINE / "CHANGELOG.md",
