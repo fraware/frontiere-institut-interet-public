@@ -28,7 +28,8 @@ if python scripts/suivre_avis_lies_independants_boamp.py "${liens[@]}" --sortie 
 else
   statut=1
 fi
-etat=institutionnel/decp/etat_ressources.json
+etat="$out/catalogue.json"
+python -m scripts.inventorier_reprise_decp > "$etat"
 if python scripts/balayer_fichiers_consolides_decp.py --chaines "$chaines" \
    --etat "$etat" --sortie "$out/trois-mois"; then
   python scripts/balayer_fichiers_consolides_decp.py --chaines "$chaines" \

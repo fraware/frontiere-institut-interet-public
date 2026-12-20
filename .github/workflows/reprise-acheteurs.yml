@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/reprise-acheteurs.yml"
       - "scripts/verifier_reprise_acheteurs.py"
+      - "scripts/inventorier_reprise_decp.py"
       - "scripts/reprendre_acheteurs.sh"
 
 permissions:
