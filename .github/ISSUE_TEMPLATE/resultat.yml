@@ -1,0 +1,30 @@
+name: Correction scientifique
+description: Contester une date, un rapprochement, une mesure ou une interprétation.
+title: "[Résultat] "
+body:
+  - type: markdown
+    attributes:
+      value: "Utilisez uniquement des références publiques. Pour une faille de sécurité, suivez la politique de sécurité du dépôt."
+  - type: input
+    id: reference
+    attributes:
+      label: Étude, version et identifiant précis
+      placeholder: "v0.6.0, citations.csv, JORFTEXT000055241874"
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: Quelle affirmation ou mesure est en cause ?
+    validations:
+      required: true
+  - type: textarea
+    id: preuve
+    attributes:
+      label: Source publique, passage ou calcul reproductible
+    validations:
+      required: true
+  - type: textarea
+    id: effet
+    attributes:
+      label: Correction proposée et conséquences sur les conclusions

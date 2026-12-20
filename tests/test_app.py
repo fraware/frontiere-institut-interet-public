@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 
+from app import __version__
 from app.database import Base, SessionLocal, engine
 from app.main import app
 from app.models import AuditEvent, BenchmarkCase, BenchmarkPrediction, CapabilityQuery, Episode, EpisodeResult, KnowledgeItem, NeedVersion, Organization, ReuseEvent, RouteAssessment, SearchRun
@@ -25,7 +26,7 @@ def test_health():
         r = client.get("/health")
         assert r.status_code == 200
         assert r.json()["status"] == "ok"
-        assert r.json()["version"] == "0.5.4"
+        assert r.json()["version"] == __version__
 
 
 def test_create_episode_and_public_search():

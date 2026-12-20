@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from .preregistration_integrity import verifier_preenregistrements
+from . import __version__
 from .config import settings
 from .database import Base, engine, get_db
 from .models import (
@@ -65,7 +66,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title=settings.app_name, version="0.5.4", lifespan=lifespan)
+app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
@@ -189,7 +190,7 @@ def _interventions_existantes(db: Session, ep: Episode) -> list[str]:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "service": "frontiere-institut-interet-public", "version": "0.5.4"}
+    return {"status": "ok", "service": "frontiere-institut-interet-public", "version": __version__}
 
 
 @app.get("/api/v1/metrics")

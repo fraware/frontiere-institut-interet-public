@@ -2,7 +2,20 @@
 
 Ce fichier résume les principales étapes publiques du projet. Les détails complets restent disponibles dans l’historique Git.
 
-## Non publié
+## [0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0) · 20 décembre 2026
+
+### Avis scientifiques et décisions publiques
+
+- [Étude de 1 536 actes du Journal officiel](docs/DELAIS_AVIS_JORF.md) avec plan d’analyse daté, six tables et calcul des bornes en présence de dates manquantes.
+- [Comparaison de 17 avis de la HAS](docs/AVIS_ET_DECISIONS.md) et [analyse de onze délibérations locales](docs/DELIBERATIONS_LOCALES.md).
+- [Dix chronologies documentées](docs/CHRONOLOGIES.md), avec contrôle des références et de la filiation des observations.
+
+### Distribution et réutilisation
+
+- Paquet de reproduction du Journal officiel exécutable hors ligne, bilan de référence et empreintes SHA-256.
+- Séparation des versions du projet (`vX.Y.Z`) et des archives mensuelles de marchés publics (`archives-boamp-AAAA-MM`).
+- [Apache-2.0 pour le code original et CC BY 4.0 pour les textes originaux](REUTILISATION.md). Les données suivent leurs conditions propres.
+
 
 ### Clarté documentaire
 

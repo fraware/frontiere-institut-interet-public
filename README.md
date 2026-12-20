@@ -1,38 +1,69 @@
 # Frontière
 
-Institut pour l’intérêt public
+**Comment une administration mobilise-t-elle une expertise scientifique ou technique, et quand commence-t-elle à s’en servir ?**
 
-**Combien de temps faut-il à une administration pour retrouver une compétence dont elle a besoin ?**
+Frontière est un projet de recherche de l’Institut pour l’intérêt public. Nous rapprochons les demandes, les avis, les décisions et les traces d’usage pour établir ce que les documents publics permettent de dater.
 
-En avril 2025, le directeur général de France compétences explique au Sénat que son équipe a perdu la maîtrise du langage R pour analyser les comptes des opérateurs de compétences. La difficulté remonte à octobre 2024. Le [rapport parlementaire de juillet](https://www.senat.fr/rap/r24-807-1/r24-807-121.html) reprend son témoignage. Jusqu’à quelle date sait-on que la difficulté persiste ? Avril, date de l’audition. La date de rétablissement de cette compétence en interne reste inconnue.
+[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-institut-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
-Frontière étudie le parcours d’un besoin public, de son expression à la première contribution utile. Les [dix chronologies commentées](docs/CHRONOLOGIES.md) permettent d’examiner chaque événement, de retrouver sa source et de discuter ce qu’elle établit.
+## De la demande à la décision
 
-[Lire l’étude sur les délais](docs/DELAIS_ET_PREUVES.md) · [Comparer les voies de mobilisation](docs/COMPARER_LES_VOIES.md)
+Dans un dossier sur la prise en charge de la douleur chronique, la demande parvient à la Haute Autorité de santé le 12 mars 2024. Le collège rend son avis 786 jours plus tard. Il s’écoule encore 207 jours avant l’arrêté. Quand le service a-t-il commencé à utiliser cet avis ? Pour le savoir, il faudrait retrouver une version datée du projet qui en reprend une recommandation.
 
-[Que mesure le délai qui sépare un avis d’un acte public ?](docs/DELAIS_AVIS_JORF.md) · 1 536 actes, six organismes recherchés et les limites de la comparaison.
+**[Lire l’étude sur les délais au Journal officiel](docs/DELAIS_AVIS_JORF.md)**
 
-[Quand la publication inverse l’ordre d’un avis et d’une décision](docs/AVIS_ET_DECISIONS.md) · 17 avis de la Haute Autorité de santé et quatre arrêtés rapprochés.
+Du 16 novembre au 13 décembre 2026, nous avons examiné les 1 536 décrets et arrêtés des 24 numéros du fonds diffusé par la DILA. La recherche porte sur six organismes.
+
+| Observation | Résultat |
+| --- | ---: |
+| Actes citant au moins un avis repéré | 91 |
+| Couples acte-organisme | 92 |
+| Couples entièrement datés | 64 |
+| Délai médian du dernier avis à l’acte sur ces 64 couples | 178,5 jours |
+| Bornes de la médiane en tenant compte des 28 couples incomplets | 79 à 210 jours |
+
+Ces durées décrivent les actes publiés pendant la période. Les 28 dates incomplètes concernent toutes la commission de la transparence. La détection des avis attend une relecture humaine indépendante.
+
+[Plan d’analyse](donnees/jorf/PROTOCOLE.md) · [Tables et provenance](donnees/jorf/README.md) · [Calculs](scripts/mesurer_visas.py) · [Signaler une correction](https://github.com/fraware/frontiere-institut-interet-public/issues/new?template=resultat.yml)
+
+## Reproduire les résultats
+
+Avec Python 3.11 ou 3.12, télécharger [frontiere-jorf-0.6.0.zip](https://github.com/fraware/frontiere-institut-interet-public/releases/download/v0.6.0/frontiere-jorf-0.6.0.zip) et exécuter directement l’archive. Le calcul utilise uniquement la bibliothèque standard. Le fichier contient aussi les six tables, le protocole et le résultat de référence.
+
+```bash
+python frontiere-jorf-0.6.0.zip > bilan.json
+```
+
+Depuis la racine du dépôt, la commande équivalente est `python -m scripts.mesurer_visas`. Pour contrôler l’extraction depuis les pièces XML, suivre la [procédure complète](donnees/jorf/README.md).
 
 ## Explorer les travaux
 
-[Recherche](docs/INDEX.md#recherche) · [Méthodes](docs/INDEX.md#méthodes) · [Résultats](docs/INDEX.md#résultats) · [Données](docs/INDEX.md#données) · [Logiciel](docs/INDEX.md#logiciel) · [Reproduction](docs/INDEX.md#reproduction)
-
-| Question | Point de départ |
+| Question | Étude ou ressource |
 | --- | --- |
-| Que révèle une délibération sur l’usage d’un outil ? | [Onze délibérations locales](docs/DELIBERATIONS_LOCALES.md) |
-| Quel délai mesurer pour un recrutement ou un avis scientifique ? | [Quatre cas et règles de calcul](docs/EXECUTION_TERRAIN_V1.md) |
-| Comment distinguer une intention d’une action réalisée ? | [Rectification sur la sûreté nucléaire](donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md) |
-| Comment repérer un besoin dans les marchés publics ? | [Six études de cas](docs/SIX_CAS_PILOTES_BOAMP_2026-10.md) |
-| Quelle source consulter pour cette enquête ? | [Répertoire thématique des sources publiques](docs/SOURCES.md) |
+| À quelle date une compétence cesse-t-elle de manquer ? | [Dix chronologies et leurs sources](docs/CHRONOLOGIES.md) |
+| Quels délais comparer selon la voie choisie ? | [Mesure des délais](docs/DELAIS_ET_PREUVES.md) et [voies de mobilisation](docs/COMPARER_LES_VOIES.md) |
+| Quel effet produit une mise en ligne tardive ? | [Dix-sept avis de la Haute Autorité de santé](docs/AVIS_ET_DECISIONS.md) |
+| Comment établir l’usage d’un outil ? | [Onze délibérations locales](docs/DELIBERATIONS_LOCALES.md) |
+| Comment repérer un besoin dans un marché public ? | [Six études de cas](docs/SIX_CAS_PILOTES_BOAMP_2026-10.md) |
 | Où chercher une compétence publique ? | [Référentiel institutionnel](institutionnel/README.md) et [méthode de recherche](docs/RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md) |
-| Comment évaluer la méthode ? | [Protocole de comparaison](docs/EVALUATION_TECHNIQUE_V0.5.md) et [jeu réservé](evaluation/README.md) |
 
-## Portée des observations
+[Guide de lecture](docs/README.md) · [Méthodes](docs/INDEX.md#méthodes) · [Résultats](docs/INDEX.md#résultats) · [Logiciel](docs/INDEX.md#logiciel) · [Sources](docs/SOURCES.md)
 
-Le [corpus du 8 octobre 2026](donnees/README.md) rassemble 50 signaux sélectionnés pour l’étude. Les 10 chronologies regroupent 45 événements. Les dates ont une précision variable, du jour à l’intervalle de plusieurs années. Chaque événement dispose d’une première lecture documentaire. La [relecture indépendante](evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md) constitue une étape distincte.
+<details>
+<summary>Vérifier les 45 événements des dix chronologies</summary>
 
-Ces cas éclairent des situations particulières. Leur sélection exclut une estimation de la fréquence des difficultés dans l’administration française. La supériorité de Frontière sur les pratiques habituelles reste à établir.
+Le [corpus historique](donnees/README.md) rassemble 50 signaux sélectionnés. Les dix chronologies décrivent des situations particulières. Leur sélection exclut une estimation de la fréquence des difficultés dans l’administration française. Chaque événement dispose d’une première lecture documentaire. La [relecture indépendante](evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md) constitue une étape distincte.
+
+```bash
+python scripts/verifier_corpus_public.py
+python scripts/verifier_passages_sources.py
+python scripts/auditer_filiation_chronologies.py
+python scripts/publier_chronologies.py --verifier
+```
+
+Les contrôles vérifient les références, les localisations des passages, les changements de version et la concordance du document avec les données. Voir un [exemple de rectification](donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md).
+
+</details>
 
 <details>
 <summary>Couverture de l’annuaire administratif et du référentiel géographique</summary>
@@ -55,25 +86,12 @@ Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couvertu
 
 </details>
 
-## Reproduire les contrôles
-
-Depuis la racine du dépôt, avec Python 3.11 ou 3.12 et sa bibliothèque standard.
-
-```bash
-python scripts/verifier_corpus_public.py
-python scripts/verifier_passages_sources.py
-python scripts/auditer_filiation_chronologies.py
-python scripts/publier_chronologies.py --verifier
-```
-
-Le premier contrôle examine les sources inscrites directement dans les chronologies. Le deuxième consulte les fiches séparées qui localisent les passages. Les deux derniers vérifient les changements de version et la concordance du document publié avec les données. La lecture des pièces originales relève de l’examen documentaire.
-
 ## Essayer l’application en local
 
 Le prototype traite des données de démonstration. En l’absence d’authentification, réserver son usage à la machine locale et aux données publiques ou fictives. Consulter les [précautions de sécurité](SECURITE.md).
 
 ```bash
-git clone https://github.com/fraware/frontiere-institut-interet-public.git
+git clone --depth 1 --branch v0.6.0 https://github.com/fraware/frontiere-institut-interet-public.git
 cd frontiere-institut-interet-public
 python -m venv .venv
 source .venv/bin/activate
@@ -85,8 +103,10 @@ python -m uvicorn app.main:app --host 127.0.0.1
 
 Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activate.ps1`. Ouvrir [l’application locale](http://127.0.0.1:8000).
 
-## Documentation et citation
+## Citer et réutiliser
 
-Consulter le [guide de lecture](docs/README.md), les [instructions de reproduction](docs/REPRODUCTIBILITE.md) et les [règles de contribution](CONTRIBUTING.md). Pour signaler une erreur, indiquer l’événement concerné, la pièce et le passage qui motive la correction.
+Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, Institut pour l’intérêt public, [version 0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
 
-Pour citer le logiciel, utiliser les [métadonnées de citation](CITATION.cff). Pour citer un résultat, préciser également la révision Git, le fichier et l’identifiant de l’événement. Le dépôt ne déclare aucune licence ouverte.
+Le code original est sous [Apache-2.0](LICENSE) et les textes originaux sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Les données et contenus tiers ont des [conditions de réutilisation distinctes](REUTILISATION.md).
+
+[Contribuer](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Vérifications automatiques](https://github.com/fraware/frontiere-institut-interet-public/actions/workflows/ci.yml) · [Sécurité](SECURITE.md)

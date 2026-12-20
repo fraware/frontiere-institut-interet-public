@@ -106,3 +106,9 @@ Une relecture porte séparément sur :
 - clarté documentaire.
 
 Une demande de fusion peut être techniquement correcte et rester insuffisante sur l’un de ces autres critères.
+
+## Droits et corrections scientifiques
+
+Préciser quels éléments sont originaux et signaler toute reprise d’un tiers. Le code original suit Apache-2.0 et les textes originaux CC BY 4.0. Pour les données, joindre la fiche du producteur, la date d’extraction et les conditions applicables. Voir les [périmètres des licences](REUTILISATION.md).
+
+Pour [contester un résultat](https://github.com/fraware/frontiere-institut-interet-public/issues/new?template=resultat.yml), indiquer la version étudiée, l’identifiant concerné, la pièce publique ou le calcul et la conséquence attendue. Une correction qui change un dénominateur, une durée ou une conclusion mérite une entrée dans l’[historique](CHANGELOG.md).

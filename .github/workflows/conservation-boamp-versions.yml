@@ -179,7 +179,7 @@ jobs:
           done
           python scripts/exporter_archive_boamp.py verifier \
             --paquet "$COPIE/archives-boamp.zip"
-          gh release edit "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh release edit "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
           gh release view "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" \
             --json isDraft --jq '.isDraft' | grep -x false
           echo "Instantané mensuel publié après vérification du téléchargement."

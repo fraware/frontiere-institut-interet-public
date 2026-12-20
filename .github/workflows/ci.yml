@@ -446,3 +446,76 @@ jobs:
           done
           docker logs frontiere-test
           exit 1
+
+  publication:
+    name: Publication de la version
+    needs: [tests, recrutements_integraux, commande_publique_integrale, index_public, navigateur, conteneur]
+    if: >-
+      github.repository == 'fraware/frontiere-institut-interet-public' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      startsWith(github.event.head_commit.message, 'Publier Frontière v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Vérifier la demande et construire le paquet autonome
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(python -c 'from scripts.distribuer_jorf import VERSION; print(VERSION)')
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git log -1 --format=%s)" = "Publier Frontière v$VERSION"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          python -m scripts.distribuer_jorf "$RUNNER_TEMP/edition"
+          python -m scripts.mesurer_visas | cmp - "$RUNNER_TEMP/edition/bilan.json"
+      - name: Vérifier les fichiers distants avant diffusion
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          paquet="frontiere-jorf-$VERSION.zip"
+          base="https://github.com/$GITHUB_REPOSITORY/blob/$tag"
+          cd "$RUNNER_TEMP/edition"
+          export GH_REPO="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          cat > ../notice.md <<EOF
+          [Lire l’étude sur les délais au Journal officiel]($base/docs/DELAIS_AVIS_JORF.md) · [Historique]($base/CHANGELOG.md)
+
+          Le paquet de reproduction contient les six tables de l’étude, le protocole, l’article, les programmes et le bilan de référence. Les archives mensuelles BOAMP sont diffusées séparément.
+
+          Télécharger **$paquet** et exécuter avec Python 3.11 ou 3.12, hors ligne.
+
+          ~~~sh
+          python $paquet > resultat.json
+          ~~~
+
+          Comparer la sortie à **bilan.json**. Le fichier **SHA256SUMS.txt** fournit les empreintes des deux téléchargements. Les archives de code source générées par GitHub contiennent le dépôt complet.
+
+          [Conditions de réutilisation]($base/REUTILISATION.md) · [Citation]($base/CITATION.cff)
+          EOF
+          if gh release view "$tag" --json isDraft,targetCommitish > ../etat.json; then
+            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' ../etat.json
+          else
+            test -z "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
+            gh release create "$tag" "$paquet" bilan.json SHA256SUMS.txt \
+              --target "$GITHUB_SHA" --draft --title "Frontière $VERSION · Avis scientifiques et décisions publiques" \
+              --notes-file ../notice.md
+          fi
+          gh release download "$tag" --dir ../copie
+          (cd ../copie && sha256sum --check SHA256SUMS.txt)
+          for f in "$paquet" bilan.json SHA256SUMS.txt; do cmp "$f" "../copie/$f"; done
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$tag" --draft=false --latest
+          fi
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false

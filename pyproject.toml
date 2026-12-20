@@ -1,11 +1,14 @@
 [build-system]
-requires = ["setuptools>=70", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "frontiere-institut-interet-public"
-version = "0.5.4"
-description = "Prototype opératoire pour l'étude de la mobilisation des capacités scientifiques et techniques pour l'action publique."
+version = "0.6.0"
+description = "Frontière étudie la mobilisation de l’expertise scientifique et technique dans l’action publique."
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["action-publique", "expertise-scientifique", "journal-officiel", "france", "reproductibilite"]
 readme = "README.md"
 requires-python = ">=3.11"
 classifiers = [
@@ -29,6 +32,9 @@ dev = ["pytest>=8,<10", "httpx2>=2,<3", "alembic>=1.13,<2"]
 
 [project.urls]
 Repository = "https://github.com/fraware/frontiere-institut-interet-public"
+Homepage = "https://frontiere-observatoire-public.onrender.com"
+Issues = "https://github.com/fraware/frontiere-institut-interet-public/issues"
+Changelog = "https://github.com/fraware/frontiere-institut-interet-public/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/fraware/frontiere-institut-interet-public/tree/main/docs"
 
 [tool.pytest.ini_options]
@@ -38,3 +44,6 @@ addopts = "-q"
 [tool.setuptools.packages.find]
 include = ["app*"]
 exclude = ["tests*", "donnees*", "evaluation*", "scripts*", "docs*"]
+
+[tool.setuptools.package-data]
+app = ["templates/*.html", "static/*.css"]
