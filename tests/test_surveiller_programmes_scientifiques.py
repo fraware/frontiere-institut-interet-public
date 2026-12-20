@@ -314,3 +314,31 @@ def test_autre_acces_communique_limite_au_texte_historique(identique):
     assert bilan["succes"] == int(identique)
     assert bilan["controles"][0]["code_http_initial"] == 404
     assert len(bilan["controles"][0]["autres_acces"]) == (1 if identique else 3)
+
+
+@pytest.mark.parametrize("date, succes", [("29/06/2026", 1), ("30/06/2026", 0)])
+def test_autre_acces_date_et_provenance(date, succes):
+    from urllib.error import HTTPError
+
+    s = source("anr_saps_resultats_2026")
+    s.update(url="https://anr.fr/actus/details/news/communique-test/",
+             nature_document="communique_selection")
+    initial, _ = collecter([s], {"version": 1, "observations": []}, MAINTENANT,
+                           acquerir=lambda _: (TEXTE, "text/html"))
+
+    def lecture(item):
+        if item["url"] == s["url"]:
+            raise HTTPError(item["url"], 404, "absent", {}, None)
+        return (f"<article>{date} 22 lauréats pour co-construire les politiques publiques "
+                "par l’expertise scientifique SAPS - CPPE 2026 coopération entre équipes "
+                "de recherche et administrations</article>").encode(), "text/html"
+
+    courant, bilan = collecter([s], initial, MAINTENANT, acquerir=lecture)
+    assert bilan["succes"] == succes
+    if succes:
+        assert bilan["controles"][0]["etat"] == "modification_a_requalifier"
+        changement = courant["observations"][0]["historique"][-1]
+        assert changement["empreinte_avant"] == initial["observations"][0]["empreinte"]
+        assert changement["adresse_consultee"] == bilan["controles"][0]["autres_acces"][0]["url"]
+    else:
+        assert courant == initial

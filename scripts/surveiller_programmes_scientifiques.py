@@ -224,7 +224,7 @@ def verifier_etat(document: object) -> dict[str, dict]:
 
 
 def retrouver_communique(source, precedent, acquerir, essais):
-    """Accepter un autre accès ANR uniquement à contenu éditorial identique."""
+    """Rattacher un accès ANR par empreinte ou par titre, date et objet éditorial."""
     origine = "https://anr.fr/actus/details/news/"
     if (source["id"] != "anr_saps_resultats_2026" or not precedent
             or source["url"] != precedent["url"] or source["format"] != "html"
@@ -243,6 +243,19 @@ def retrouver_communique(source, precedent, acquerir, essais):
             contenu, media = acquerir({**source, "url": url})
             if empreinte_document(contenu, "html") == precedent["empreinte"]:
                 essai["etat"] = "identique"
+                return contenu, media
+            page = TextePage()
+            page.feed(contenu.decode("utf-8-sig"))
+            texte = " ".join(re.findall(r"[^\W_]+", page.texte_utile().casefold()))
+            indices = {
+                "titre": "22 lauréats pour co construire les politiques publiques par l expertise scientifique",
+                "date": "29 06 2026",
+                "programme": "saps cppe 2026",
+                "objet": "coopération entre équipes de recherche et administrations",
+            }
+            essai["indices"] = {k: v in texte for k, v in indices.items()}
+            if all(essai["indices"].values()):
+                essai["etat"] = "version_a_requalifier"
                 return contenu, media
             essai["etat"] = "contenu_distinct"
         except HTTPError as erreur:
@@ -320,6 +333,8 @@ def collecter(
                     "empreinte_avant": precedente["empreinte"],
                     "empreinte_apres": digest,
                 })
+                if essais:
+                    historique[-1]["adresse_consultee"] = essais[-1]["url"]
                 courant[identifiant] = {
                     **precedente,
                     "empreinte": digest,
@@ -372,7 +387,7 @@ def resume(bilan: dict) -> str:
     ]
     for item in bilan["controles"]:
         etat = item["etat"]
-        if item.get("autres_acces") and etat == "identique":
+        if item.get("autres_acces") and etat != "echec_observation":
             etat += " par un autre accès ANR (adresse initiale HTTP 404)"
         if "code_http" in item:
             etat += f" (HTTP {item['code_http']})"
