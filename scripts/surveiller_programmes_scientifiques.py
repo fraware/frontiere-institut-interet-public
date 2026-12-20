@@ -223,6 +223,39 @@ def verifier_etat(document: object) -> dict[str, dict]:
     return valeurs
 
 
+def retrouver_communique(source, precedent, acquerir, essais):
+    """Accepter un autre accès ANR uniquement à contenu éditorial identique."""
+    origine = "https://anr.fr/actus/details/news/"
+    if (source["id"] != "anr_saps_resultats_2026" or not precedent
+            or source["url"] != precedent["url"] or source["format"] != "html"
+            or not source["url"].startswith(origine)):
+        return None
+    chemin = source["url"][len(origine):]
+    if not re.fullmatch(r"[a-z0-9-]+/", chemin):
+        return None
+    for base in ("https://anr.fr/fr/actus/details/news/",
+                 "https://anr.fr/fr/actualites-de-lanr/details/news/",
+                 "https://www.anr.fr/actus/details/news/"):
+        url = adresse_autorisee(base + chemin)
+        essai = {"url": url}
+        essais.append(essai)
+        try:
+            contenu, media = acquerir({**source, "url": url})
+            if empreinte_document(contenu, "html") == precedent["empreinte"]:
+                essai["etat"] = "identique"
+                return contenu, media
+            essai["etat"] = "contenu_distinct"
+        except HTTPError as erreur:
+            essai["code_http"] = erreur.code
+            erreur.close()
+            if erreur.code != 404 or (erreur.headers and erreur.headers.get("Retry-After")):
+                break
+        except (OSError, ValueError) as erreur:
+            essai["cause"] = type(erreur).__name__
+            break
+    return None
+
+
 def collecter(
     sources: list[dict], precedent: dict, moment: datetime,
     *, acquerir: Callable[[dict], tuple[bytes, str]] = obtenir,
@@ -239,6 +272,7 @@ def collecter(
     horodatage = moment.astimezone(timezone.utc).isoformat(timespec="seconds")
     for source in sources:
         identifiant = source["id"]
+        essais = []
         try:
             try:
                 contenu, media = acquerir(source)
@@ -246,11 +280,20 @@ def collecter(
                 # Une seule reprise pour les pannes temporaires du serveur.
                 # Respecter les consignes explicites de temporisation du producteur.
                 delai = erreur.headers.get("Retry-After") if erreur.headers else None
-                if erreur.code not in {502, 503, 504} or delai is not None:
+                if delai is not None:
                     raise
-                erreur.close()
-                time.sleep(2)
-                contenu, media = acquerir(source)
+                if erreur.code == 404:
+                    remplacement = retrouver_communique(source, ancien.get(identifiant), acquerir, essais)
+                    if remplacement is None:
+                        raise
+                    erreur.close()
+                    contenu, media = remplacement
+                elif erreur.code in {502, 503, 504}:
+                    erreur.close()
+                    time.sleep(2)
+                    contenu, media = acquerir(source)
+                else:
+                    raise
             digest = empreinte_document(contenu, source["format"])
             precedente = ancien.get(identifiant)
             if precedente and precedente.get("url") != source["url"]:
@@ -296,6 +339,9 @@ def collecter(
                 controles[-1]["code_http"] = exc.code
                 exc.close()
             # Le dernier contenu confirmé n'est jamais effacé.
+        if essais:
+            controles[-1]["autres_acces"] = essais
+            controles[-1]["code_http_initial"] = 404
     nouvel_etat = {
         "version": 1,
         "observations": [courant[x] for x in sorted(courant)],
@@ -326,6 +372,8 @@ def resume(bilan: dict) -> str:
     ]
     for item in bilan["controles"]:
         etat = item["etat"]
+        if item.get("autres_acces") and etat == "identique":
+            etat += " par un autre accès ANR (adresse initiale HTTP 404)"
         if "code_http" in item:
             etat += f" (HTTP {item['code_http']})"
         elif "cause" in item:

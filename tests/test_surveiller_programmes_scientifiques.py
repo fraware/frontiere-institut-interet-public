@@ -292,3 +292,25 @@ def test_erreur_http_bornee_et_documentee(monkeypatch, code, entetes, essais):
     assert pauses == [2] * (essais - 1)
     assert bilan["echecs"] == 1
     assert f"HTTP {code}" in resume(bilan)
+
+
+@pytest.mark.parametrize("identique", [True, False])
+def test_autre_acces_communique_limite_au_texte_historique(identique):
+    from urllib.error import HTTPError
+
+    s = source("anr_saps_resultats_2026")
+    s.update(url="https://anr.fr/actus/details/news/communique-test/",
+             nature_document="communique_selection")
+    initial, _ = collecter([s], {"version": 1, "observations": []}, MAINTENANT,
+                           acquerir=lambda _: (TEXTE, "text/html"))
+
+    def lecture(item):
+        if item["url"] == s["url"]:
+            raise HTTPError(item["url"], 404, "absent", {}, None)
+        return (TEXTE if identique else TEXTE.replace(b"officiel", b"modifie")), "text/html"
+
+    courant, bilan = collecter([s], initial, MAINTENANT, acquerir=lecture)
+    assert courant == initial
+    assert bilan["succes"] == int(identique)
+    assert bilan["controles"][0]["code_http_initial"] == 404
+    assert len(bilan["controles"][0]["autres_acces"]) == (1 if identique else 3)
