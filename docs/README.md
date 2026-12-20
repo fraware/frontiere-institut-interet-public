@@ -30,6 +30,8 @@ Pour les délibérations, le [relevé du 14 octobre](../donnees/archives/deliber
 
 Le [registre des relevés d’octobre et novembre 2026](../donnees/archives/README.md) permet de retrouver les versions intermédiaires des catalogues et des fichiers de collecte.
 
+Les [huit traitements sur les marchés publics](REPRODUCTIBILITE.md#rejouer-les-huit-traitements-sur-le-relevé-de-décembre) ont été réexécutés sur un relevé de décembre avec contrôle hors connexion.
+
 Certaines études historiques s’appuient sur des fichiers temporaires de GitHub Actions. Au 20 décembre 2026, six exécutions ne présentent plus de fichiers téléchargeables dans leur inventaire.
 
 | Étude | Exécutions sources |

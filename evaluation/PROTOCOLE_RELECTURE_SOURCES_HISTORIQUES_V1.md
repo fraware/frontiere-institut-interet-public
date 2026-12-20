@@ -12,7 +12,9 @@ Les **45 événements** des dix chronologies actives ne sont pas 45 besoins ind�
 
 Le responsable de l'étude remet le même paquet à deux relecteurs distincts qui ne doivent connaître ni le jugement de l'autre, ni le résultat préliminaire de l'assistant. Chacun déclare une exposition antérieure éventuelle au corpus. Les rôles, conditions de recrutement, déclarations de conflits d'intérêts et attestations de datation sont conservés hors du dépôt.
 
-Le responsable ne fournit aux relecteurs ni les conclusions déjà attribuées aux passages, ni les limitations formulées par l'assistant. Le paquet contient les assertions originales, leur date déclarée, leur précision temporelle et les sources candidates avec l'endroit où chercher.
+Le responsable ne fournit aux relecteurs ni les conclusions déjà attribuées aux passages, ni les limitations formulées par l'assistant. Le paquet contient les assertions de l’édition étudiée, leur date déclarée, leur précision temporelle et les sources candidates avec l'endroit où chercher.
+
+L’édition du 20 décembre 2026 inclut les corrections relatives à France compétences et à l’IGN. Elle présente les affirmations corrigées et les documents à consulter. Les observations critiques et niveaux d’accès sont exclus du dossier des lecteurs. Les quatre dimensions produisent 180 jugements par personne. Le bilan distingue les doubles confirmations des doubles indéterminations. Seuls les jugements de deux personnes distinctes portant sur la même édition sont comparables.
 
 ## Préparation des dossiers
 

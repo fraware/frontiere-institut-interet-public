@@ -169,3 +169,40 @@ Deux constructions locales à partir du même index ont produit des dossiers ide
 Conserver l’index extrait en accès restreint pour reproduire ce relevé après expiration. Pour une nouvelle observation, utiliser le dernier index réussi produit par une mise à jour de la branche principale. Consigner son numéro et les deux empreintes. Transmettre à chaque lecteur uniquement son sous-dossier. Les jugements sont vierges.
 
 Le fichier de contrôle des acheteurs du même relevé porte l’empreinte `67d4a8554adc88c7c6824d4cbb552b7f3943b2f8691933c9b10fc6e3705ea3`. La chaîne historique attend `3626f84ccf9a39ce6d8882f0d5f7463eb6bde860c90a26904a6992f5fed791e3`. Cette divergence interdit la substitution directe. Elle laisse ouverte la question des champs qui ont changé.
+
+## Rejouer les huit traitements sur le relevé de décembre
+
+La [collecte du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50672343081) réunit les entrées et les résultats nécessaires au recalcul dans une archive. Les six [exécutions historiques](README.md#archives-et-reproduction) conservent leurs références d’origine. La collecte de décembre utilise le tirage de l’index 50650078631 et le code de la révision [4892321](https://github.com/fraware/frontiere-institut-interet-public/tree/4892321c90de4c53802326482fa0ce3acf305e94). Les huit anciennes procédures dépendent toujours de fichiers expirés.
+
+| Traitement | Contrôle du nouveau relevé |
+| --- | --- |
+| Vérification des identifiants | 16 identifiants distincts retrouvés dans les réponses administratives |
+| Reconstitution des dossiers | 17 avis, avec les mêmes empreintes de réponse BOAMP que celles du registre publié |
+| Correspondances sur l’acheteur | 2 avis avec un identifiant présent dans le corpus de référence formé des extraits AIFE et DGFiP |
+| Suivi des avis cités | 3 avis retrouvés sur 3 |
+| Inventaire des pièces | 20 avis examinés, 12 adresses distinctes, contenu des pièces hors périmètre |
+| Lecture de trois fichiers mensuels | 85 184 notices de marchés |
+| Seconde lecture hors connexion | 85 184 notices retrouvées |
+| Extension à sept mois | 262 812 observations, 202 092 couples distincts formés du SIRET de l’acheteur et de la référence du marché |
+
+Les deux extraits de référence et les sept fichiers mensuels couvrent des populations différentes. La recherche dans les fichiers mensuels exige à la fois la référence et l’acheteur. Elle retrouve une référence chez un autre acheteur. Aucun contrat commun n’est démontré. Les mois examinés sont août, octobre et décembre 2025, puis février, mars, avril et mai 2026.
+
+### Contrôle hors connexion
+
+Pendant la durée de conservation de 90 jours demandée à GitHub, récupérer l’archive avec un compte autorisé. Conserver une copie privée intégrale. Elle contient des réponses administratives et des éléments de l’échantillon à séparer des dossiers de lecture. L’empreinte SHA-256 du fichier ZIP original est `9c7778c5237c4c24876574513c30dafbad6d6f3aba4c48623af4adeea3664a53`.
+
+```bash
+dossier=$(mktemp -d)
+gh run download 50672343081 --name reprise-acheteurs-50672343081 --dir "$dossier"
+python -m scripts.relire_reprise_acheteurs "$dossier"
+```
+
+Pour une copie déjà extraite, passer le répertoire contenant `SHA256SUMS` à la seconde commande. Prévoir environ 600 Mio de disque pour les données décompressées. Le [programme de relecture](../scripts/relire_reprise_acheteurs.py) vérifie le manifeste et les 39 fichiers, relit les réponses enregistrées, reconstitue les dossiers et recalcule les résultats mensuels et le dédoublonnage. Seuls les horodatages de nouvelle exécution sont exclus des comparaisons de rapports.
+
+### Nouvelle observation
+
+Lancer la [procédure de reconstitution](../.github/workflows/reprise-acheteurs.yml) avec le dernier index disponible de la branche principale. En cas d’expiration de cet index, produire un [nouvel index](../.github/workflows/index-boamp-historique.yml). Le [contrôle préalable](../scripts/verifier_reprise_acheteurs.py) compare les 36 fiches recalculées et les 17 preuves de référence avant les requêtes administratives. Une divergence interrompt la reprise. Le catalogue des fichiers mensuels est relevé de nouveau puis confronté à une deuxième lecture du site officiel. L’inventaire des fichiers produits est conservé même en cas d’arrêt. Vérifier la réussite de l’exécution avant toute utilisation des résultats.
+
+## Suivi du communiqué de sélection de l’ANR
+
+Le [contrôle du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50671862292) a retrouvé les six publications. Pour le communiqué de sélection, l’adresse initiale répondait par une erreur 404. La [page en français](https://anr.fr/fr/actus/details/news/science-avec-et-pour-la-societe-22-laureats-pour-co-construire-les-politiques-publiques-par-lexpe/) présente les quatre éléments attendus, à savoir le titre, la date, le programme et l’objet. Son empreinte éditoriale diffère de celle d’octobre. Le relevé conserve cette distinction et signale une modification à examiner. La liste officielle de sélection fait l’objet d’un contrôle séparé.

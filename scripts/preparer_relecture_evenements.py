@@ -38,6 +38,10 @@ def preparer(registre_path: Path, passages_path: Path, destination: Path) -> dic
     if resultat["evenements_sans_passage_individuel"]:
         raise ValueError("Le paquet exige une pièce candidate par événement.")
     references = {p["identifiant_evenement"]: p for p in passages["entrees"]}
+    edition = depot / "donnees/lecture_chronologies_2026-12-20.json"
+    lectures = json.loads(edition.read_text(encoding="utf-8"))
+    if set(lectures) != set(references):
+        raise ValueError("Édition critique et registre incompatibles.")
     fiches = []
     reponses = []
     for evenement in sorted(registre["evenements"], key=lambda x: x["identifiant_evenement"]):
@@ -48,12 +52,25 @@ def preparer(registre_path: Path, passages_path: Path, destination: Path) -> dic
             p = note.get(nom)
             if p:
                 pieces.append({"id": prefixe, "url": p["url"], "localisation_proposee": p["localisation"]})
+        # Liste explicite des champs admis. Les observations et limites restent privées
+        # pendant la lecture, y compris pour les deux assertions rectifiées.
+        lecture = lectures[identifiant]
+        correction = lecture.get("rectification", {})
+        assertion = correction.get("evenement", evenement["fait_a_verifier"])
+        if "sources" in correction:
+            pieces = [{"id": f"P{i}", "url": p["url"],
+                       "localisation_proposee": p["localisation"]}
+                      for i, p in enumerate(correction["sources"], 1)]
+            assertion += " " + " ".join(p["point_precis_etaye"] for p in correction["sources"])
+        if "adresse" in lecture:
+            pieces.append({"id": f"P{len(pieces)+1}", "url": lecture["adresse"],
+                           "localisation_proposee": "Accès complémentaire"})
         fiches.append({
             "identifiant_evenement": identifiant,
             "id_signal": evenement["id_signal"],
             "date_a_controler": evenement["date_documentee"],
             "precision_temporelle": evenement["precision_temporelle"],
-            "assertion_a_controler": evenement["fait_a_verifier"],
+            "assertion_a_controler": assertion,
             "pieces_candidates": pieces,
         })
         reponses.append({
@@ -87,6 +104,12 @@ def preparer(registre_path: Path, passages_path: Path, destination: Path) -> dic
             "# Relecture indépendante des événements\n\n"
             "Évaluer chaque assertion au moyen des pièces proposées, sans "
             "consulter les jugements de l'autre relecteur.\n\n"
+            "Avant de commencer, signaler séparément au responsable toute lecture antérieure "
+            "du corpus et tout intérêt lié aux organismes étudiés. Indiquer son code "
+            "dans le formulaire et travailler sur une copie. Pour une assertion composée, "
+            "détailler chaque proposition. Réserver OUI au cas où toutes sont étayées, "
+            "NON à une contradiction explicite, INDETERMINE aux preuves incomplètes. "
+            "Préciser la pièce et le passage retenus.\n\n"
             "Pour chaque dimension (pièce retrouvée, fait étayé, date étayée, "
             "précision respectée), remplacer A_VERIFIER par OUI, NON ou "
             "INDETERMINE. Une justification personnelle est obligatoire. "
@@ -100,6 +123,7 @@ def preparer(registre_path: Path, passages_path: Path, destination: Path) -> dic
         )
     manifeste = {
         "version_schema": "preparation-relecture-evenements-v1",
+        "empreinte_sha256_edition": empreinte(edition),
         "empreinte_sha256_registre": empreinte(registre_path),
         "empreinte_sha256_passages": empreinte(passages_path),
         "empreinte_sha256_paquet": sha,

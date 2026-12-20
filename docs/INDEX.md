@@ -12,6 +12,8 @@ Quels obstacles retardent la contribution scientifique ?
 
 ### Questions et hypothèses
 
+- [Quand la publication inverse l’ordre d’un avis et d’une décision](AVIS_ET_DECISIONS.md)
+
 - [Quel délai les documents publics permettent-ils de mesurer ?](DELAIS_ET_PREUVES.md)
 - [Comparer les voies de mobilisation des compétences](COMPARER_LES_VOIES.md)
 

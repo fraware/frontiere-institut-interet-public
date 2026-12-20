@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import unicodedata
 import json
 from pathlib import Path
 
@@ -46,7 +47,9 @@ def consolider(paquet: dict, jeux: list[dict], empreinte_paquet: str) -> dict:
         if jeu.get("empreinte_sha256_paquet") != empreinte_paquet:
             raise ValueError("Les jugements ne portent pas sur le même paquet.")
         code = jeu.get("relecteur_code")
-        if not isinstance(code, str) or not code.strip() or code == "A_RENSEIGNER":
+        if isinstance(code, str):
+            code = unicodedata.normalize("NFKC", code).strip().casefold()
+        if not code or not isinstance(code, str) or code == "a_renseigner":
             raise ValueError("Identifiant du relecteur non renseigné.")
         auteurs.append(code)
         notes = indexer(jeu.get("jugements"), f"jugements de {code}")
@@ -67,6 +70,8 @@ def consolider(paquet: dict, jeux: list[dict], empreinte_paquet: str) -> dict:
         raise ValueError("Les deux relecteurs doivent être distincts.")
     divergences = []
     accords = Counter()
+    doubles_oui = Counter()
+    doubles_indetermines = Counter()
     effectifs = Counter()
     repartition = {auteur: {dimension: Counter() for dimension in DIMENSIONS} for auteur in auteurs}
     for identifiant in sorted(fiches):
@@ -78,6 +83,8 @@ def consolider(paquet: dict, jeux: list[dict], empreinte_paquet: str) -> dict:
             effectifs[dimension] += 1
             if v1 == v2:
                 accords[dimension] += 1
+                doubles_oui[dimension] += int(v1 == "OUI")
+                doubles_indetermines[dimension] += int(v1 == "INDETERMINE")
             else:
                 divergences.append({
                     "identifiant_evenement": identifiant, "dimension": dimension,
@@ -90,6 +97,8 @@ def consolider(paquet: dict, jeux: list[dict], empreinte_paquet: str) -> dict:
         "nombre_evenements": len(fiches),
         "nombre_desaccords": len(divergences),
         "desaccords": divergences,
+        "deux_oui": {d: doubles_oui[d] for d in DIMENSIONS},
+        "deux_indetermines": {d: doubles_indetermines[d] for d in DIMENSIONS},
         "accords_par_dimension": {x: {"accords": accords[x], "comparaisons": effectifs[x]} for x in DIMENSIONS},
         "repartition_par_relecteur": {
             auteur: {dim: dict(compte) for dim, compte in dimensions.items()}

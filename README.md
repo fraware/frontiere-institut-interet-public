@@ -10,6 +10,8 @@ Frontière étudie le parcours d’un besoin public, de son expression à la pre
 
 [Lire l’étude sur les délais](docs/DELAIS_ET_PREUVES.md) · [Comparer les voies de mobilisation](docs/COMPARER_LES_VOIES.md)
 
+[Quand la publication inverse l’ordre d’un avis et d’une décision](docs/AVIS_ET_DECISIONS.md) · 17 avis de la Haute Autorité de santé et quatre arrêtés rapprochés.
+
 ## Explorer les travaux
 
 [Recherche](docs/INDEX.md#recherche) · [Méthodes](docs/INDEX.md#méthodes) · [Résultats](docs/INDEX.md#résultats) · [Données](docs/INDEX.md#données) · [Logiciel](docs/INDEX.md#logiciel) · [Reproduction](docs/INDEX.md#reproduction)

@@ -56,6 +56,8 @@ Cette règle laisse une place aux résultats qui contrediraient l’interprétat
 
 [Comparer les voies de mobilisation](COMPARER_LES_VOIES.md) · [Consulter les fiches originales](../donnees/passages_sources_evenements_v6.json) · [Examiner les rectifications](../donnees/lecture_chronologies_2026-12-20.json)
 
+Le [prolongement sur 17 avis de la Haute Autorité de santé](AVIS_ET_DECISIONS.md) examine si le décalage constaté pour les PFAS se retrouve dans un autre domaine et mesure l’effet du retrait de chaque avis sur le classement.
+
 ## Reproduire les résultats
 
 Depuis la racine du dépôt, avec Python 3.11 ou 3.12, exécuter les deux commandes suivantes. La première recalcule les effectifs et les écarts à partir des registres historiques. La seconde compare les chronologies publiées à leur édition générée. Le rapprochement des pièces et l’interprétation des événements relèvent de la lecture documentaire.

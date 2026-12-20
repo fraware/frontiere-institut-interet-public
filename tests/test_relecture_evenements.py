@@ -101,3 +101,22 @@ def test_refuse_dossier_dans_le_depot(tmp_path):
             ROOT / "donnees" / "passages_sources_evenements_v6.json",
             ROOT / "evaluation" / "dossier_interdit",
         )
+
+
+def test_edition_corrigee_et_indeterminations(tmp_path):
+    dossier, m = preparer_dossiers(tmp_path)
+    paquet = json.loads((dossier / "paquet_commun.json").read_text())
+    fiches = {f["identifiant_evenement"]: f for f in paquet["fiches"]}
+    assert "doit recruter" in fiches["S001-E02"]["assertion_a_controler"]
+    ign = fiches["S016-E01"]
+    assert len(ign["pieces_candidates"]) == 2
+    assert "hors ENSG" in ign["assertion_a_controler"]
+    notes = json.loads((ROOT / "donnees/lecture_chronologies_2026-12-20.json").read_text())
+    assert all(n["observation"] not in str(paquet) for n in notes.values())
+    a, b = [avis_essai(dossier, i) for i in (1, 2)]
+    bilan = consolider(paquet, [a, b], m["empreinte_sha256_paquet"])
+    assert bilan["deux_indetermines"]["fait_etaye"] == 45
+    assert bilan["deux_oui"]["fait_etaye"] == 0
+    b["relecteur_code"] = " EXPERT-1 "
+    with pytest.raises(ValueError, match="distincts"):
+        consolider(paquet, [a, b], m["empreinte_sha256_paquet"])
