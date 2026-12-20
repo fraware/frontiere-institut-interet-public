@@ -146,3 +146,26 @@ La date de première contribution utile, lorsqu'elle est renseignée, est export
 Avant toute séance, exécuter `python scripts/verifier_prevol_jeu_reserve.py`. Ce programme vérifie la forme et la cohérence des dix questions H01–H10, la vacuité des modèles publics de réponse et la déclaration d'une empreinte SHA-256 des références privées. Le contrôle est également exécuté dans les vérifications automatiques et couvre des scénarios artificiels d'altération.
 
 **Limite stricte :** l'empreinte de référence est contrôlée quant à son format, sans ouvrir le fichier privé auquel elle correspond. Une réussite ne prouve ni que le corrigé existe encore, ni qu'il concorde avec son empreinte, ni qu'une séance indépendante a eu lieu. Ces trois propriétés demandent des vérifications distinctes dans un environnement autorisé.
+
+## Reconstituer les dossiers de lecture de 60 avis
+
+Le [relevé du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50650078631) conserve les deux tirages ordonnés de 36 et 24 avis. Les réponses proviennent d’une nouvelle consultation. Les empreintes des tirages fixent les identifiants et leur ordre. Les empreintes des réponses contrôlent leur intégrité au sein de ce relevé. La comparaison avec les octets d’octobre reste ouverte.
+
+Depuis la racine du dépôt, avec le client GitHub authentifié et un répertoire temporaire privé, exécuter les commandes suivantes pendant la durée de conservation de l’index.
+
+```bash
+dossier=$(mktemp -d)
+gh run download 50650078631 --name index-public-boamp-50650078631 --dir "$dossier/index"
+python -m scripts.reprendre_relecture_boamp --index "$dossier/index" --sortie "$dossier/lecture"
+```
+
+Deux constructions locales à partir du même index ont produit des dossiers identiques, avec les empreintes SHA-256 suivantes.
+
+| Objet | Empreinte |
+| --- | --- |
+| Archive normalisée des 64 fichiers | `7e50ab28e643caffb47be673d8dc7d3eecf52bbbaaf52e374fe3acad9703d76b` |
+| Paquet commun | `9c9a64c693fe2f754152a317f0a3edc5512aaab323931a0820f47efa6179abd8` |
+
+Conserver l’index extrait en accès restreint pour reproduire ce relevé après expiration. Pour une nouvelle observation, utiliser le dernier index réussi produit par une mise à jour de la branche principale. Consigner son numéro et les deux empreintes. Transmettre à chaque lecteur uniquement son sous-dossier. Les jugements sont vierges.
+
+Le fichier de contrôle des acheteurs du même relevé porte l’empreinte `67d4a8554adc88c7c6824d4cbb552b7f3943b2f8691933c9b10fc6e3705ea3`. La chaîne historique attend `3626f84ccf9a39ce6d8882f0d5f7463eb6bde860c90a26904a6992f5fed791e3`. Cette divergence interdit la substitution directe. Elle laisse ouverte la question des champs qui ont changé.

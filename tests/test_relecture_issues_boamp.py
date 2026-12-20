@@ -190,3 +190,23 @@ def test_cause_documentee_exige_piece_specifique(tmp_path, monkeypatch):
     with pytest.raises(JugementInvalide, match="sans preuve distincte"):
         verifier_formulaire(paquet, premier,
             prep.sha((dossier / "paquet_commun.json").read_bytes()))
+
+
+def test_reprise_index(tmp_path, monkeypatch):
+    from scripts.reprendre_relecture_boamp import reprendre
+
+    index = tmp_path / "index"
+    with zipfile.ZipFile(fabriquer_archive(tmp_path, monkeypatch)) as z:
+        z.extractall(index)
+    premier = reprendre(index, tmp_path / "premier")
+    reponse = next((index / "releve-issues-36").glob("26-*.json"))
+    reponse.touch()
+    assert reprendre(index, tmp_path / "second") == premier
+    assert premier["nombre_cas"] == 60
+    assert premier["references_independantes_etablies"] is False
+    reponse.write_bytes(b"{}")
+    with pytest.raises(prep.RelectureInvalide, match="altérée"):
+        reprendre(index, tmp_path / "altere")
+    reponse.unlink()
+    with pytest.raises(ValueError, match="36 réponses"):
+        reprendre(index, tmp_path / "incomplet")
