@@ -6,7 +6,7 @@ Le nouveau programme scripts/indexer_commande_publique_sqlite.py reprend
 l'index contractuel existant et lui ajoute les archives BOAMP, dans une
 base unique et locale, indexée avec SQLite FTS5.
 
-Périmètre du corpus utilisé : **5 196 avis BOAMP**, **5 946 attestations
+Périmètre contrôlé le 20 décembre 2026 avec les archives de la révision `8b4c6b0` · **6 297 avis BOAMP**, **5 946 attestations
 contractuelles DECP**, **5 643 identités de marché**, **5 665 variantes
 documentaires**, et **47 fichiers sources AIFE/DGFiP**. Ce sont les
 effectifs des relevés archivés, sans revendication de couverture nationale.
@@ -57,12 +57,9 @@ bornés et les dates sont distinctes selon la provenance. Les résultats
 sont paginés par 100 au maximum. Le nombre total d'identités et la
 sélection effective sont conservés séparément.
 
-## Étape suivante
+## Contrôle de concordance
 
-Cette étape ne modifie pas le site Render : la consultation porte sur
-une base SQLite locale, indépendante de l'hébergement. GitHub produira
-un artefact téléchargeable temporaire avec bilan et empreintes SHA-256.
+    python -m scripts.indexer_commande_publique_sqlite bilan --base /tmp/commande.sqlite3 > /tmp/bilan-commande.json
+    python scripts/verifier_bilans_index_ci.py --bilan-commande /tmp/bilan-commande.json
 
-La prochaine extension concerne la fédération de ce moteur documentaire
-avec l'index intégral des 268 102 variantes de recrutement CSP, puis
-un accès public paginé évitant de transférer toute la base au navigateur.
+Le contrôle compare la base reconstruite aux annonces et au bilan contractuel de la même révision. Il distingue les variantes, les attestations et les identités de marché. Un changement du nombre d’avis est recevable si le décompte de l’archive concorde avec celui de la base. La couverture nationale et les liens effectifs entre consultations et marchés relèvent d’une vérification distincte.

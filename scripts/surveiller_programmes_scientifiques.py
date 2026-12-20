@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import time
 from typing import Callable
 import unicodedata
 from urllib.error import HTTPError, URLError
@@ -226,7 +227,7 @@ def collecter(
     sources: list[dict], precedent: dict, moment: datetime,
     *, acquerir: Callable[[dict], tuple[bytes, str]] = obtenir,
 ) -> tuple[dict, dict]:
-    """Observer les cinq sources en conservant l'historique et les erreurs."""
+    """Observer les sources en conservant l'historique et les erreurs."""
     if moment.tzinfo is None:
         raise SurveillanceInvalide("Instant de collecte sans fuseau")
     ancien = verifier_etat(precedent)
@@ -239,7 +240,17 @@ def collecter(
     for source in sources:
         identifiant = source["id"]
         try:
-            contenu, media = acquerir(source)
+            try:
+                contenu, media = acquerir(source)
+            except HTTPError as erreur:
+                # Une seule reprise pour les pannes temporaires du serveur.
+                # Respecter les consignes explicites de temporisation du producteur.
+                delai = erreur.headers.get("Retry-After") if erreur.headers else None
+                if erreur.code not in {502, 503, 504} or delai is not None:
+                    raise
+                erreur.close()
+                time.sleep(2)
+                contenu, media = acquerir(source)
             digest = empreinte_document(contenu, source["format"])
             precedente = ancien.get(identifiant)
             if precedente and precedente.get("url") != source["url"]:
@@ -281,6 +292,9 @@ def collecter(
                 UnicodeDecodeError) as exc:
             controles.append({"source_id": identifiant, "etat": "echec_observation",
                               "cause": type(exc).__name__})
+            if isinstance(exc, HTTPError):
+                controles[-1]["code_http"] = exc.code
+                exc.close()
             # Le dernier contenu confirmé n'est jamais effacé.
     nouvel_etat = {
         "version": 1,
@@ -310,8 +324,13 @@ def resume(bilan: dict) -> str:
         "| Publication | État |",
         "| --- | --- |",
     ]
-    lignes.extend(f"| {item['source_id']} | {item['etat']} |"
-                  for item in bilan["controles"])
+    for item in bilan["controles"]:
+        etat = item["etat"]
+        if "code_http" in item:
+            etat += f" (HTTP {item['code_http']})"
+        elif "cause" in item:
+            etat += f" ({item['cause']})"
+        lignes.append(f"| {item['source_id']} | {etat} |")
     return "\n".join(lignes) + "\n"
 
 

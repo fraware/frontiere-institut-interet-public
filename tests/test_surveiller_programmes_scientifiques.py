@@ -28,7 +28,7 @@ def source(identifiant="anr_essai", fmt="html"):
     }
 
 
-def test_catalogue_reel_borne_a_cinq_urls_anr():
+def test_catalogue_reel_borne_a_six_urls_anr():
     catalogue = json.loads((RACINE / "institutionnel/programmes_scientifiques/sources_v1.json")
                            .read_text(encoding="utf-8"))
     sources = charger_sources(catalogue)
@@ -267,3 +267,28 @@ def test_changement_du_pdf_lie_est_detecte_meme_a_texte_identique():
     assert empreinte_document(page(b"v1"), "html") != (
         empreinte_document(page(b"v2"), "html")
     )
+
+
+@pytest.mark.parametrize("code,entetes,essais", [
+    (404, {}, 1), (403, {}, 1), (429, {}, 1), (503, {"Retry-After": "30"}, 1),
+    (502, {}, 2), (503, {}, 2), (504, {}, 2),
+])
+def test_erreur_http_bornee_et_documentee(monkeypatch, code, entetes, essais):
+    from urllib.error import HTTPError
+    from scripts.surveiller_programmes_scientifiques import resume
+
+    pauses = []
+    appels = []
+    monkeypatch.setattr("scripts.surveiller_programmes_scientifiques.time.sleep", pauses.append)
+
+    def echec(s):
+        appels.append(s)
+        raise HTTPError(s["url"], code, "indisponible", entetes, None)
+
+    initial = {"version": 1, "observations": []}
+    suivant, bilan = collecter([source()], initial, MAINTENANT, acquerir=echec)
+    assert suivant == initial
+    assert len(appels) == essais
+    assert pauses == [2] * (essais - 1)
+    assert bilan["echecs"] == 1
+    assert f"HTTP {code}" in resume(bilan)

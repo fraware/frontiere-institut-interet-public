@@ -13,6 +13,19 @@ Une extraction limitée au programme 163 laisserait de côté 118,25 millions d�
 
 La [notice de la liste électronique, page 33](https://www.budget.gouv.fr/documentation/file-download/31474#page=33) appelle une deuxième précaution. Les paiements recensés couvrent aussi des prestations de services. L’association qui reçoit le paiement peut en reverser une partie. Il faut donc distinguer le type de dépense et le bénéficiaire final avant de calculer un total de subventions.
 
+## Comment vérifier un versement ?
+
+Commencer par un exercice clos et une association identifiée. Relever son numéro au Répertoire national des associations, le numéro Siren de la personne morale et le numéro Siret de chaque établissement concerné. Vérifier les changements de périmètre avant d’attribuer plusieurs paiements au même bénéficiaire.
+
+| Question | Pièce à examiner | Limite de lecture |
+| --- | --- | --- |
+| Quels financeurs figurent dans les données ? | [Périmètre de Data.Subvention](https://dashboard.entreprise.api.gouv.fr/catalogue/data_subvention/subventions) et [origine des données](https://datasubvention.beta.gouv.fr/nos-donnees/) | La couverture des demandes et celle des paiements se mesurent séparément. |
+| Quelles opérations sont accessibles ? | [Conditions d’accès](https://datasubvention.beta.gouv.fr/api/) et [spécification de l’interface](https://api.datasubvention.beta.gouv.fr/docs/) | Distinguer une information absente d’un champ réservé à certains utilisateurs. |
+| Que comptabilise le bénéficiaire ? | [Comptes annuels des associations](https://www.data.gouv.fr/dataservices/api-annonces-officielles-et-comptes-annuels-des-associations) et annexes de l’exercice | Examiner la date de rattachement comptable et les éventuels reversements. |
+| Quel service a été rendu ? | Convention, rapport d’activité et justificatif de réalisation | Le versement établit un flux financier. Le nombre de bénéficiaires et la qualité du service se vérifient sur pièces. |
+
+Pour chaque écart, conserver la valeur d’origine, la source, la règle de rapprochement et l’explication proposée. Tester aussi des paires d’établissements homonymes et des conventions à versements fractionnés. Une convention payée en trois fois doit compter une seule fois dans le nombre de conventions et trois fois dans le nombre de paiements.
+
 ## Protocole de rapprochement
 
 1. Choisir **un exercice clos et un petit périmètre de programmes**, justifiés avant extraction.

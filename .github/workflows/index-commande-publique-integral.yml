@@ -50,19 +50,8 @@ jobs:
           python -m scripts.indexer_commande_publique_sqlite bilan \
             --base "$RUNNER_TEMP/commande-publique/commande.sqlite3" \
             > "$RUNNER_TEMP/commande-publique/bilan.json"
-          python - "$RUNNER_TEMP/commande-publique/bilan.json" <<'PY'
-          import json
-          import sys
-          from pathlib import Path
-          r = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          if (r["avis_boamp"] != 5196
-                  or r["marches_identites"] != 5643
-                  or r["marches_variantes"] != 5665
-                  or r["marches_attestations"] != 5946
-                  or r["fichiers_decp"] != 47
-                  or r["liaisons_boamp_decp_prouvees"] != 0):
-              raise SystemExit("Base BOAMP/DECP non conforme à l'instantané.")
-          PY
+          python scripts/verifier_bilans_index_ci.py \
+            --bilan-commande "$RUNNER_TEMP/commande-publique/bilan.json"
           (
             cd "$RUNNER_TEMP/commande-publique"
             sha256sum commande.sqlite3 bilan.json > empreintes.sha256

@@ -10,8 +10,11 @@ Frontière étudie le parcours d’un besoin public, de son expression à la pre
 
 ## Explorer les travaux
 
+[Recherche](docs/INDEX.md#recherche) · [Méthodes](docs/INDEX.md#méthodes) · [Résultats](docs/INDEX.md#résultats) · [Données](docs/INDEX.md#données) · [Logiciel](docs/INDEX.md#logiciel) · [Reproduction](docs/INDEX.md#reproduction)
+
 | Question | Point de départ |
 | --- | --- |
+| Que révèle une délibération sur l’usage d’un outil ? | [Onze délibérations locales](docs/DELIBERATIONS_LOCALES.md) |
 | Quel délai mesurer pour un recrutement ou un avis scientifique ? | [Quatre cas et règles de calcul](docs/EXECUTION_TERRAIN_V1.md) |
 | Comment distinguer une intention d’une action réalisée ? | [Rectification sur la sûreté nucléaire](donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md) |
 | Comment repérer un besoin dans les marchés publics ? | [Six études de cas](docs/SIX_CAS_PILOTES_BOAMP_2026-10.md) |
@@ -78,6 +81,6 @@ Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activ
 
 ## Documentation et citation
 
-Consulter le [guide de lecture](docs/INDEX.md), les [instructions de reproduction](docs/REPRODUCTIBILITE.md) et les [règles de contribution](CONTRIBUTING.md). Pour signaler une erreur, indiquer l’événement concerné, la pièce et le passage qui motive la correction.
+Consulter le [guide de lecture](docs/README.md), les [instructions de reproduction](docs/REPRODUCTIBILITE.md) et les [règles de contribution](CONTRIBUTING.md). Pour signaler une erreur, indiquer l’événement concerné, la pièce et le passage qui motive la correction.
 
 Pour citer le logiciel, utiliser les [métadonnées de citation](CITATION.cff). Pour citer un résultat, préciser également la révision Git, le fichier et l’identifiant de l’événement. Le dépôt ne déclare aucune licence ouverte.
