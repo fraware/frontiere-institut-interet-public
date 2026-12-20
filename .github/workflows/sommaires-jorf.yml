@@ -1,0 +1,28 @@
+name: Sommaires et textes du Journal officiel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "donnees/jorf/lots.txt"
+permissions:
+  contents: read
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Lire les lots de la DILA
+        run: python scripts/collecter_sommaires_jorf.py "$RUNNER_TEMP/jorf"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sommaires-jorf-${{ github.run_id }}
+          path: ${{ runner.temp }}/jorf/sources.zip
+          retention-days: 7
+          if-no-files-found: error
