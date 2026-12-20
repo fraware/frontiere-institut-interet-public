@@ -1,48 +1,38 @@
+"""Contrôles du périmètre et de la publication des questions de recherche."""
 import json
 from pathlib import Path
 
 
-def test_execution_terrain_couvre_les_quatre_cas():
-    contenu = json.loads(
-        Path("donnees/execution_terrain_v1.json").read_text(encoding="utf-8")
-    )
-    demandes = contenu["demandes"]
-
-    assert [demande["id_signal"] for demande in demandes] == [
-        "S001",
-        "S024",
-        "S042",
-        "S016",
-    ]
-    assert len({demande["id_signal"] for demande in demandes}) == 4
-
-    for demande in demandes:
-        assert demande["question"].strip()
-        assert demande["minimum_suffisant"]
-        assert demande["canal_principal"].strip()
-        assert demande["statut"] == "prete_a_envoyer"
+def lire(nom):
+    return json.loads((Path("donnees") / nom).read_text(encoding="utf-8"))
 
 
-def test_execution_terrain_definit_une_seule_relance():
-    contenu = json.loads(
-        Path("donnees/execution_terrain_v1.json").read_text(encoding="utf-8")
-    )
-    relance = contenu["regle_relance"]
+def test_mesures_rattachees_aux_chronologies_et_aux_lacunes():
+    mesures = lire("mesures_execution_v2.json")["mesures"]
+    cas = lire("plafond_preuve_publique_v2.json")["cas"]
+    series = lire("chronologies_v9.json")["chronologies"]
+    ids = {m["id_signal"] for m in mesures}
+    assert ids == {c["id_signal"] for c in cas}
+    assert ids <= {c["id_signal"] for c in series}
+    questions = Path("docs/PASSAGE_DONNEES_EXECUTION_V1.md").read_text(encoding="utf-8")
+    for identifiant in ids:
+        assert questions.count(identifiant) == 1
 
-    assert relance["nombre_maximal"] == 1
-    assert relance["delai_jours_ouvres_min"] == 4
-    assert relance["delai_jours_ouvres_max"] == 6
+
+def test_registre_public_limite_aux_champs_de_recherche():
+    registre = lire("mesures_execution_v2.json")
+    assert set(registre) == {"version", "date_reference", "objet", "mesures"}
+    assert "@" not in json.dumps(registre)
+    for mesure in registre["mesures"]:
+        assert set(mesure) <= {
+            "id_signal", "institution", "question_unique", "precision_minimale",
+            "champs_minimaux", "champs_utiles",
+        }
 
 
-def test_document_execution_contient_canaux_et_criteres_de_cloture():
+def test_document_execution_distingue_absence_et_refus():
     texte = Path("docs/EXECUTION_TERRAIN_V1.md").read_text(encoding="utf-8")
-
-    for fragment in [
-        "rh@francecompetences.fr",
-        "ddtm-dml@cotes-darmor.gouv.fr",
-        "info@asnr.fr",
-        "recrutement-mobilite@ign.fr",
-        "Critère de clôture",
-        "Une absence de réponse ne constitue pas un résultat empirique",
-    ]:
-        assert fragment in texte
+    assert "@" not in texte
+    assert "Critère de clôture" in texte
+    assert "refus de communication" in texte
+    assert "Une absence de réponse ne constitue pas un résultat empirique" in texte

@@ -102,9 +102,10 @@ Ce dispositif est **préparatoire** : aucun jugement humain indépendant n'est e
 
 ## Recrutement des deux relecteurs documentaires
 
-La [charte de recrutement et d’indépendance](CHARTE_RECRUTEMENT_RELECTEURS_V1.md) explicite les qualifications, conflits d'intérêts, déclarations d'exposition préalable, choix des rôles, conditions d'engagement et séquence de gel à fixer **avant** le premier jugement humain. La [fiche de mission](FICHE_MISSION_RELECTURE_V1.md) décrit les 45 assertions, le livrable attendu et une invitation de premier contact réutilisable.
+La [charte de recrutement et d’indépendance](CHARTE_RECRUTEMENT_RELECTEURS_V1.md) explicite les qualifications, conflits d'intérêts, déclarations d'exposition préalable, choix des rôles, conditions d'engagement et séquence de gel à fixer **avant** le premier jugement humain. La [fiche de mission](FICHE_MISSION_RELECTURE_V1.md) décrit les 45 assertions et le livrable attendu.
 
-Ces documents ne déclarent ni relecteur recruté, ni rémunération financée, ni consentement obtenu, ni message envoyé. Les identités et conditions privées de participation doivent être conservées hors du dépôt public, et la disponibilité des candidats doit être vérifiée par prise de contact réelle. Le suivi d'exécution est la [tâche n° 84](https://github.com/fraware/frontiere-institut-interet-public/issues/84).
+Les identités et conditions privées de participation sont conservées hors du dépôt public.
+
 
 
 ## Identité des questions dans les trois rapports réservés

@@ -1,38 +1,33 @@
-<div align="center">
+# Frontière
 
-# Institut pour l’Intérêt Public
+Institut pour l’intérêt public
 
-**Recherche appliquée sur la mobilisation des capacités scientifiques et techniques pour l’action publique**
+**Combien de temps faut-il à une administration pour retrouver une compétence dont elle a besoin ?**
 
-[![Vérifications](https://github.com/fraware/frontiere-institut-interet-public/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fraware/frontiere-institut-interet-public/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
+En avril 2025, le directeur général de France compétences explique au Sénat que son équipe a perdu la maîtrise du langage R pour analyser les comptes des opérateurs de compétences. La difficulté remonte à octobre 2024. Le [rapport parlementaire de juillet](https://www.senat.fr/rap/r24-807-1/r24-807-121.html) reprend son témoignage. Jusqu’à quelle date sait-on que la difficulté persiste ? Avril, date de l’audition. La date de rétablissement de cette compétence en interne reste inconnue.
 
-</div>
+Frontière étudie le parcours d’un besoin public, de son expression à la première contribution utile. Les [dix chronologies commentées](docs/CHRONOLOGIES.md) permettent d’examiner chaque événement, de retrouver sa source et de discuter ce qu’elle établit.
 
----
+## Explorer les travaux
 
-L'IIP étudie **comment une institution publique trouve-t-elle et mobilise-t-elle, au moment utile, la capacité scientifique ou technique nécessaire à une mission précise ?**
+| Question | Point de départ |
+| --- | --- |
+| Quel délai mesurer pour un recrutement ou un avis scientifique ? | [Quatre cas et règles de calcul](docs/EXECUTION_TERRAIN_V1.md) |
+| Comment distinguer une intention d’une action réalisée ? | [Rectification sur la sûreté nucléaire](donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md) |
+| Comment repérer un besoin dans les marchés publics ? | [Six études de cas](docs/SIX_CAS_PILOTES_BOAMP_2026-10.md) |
+| Où chercher une compétence publique ? | [Référentiel institutionnel](institutionnel/README.md) et [méthode de recherche](docs/RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md) |
+| Comment évaluer la méthode ? | [Protocole de comparaison](docs/EVALUATION_TECHNIQUE_V0.5.md) et [jeu réservé](evaluation/README.md) |
 
-Le projet traite chaque situation comme un problème de capacité. La ressource pertinente peut être une personne, une équipe, un laboratoire, un organisme public, un prestataire, une donnée, un outil, une infrastructure ou une procédure. L’objectif consiste à identifier la cause réelle de la difficulté puis la plus petite intervention susceptible de la corriger.
+## Portée des observations
 
-## Feuille de route et état d'exécution
+Le [corpus du 8 octobre 2026](donnees/README.md) rassemble 50 signaux sélectionnés pour l’étude. Les 10 chronologies regroupent 45 événements. Les dates ont une précision variable, du jour à l’intervalle de plusieurs années. Chaque événement dispose d’une première lecture documentaire. La [relecture indépendante](evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md) constitue une étape distincte.
 
-La [feuille de route directrice](docs/FEUILLE_DE_ROUTE_DIRECTRICE.md) réunit **92 étapes identifiées**, réparties entre fiabilité documentaire, couverture des sources, reconstruction institutionnelle, besoins publics, anticipation, recherche des ressources, infrastructure durable et validation. Les états d'avancement ne valent que s'ils sont appuyés par des preuves vérifiables.
+Ces cas éclairent des situations particulières. Leur sélection exclut une estimation de la fréquence des difficultés dans l’administration française. La supériorité de Frontière sur les pratiques habituelles reste à établir.
 
-Le [journal des revues](docs/SUIVI_FEUILLE_ROUTE.md) consigne les changements de décision et de statut chaque semaine, ainsi qu'après les contributions substantielles. Le [premier état transversal des archives, index et publication](docs/ETAT_INITIAL_CHAINE_DOCUMENTAIRE_2026-10-16.md) identifie les différences entre données archivées, moteurs locaux et version publiée sur Render.
+<details>
+<summary>Couverture de l’annuaire administratif et du référentiel géographique</summary>
 
-## État actuel
-
-| Élément | État |
-| --- | ---: |
-| Signaux publics structurés | 50 |
-| Cas solides vérifiés | 16 |
-| Chronologies documentées | 10 |
-| Chronologies avec un délai de parcours directement exploitable | 6 |
-| Corpus de développement technique | 20 cas publics |
-| Cas rétrospectifs structurés | 12 |
-| Jeu réservé | 10 |
-| Cas prospectifs complets observés | 0 |
+Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couverture des sources. La disponibilité effective des équipes se vérifie auprès de chaque organisme.
 
 <!-- FRONTIERE:ETAT_REFERENTIEL:DEBUT -->
 | Couverture institutionnelle | État |
@@ -48,134 +43,40 @@ Le [journal des revues](docs/SUIVI_FEUILLE_ROUTE.md) consigne les changements de
 | Références territoriales anciennes expliquées par l’historique officiel | 7 / 7 |
 <!-- FRONTIERE:ETAT_REFERENTIEL:FIN -->
 
-Les indicateurs empiriques du premier tableau ont pour date de référence le 6 octobre 2026. Le tableau institutionnel est régénéré après chaque cycle complet à partir des fichiers statistiques de référence. Aucun de ces nombres ne constitue une estimation de fréquence à l’échelle de l’administration française.
+</details>
 
-La principale frontière empirique se situe désormais entre trois explications : difficulté à identifier une ressource, difficulté à la mobiliser et difficulté à transformer sa mobilisation en contribution utile. Le projet entre dans une phase de collecte de données proches de l’exécution.
+## Reproduire les contrôles
 
-→ [Découverte récurrente et catalogue des sources publiques](docs/DECOUVERTE_SOURCES_PERMANENTE_V1.md)  
-→ [Collecte régulière des annonces de marchés et offres d'emploi](docs/BESOINS_PUBLICS_COLLECTE_V1.md)  
-→ [Archives de marchés attribués enrichis BeauAMP](docs/COLLECTE_BEAUAMP_V1.md)  
-→ [État détaillé du projet](docs/ETAT_DU_PROJET.md)  
-→ [Organisation administrative de l’État : source, couverture et mise à jour](docs/INGESTION_ROAE_V1.md)  
-→ [Couverture territoriale de l'Annuaire](docs/INGESTION_ANNUAIRE_LOCAL_V1.md)  
-→ [Territoires de référence de l’Insee](docs/INGESTION_COG_V1.md)  
-→ [Recherche documentaire des missions institutionnelles](docs/RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md)
+Depuis la racine du dépôt, avec Python 3.11 ou 3.12 et sa bibliothèque standard.
 
-## Principes de recherche
+```bash
+python scripts/verifier_corpus_public.py
+python scripts/verifier_passages_sources.py
+python scripts/auditer_filiation_chronologies.py
+python scripts/publier_chronologies.py --verifier
+```
 
-FRONTIÈRE suit cinq disciplines.
+Le premier contrôle examine les sources inscrites directement dans les chronologies. Le deuxième consulte les fiches séparées qui localisent les passages. Les deux derniers vérifient les changements de version et la concordance du document publié avec les données. La lecture des pièces originales relève de l’examen documentaire.
 
-1. **Partir de cas observables.** Un épisode documenté vaut davantage qu’un intérêt général pour le concept.
-2. **Rechercher d’abord les capacités publiques existantes.** Une compétence déjà disponible et mobilisable constitue une solution.
-3. **Séparer identification et mobilisation.** Une ressource trouvée devient pertinente seulement si ses conditions réelles de mobilisation sont connues.
-4. **Conserver les contre-exemples et les résultats négatifs.** Une solution existante qui fonctionne correctement constitue un résultat utile.
-5. **Versionner les décisions et les preuves.** Les définitions, règles et interprétations évoluent de manière explicite et traçable.
+## Essayer l’application en local
 
-## Repères du dépôt
-
-| Répertoire / fichier | Rôle |
-| --- | --- |
-| `app/` | Application FastAPI et logique métier |
-| `donnees/` | Corpus public, chronologies et données de recherche versionnées |
-| `institutionnel/` | Référentiel vivant des institutions, sources, relations et changements |
-| `evaluation/` | Jeux de cas, formats de réponses et instruments de comparaison |
-| `scripts/` | Initialisation, vérification et évaluation |
-| `tests/` | Vérifications automatiques |
-| `docs/` | Protocole, architecture, gouvernance, exécution et résultats empiriques |
-| `SECURITE.md` | Règles de sécurité pour le dépôt public |
-
-→ [Index complet de la documentation](docs/INDEX.md)
-
-## Documentation essentielle
-
-Pour comprendre le projet dans le bon ordre :
-
-1. [Protocole de recherche](docs/PROTOCOLE_V1.1.md)
-2. [Architecture du système](docs/ARCHITECTURE.md)
-3. [Modèle de données](docs/MODELE_DONNEES_V0.2.md)
-4. [Règles de décision](docs/REGLES_DECISION.md)
-5. [État empirique actuel](docs/ETAT_DU_PROJET.md)
-6. [Évaluation technique](docs/EVALUATION_TECHNIQUE_V0.5.md)
-7. [Reproductibilité](docs/REPRODUCTIBILITE.md)
-8. [Plan d’exécution sur douze semaines](docs/PLAN_12_SEMAINES.md)
-9. [Référentiel institutionnel vivant](docs/REFERENTIEL_INSTITUTIONNEL_V1.md)
-10. [Sécurité et gouvernance](docs/SECURITE_GOUVERNANCE.md)
-
-## Évaluation
-
-L’évaluation compare FRONTIÈRE à des méthodes ordinaires sur les mêmes demandes et avec les mêmes informations de départ.
-
-Les mesures sont conservées séparément : justesse de la voie proposée, justesse de la forme de ressource, ressources concrètes retrouvées, temps total, temps humain de vérification et qualité des preuves.
-
-Le dépôt distingue un corpus de développement d’un jeu réservé. Les références du jeu réservé restent hors du dépôt public ; leur empreinte cryptographique permet de vérifier qu’elles ont été fixées avant les réponses externes.
-
-Les instruments de gel des réponses, de comparaison des méthodes et de double relecture sont intégrés. L'exécution indépendante du protocole reste à réaliser ; aucun avantage comparatif de FRONTIÈRE n'est actuellement démontré.
-
-→ [Méthode d’évaluation](docs/EVALUATION_TECHNIQUE_V0.5.md)
-→ [Sessions indépendantes](evaluation/PROTOCOLE_SESSIONS_INDEPENDANTES_V1.md)
-→ [Relecture de la qualité des ressources et des preuves](evaluation/RELECTURE_QUALITE_V1.md)  
-→ [Cas rétrospectifs de développement](evaluation/CAS_RETROSPECTIFS_DEVELOPPEMENT.md)
-
-## Installation locale
-
-Prérequis : Python 3.11 ou version ultérieure.
+Le prototype traite des données de démonstration. En l’absence d’authentification, réserver son usage à la machine locale et aux données publiques ou fictives. Consulter les [précautions de sécurité](SECURITE.md).
 
 ```bash
 git clone https://github.com/fraware/frontiere-institut-interet-public.git
 cd frontiere-institut-interet-public
-
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-
+python -m pip install -e ".[dev]"
+python -m pytest
 python scripts/initialiser_demonstration.py
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 127.0.0.1
 ```
 
-Sous Windows PowerShell :
+Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activate.ps1`. Ouvrir [l’application locale](http://127.0.0.1:8000).
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+## Documentation et citation
 
-Ouvrir ensuite `http://127.0.0.1:8000`.
+Consulter le [guide de lecture](docs/INDEX.md), les [instructions de reproduction](docs/REPRODUCTIBILITE.md) et les [règles de contribution](CONTRIBUTING.md). Pour signaler une erreur, indiquer l’événement concerné, la pièce et le passage qui motive la correction.
 
-**Sécurité de l'instance :** le prototype ne possède pas encore d'authentification. Le mode de développement n'est destiné qu'aux essais locaux ; ne pas exposer le serveur ni le port du conteneur à un réseau accessible à des tiers. Les modes de production et de préproduction sont volontairement refusés au démarrage. Voir [les limites de sécurité](SECURITE.md).
-
-## Vérifications
-
-```bash
-python -m compileall -q app scripts tests
-pytest
-```
-
-Les mêmes vérifications sont exécutées automatiquement sur les demandes de fusion et sur la branche principale.
-
-## Données et sécurité
-
-Le dépôt est public. Les données confidentielles, les informations de sécurité, les dossiers individuels et les éléments nominativement sensibles appartiennent à un environnement privé adapté.
-
-Les données publiques utilisées comme preuve conservent leur provenance et leur niveau de précision. Une information inconnue reste explicitement inconnue.
-
-→ [Politique de sécurité](SECURITE.md)
-
-## Contribuer
-
-Toute contribution doit améliorer directement l’une des opérations suivantes : comprendre le besoin, identifier une capacité, vérifier une ressource, établir sa mobilisabilité, mesurer un résultat ou réutiliser une connaissance acquise.
-
-→ [Guide de contribution](CONTRIBUTING.md)
-
-## Historique
-
-Les principales évolutions du projet sont consignées dans [CHANGELOG.md](CHANGELOG.md).
-
-## Citation
-
-Les métadonnées de citation sont disponibles dans [CITATION.cff](CITATION.cff). GitHub les expose directement dans l’interface du dépôt.
-
-## Licence
-
-Aucune licence ouverte n’est actuellement déclarée dans ce dépôt. La publication du code source n’accorde pas, à elle seule, un droit général de réutilisation. Une licence explicite devra être choisie avant toute diffusion visant la réutilisation externe.
-
-<div align="center">
-</div>
+Pour citer le logiciel, utiliser les [métadonnées de citation](CITATION.cff). Pour citer un résultat, préciser également la révision Git, le fichier et l’identifiant de l’événement. Le dépôt ne déclare aucune licence ouverte.

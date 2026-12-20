@@ -24,4 +24,4 @@ Les valeurs d'effectifs et les étapes institutionnelles des autres cas demeuren
 
 Le fichier courant est `donnees/chronologies_v5.json` et le registre associé `donnees/registre_verification_evenements_v3.json`. Les versions précédentes sont conservées. Les rectifications sont étayées dans les notes de provenance de [l'IGN et France Compétences](../donnees/RECTIFICATIF_SOURCES_2026-10-08.md) et de [Saint-Brieuc](../donnees/NOTE_SOURCES_SAINT_BRIEUC_2026-10-08.md).
 
-La prochaine donnée décisive à Saint-Brieuc est au moins une paire fiable **saisine d'un opérateur → remise de son avis**, avec l'objet de la consultation. Les demandes correspondantes sont déjà préparées dans le [protocole de collecte](EXECUTION_TERRAIN_V1.md). Aucun contact n'est réputé effectué par cette analyse.
+La prochaine donnée décisive à Saint-Brieuc est au moins une paire fiable **saisine d'un opérateur → remise de son avis**, avec l'objet de la consultation. Voir les [règles de mesure](EXECUTION_TERRAIN_V1.md).

@@ -4,9 +4,9 @@ from pathlib import Path
 
 def test_demandes_execution_couvrent_les_quatre_cas():
     contenu = json.loads(
-        Path("donnees/demandes_execution_ciblees_v1.json").read_text(encoding="utf-8")
+        Path("donnees/mesures_execution_v2.json").read_text(encoding="utf-8")
     )
-    demandes = contenu["demandes"]
+    demandes = contenu["mesures"]
     ids = [demande["id_signal"] for demande in demandes]
 
     assert ids == ["S001", "S016", "S024", "S042"]
@@ -16,8 +16,8 @@ def test_demandes_execution_couvrent_les_quatre_cas():
         assert demande["question_unique"].strip()
         assert demande["champs_minimaux"]
         assert demande["precision_minimale"].strip()
-        assert demande["canal_public"].strip()
-        assert demande["statut"] in {"prete_a_envoyer", "prete_a_router"}
+        assert demande["institution"].strip()
+        assert all(champ.strip() for champ in demande["champs_minimaux"])
 
 
 def test_plafond_preuve_v2_conserve_les_quatre_cas():

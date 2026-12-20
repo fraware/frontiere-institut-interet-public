@@ -99,12 +99,6 @@ Les démarches de contact restent **à réaliser** tant qu'aucune preuve d'envoi
 - Une recherche prioritaire des capacités scientifiques publiques pour tout besoin spécialisé soumis à examen.
 - Une conclusion motivée sur l'utilité marginale de FRONTIÈRE, admettant explicitement renforcer l'existant, intervention ciblée, prolongation de l'étude ou arrêt.
 
-## 5. Rattachement aux travaux existants
-
-- [Première vague EIG](../docs/VAGUE_1_PRISE_DE_CONTACT.md) et [issue #11](https://github.com/fraware/frontiere-institut-interet-public/issues/11).
-- [Première vague IAE](../docs/VAGUE_1_PRISE_DE_CONTACT.md) et [issue #13](https://github.com/fraware/frontiere-institut-interet-public/issues/13).
-- [Mobilités, réinternalisation et prestations — issue #676](https://github.com/fraware/frontiere-institut-interet-public/issues/676).
-- [Comparaison des modalités scientifiques — issue #658](https://github.com/fraware/frontiere-institut-interet-public/issues/658).
-- [Protocole de recherche](../docs/PROTOCOLE_V1.1.md).
+[Protocole de recherche](PROTOCOLE_V1.1.md)
 
 **Date de consultation des pages officielles : 6 novembre 2026.** Cette note décrit les publications consultées, non la situation interne exhaustive des administrations.

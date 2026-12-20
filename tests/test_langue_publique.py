@@ -43,13 +43,23 @@ def texte_visible_markdown(texte: str) -> str:
     return texte
 
 
+def texte_hors_adresses(texte: str) -> str:
+    """Conserver les libellés, exclure les chemins imposés par les éditeurs."""
+    return re.sub(r"https?://[^\s<>()]+", "", texte)
+
+
+def test_adresses_officielles_et_libelles():
+    texte = "[dataset](https://exemple.fr/dataset/1) dataset"
+    assert texte_hors_adresses(texte) == "[dataset]() dataset"
+
+
 def test_documents_et_interface_en_francais_clair():
     problemes = []
     for chemin in FICHIERS_PUBLICS:
         if not chemin.exists():
             continue
         texte = chemin.read_text(encoding="utf-8")
-        trouves = [terme for terme in TERMES_INTERDITS if present(texte, terme)]
+        trouves = [terme for terme in TERMES_INTERDITS if present(texte_hors_adresses(texte), terme)]
         if trouves:
             problemes.append(f"{chemin}: {', '.join(trouves)}")
     assert not problemes, "Termes à reformuler :\n" + "\n".join(problemes)

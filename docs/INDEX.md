@@ -1,22 +1,19 @@
-# Index de la documentation
+# Documentation de Frontière
 
-Cet index indique le rôle de chaque document durable et propose un ordre de lecture.
+Pour examiner un résultat, partir des [dix chronologies](CHRONOLOGIES.md). Chaque événement renvoie au document d’origine. Pour discuter son interprétation, consulter le [protocole](PROTOCOLE_V1.1.md) et les [critères de relecture](../evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md).
 
-## Commencer ici
+## Parcours de lecture
 
-| Document | Rôle |
+| Question | Ressources |
 | --- | --- |
-| [README](../README.md) | Vue d’ensemble, état actuel, installation et repères |
-| [Feuille de route directrice](FEUILLE_DE_ROUTE_DIRECTRICE.md) | Programme intégral de 92 étapes, jalons, preuves d'achèvement et priorités |
-| [Journal de suivi](SUIVI_FEUILLE_ROUTE.md) | Méthode et historique daté de mise à jour hebdomadaire |
-| [Registre de triage GitHub](REGISTRE_TRIAGE_GITHUB_2026-10-17.md) | Décisions sur les PR, issues, dépendances et conditions de clôture |
-| [Hygiène du dépôt](HYGIENE_DEPOT_2026-10-17.md) | Audit des branches et protections contre les suppressions abusives |
-| [État initial de la chaîne documentaire](ETAT_INITIAL_CHAINE_DOCUMENTAIRE_2026-10-16.md) | Premier contrôle transverse BOAMP, CSP, DECP, index et Render |
-| [Protocole de recherche](PROTOCOLE_V1.1.md) | Question de recherche, définition d’un cas et règles d’interprétation |
-| [Architecture du système](ARCHITECTURE.md) | Architecture conceptuelle, objets et frontières de responsabilité |
-| [État du projet](ETAT_DU_PROJET.md) | État empirique actuel, acquis, inconnues et prochain seuil |
+| Quel délai mesure-t-on ? | [Analyse des délais](ANALYSE_DELAIS_V10.md) et [données d’exécution nécessaires](EXECUTION_TERRAIN_V1.md) |
+| Comment retrouver une institution ? | [Référentiel](REFERENTIEL_INSTITUTIONNEL_V1.md) et [recherche de compétences](RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md) |
+| Que révèle un marché public ? | [Six études de cas](SIX_CAS_PILOTES_BOAMP_2026-10.md) et [appariement des avis et des attributions](RAPPROCHEMENT_REFERENCES_DECP_BOAMP_V1.md) |
+| Comment refaire les calculs ? | [Reproductibilité](REPRODUCTIBILITE.md) et [architecture](ARCHITECTURE.md) |
+| Comment comparer les méthodes ? | [Mesures](EVALUATION_TECHNIQUE_V0.5.md) et [séances indépendantes](../evaluation/PROTOCOLE_SESSIONS_INDEPENDANTES_V1.md) |
 
 ## Méthode et décision
+
 
 | Document | Rôle |
 | --- | --- |
@@ -38,7 +35,7 @@ Cet index indique le rôle de chaque document durable et propose un ordre de lec
 | [Relecture de la qualité](../evaluation/RELECTURE_QUALITE_V1.md) | Double examen anonymisé et motivé des ressources et des preuves |
 | [Relecture indépendante des sources historiques](../evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md) | Double examen de chaque événement, du passage officiel et de sa datation |
 | [Charte de recrutement des relecteurs](../evaluation/CHARTE_RECRUTEMENT_RELECTEURS_V1.md) | Qualifications, indépendance, conflits et conditions de lancement |
-| [Fiche de mission documentaire](../evaluation/FICHE_MISSION_RELECTURE_V1.md) | Mandat attendu et texte de prise de contact |
+| [Fiche de mission documentaire](../evaluation/FICHE_MISSION_RELECTURE_V1.md) | Mandat, indépendance et livrable |
 | [../evaluation/CAS_RETROSPECTIFS_DEVELOPPEMENT.md](../evaluation/CAS_RETROSPECTIFS_DEVELOPPEMENT.md) | Douze cas historiques structurés pour le développement |
 | [Premiers enseignements empiriques](PREMIERS_ENSEIGNEMENTS_EMPIRIQUES.md) | Première synthèse des mécanismes observés |
 | [Échantillonnage documentaire BOAMP](PLAN_ECHANTILLONNAGE_BOAMP_V1.md) | Sélection exploratoire par mois, catégorie et domaine avec avis témoins |
@@ -110,13 +107,11 @@ Cet index indique le rôle de chaque document durable et propose un ordre de lec
 
 | Document | Rôle |
 | --- | --- |
-| [Plan de recherche sur douze semaines](PLAN_12_SEMAINES.md) | Séquence de recherche sur douze semaines |
 | [Premier cas prospectif](CAS_PROSPECTIF_V1.md) | Enregistrement de l’état initial, comparaison de deux méthodes et mesures du premier cas prospectif |
 | [Vérification des six cas pilotes BOAMP](CONTROLE_AUTOMATIQUE_SIX_CAS_V1.md) | Avis exacts, rectificatifs et liens secondaires BeauAMP vérifiés |
-| [Lancement opérationnel](LANCEMENT_OPERATIONNEL.md) | Première vague opérationnelle |
 | [Demandes de données ciblées](PASSAGE_DONNEES_EXECUTION_V1.md) | Quatre demandes minimales vers les détenteurs de données |
 | [Six cas pilotes techniques BOAMP](SIX_CAS_PILOTES_BOAMP_2026-10.md) | Six situations documentées et hypothèses concurrentes à vérifier avant toute conclusion |
-| [Exécution terrain](EXECUTION_TERRAIN_V1.md) | Canaux vérifiés, messages prêts à envoyer et règles de relance |
+| [Exécution terrain](EXECUTION_TERRAIN_V1.md) | Mesures à recueillir dans quatre dossiers |
 | [Plan des sources publiques](PLAN_SOURCES_PUBLIQUES.md) | Constitution et approfondissement du corpus public |
 | [Limite actuelle des sources publiques](LIMITE_SOURCES_PUBLIQUES_V2.md) | Point où la recherche publique générale cesse d’être productive |
 

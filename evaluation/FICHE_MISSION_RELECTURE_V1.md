@@ -27,23 +27,3 @@ Les sources candidates sont publiques. Les données de participation (identité,
 Un fichier individuel complet, attribuable, justifié et gelé avant confrontation aux autres avis. La mission porte sur une vérification **documentaire**, distincte d'une expertise générale sur la pertinence institutionnelle du projet. L'accord pour participer n'implique aucun soutien aux objectifs de FRONTIÈRE et aucune validation anticipée des événements.
 
 Le protocole détaillé, les consignes et le formulaire de travail seront fournis avant confirmation définitive, avec possibilité de refuser la mission en cas de conflit d'intérêts ou d'inadéquation du volume de travail.
-
-## Première prise de contact — texte utilisable
-
-**Objet : Recherche de deux relecteurs indépendants — documentation de l’action publique**
-
-Bonjour,
-
-Je conduis une étude sur la mobilisation de compétences scientifiques et techniques dans l’action publique française. Nous avons constitué dix chronologies historiques, représentant 45 assertions datées et rattachées à des sources institutionnelles publiques.
-
-Je cherche deux personnes extérieures à l’étude pour vérifier ces assertions de manière indépendante, en examinant la concordance entre les documents, les faits rapportés et leur datation. Les appréciations de l’équipe ne leur seront pas communiquées ; chaque divergence sera conservée.
-
-Auriez-vous une personne expérimentée en documentation de recherche, critique des sources administratives ou évaluation des politiques publiques à me recommander ? Je pourrai transmettre la fiche de mission, le protocole détaillé et discuter du temps ainsi que des conditions de participation.
-
-Bien cordialement,
-
-Mateo Petel
-
-## Règle d'usage
-
-Cette première prise de contact est une **invitation à orienter vers une personne**, non une désignation de relecteur ni une affirmation de disponibilité. Le responsable doit vérifier les conflits et le consentement avant de communiquer un paquet. Aucune invitation n'est déclarée envoyée par la publication de cette fiche.

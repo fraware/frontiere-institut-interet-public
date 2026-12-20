@@ -2,7 +2,7 @@
 
 **Date du constat :** 16 octobre 2026 (UTC). **Révision source interrogée :** [`bc44675b4b30298d9337dda92699c0a4c47bcba2`](https://github.com/fraware/frontiere-institut-interet-public/commit/bc44675b4b30298d9337dda92699c0a4c47bcba2). **Statut :** premier relevé de lecture des manifestes et des vérifications distantes, **non** reproduction locale indépendante de tous les corpus.
 
-Ce relevé lance les travaux [F-001 à F-010](FEUILLE_DE_ROUTE_DIRECTRICE.md). Il distingue l'information déclarée par les fichiers, les contrôles GitHub réellement réussis, l'état observé sur Render et les vérifications encore nécessaires. Aucun besoin institutionnel n'est inféré des volumes.
+Ce relevé distingue l'information déclarée par les fichiers, les contrôles GitHub réellement réussis, l'état observé sur Render et les vérifications encore nécessaires. Aucun besoin institutionnel n'est inféré des volumes.
 
 ## 1. Corpus et unités observés
 

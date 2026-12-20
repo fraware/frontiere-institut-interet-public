@@ -2,7 +2,7 @@
 
 **Date :** 4 novembre 2026  
 **Statut :** proposition méthodologique à examiner ; aucune expérimentation opérationnelle nouvelle attestée.  
-**Périmètre :** étude des besoins scientifiques et techniques réels, en complément du [protocole v1.1](PROTOCOLE_V1.1.md), des [règles de décision](REGLES_DECISION.md) et du [plan de douze semaines](PLAN_12_SEMAINES.md).
+**Périmètre :** étude des besoins scientifiques et techniques réels, en complément du [protocole v1.1](PROTOCOLE_V1.1.md) et des [règles de décision](REGLES_DECISION.md).
 
 ## 1. Problème examiné
 
