@@ -1,5 +1,7 @@
 # Analyse des délais — version 3
 
+> La [lecture révisée du cas de l’IGN](CHRONOLOGIES.md#s016) distingue la cible d’effectif et les recrutements prévus. Le texte ci-dessous retrace la troisième version de l’analyse.
+
 L'approfondissement des cinq chronologies prioritaires fait passer de cinq à six le nombre de cas fournissant un intervalle directement exploitable dans un parcours de capacité.
 
 ## Nouveau segment directement mesurable

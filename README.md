@@ -8,6 +8,8 @@ En avril 2025, le directeur général de France compétences explique au Sénat 
 
 Frontière étudie le parcours d’un besoin public, de son expression à la première contribution utile. Les [dix chronologies commentées](docs/CHRONOLOGIES.md) permettent d’examiner chaque événement, de retrouver sa source et de discuter ce qu’elle établit.
 
+[Lire l’étude sur les délais](docs/DELAIS_ET_PREUVES.md) · [Comparer les voies de mobilisation](docs/COMPARER_LES_VOIES.md)
+
 ## Explorer les travaux
 
 [Recherche](docs/INDEX.md#recherche) · [Méthodes](docs/INDEX.md#méthodes) · [Résultats](docs/INDEX.md#résultats) · [Données](docs/INDEX.md#données) · [Logiciel](docs/INDEX.md#logiciel) · [Reproduction](docs/INDEX.md#reproduction)

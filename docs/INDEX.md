@@ -12,6 +12,9 @@ Quels obstacles retardent la contribution scientifique ?
 
 ### Questions et hypothèses
 
+- [Quel délai les documents publics permettent-ils de mesurer ?](DELAIS_ET_PREUVES.md)
+- [Comparer les voies de mobilisation des compétences](COMPARER_LES_VOIES.md)
+
 - [Protocole FRONTIÈRE — version 1.1](PROTOCOLE_V1.1.md)
 - [Repères de lecture](REPERES_DE_LECTURE.md)
 - [Portée des résultats et questions ouvertes](ETAT_DU_PROJET.md)
