@@ -7,8 +7,10 @@ Pour examiner un résultat, partir des [dix chronologies](CHRONOLOGIES.md). Chaq
 | Question | Ressources |
 | --- | --- |
 | Quel délai mesure-t-on ? | [Analyse des délais](ANALYSE_DELAIS_V10.md) et [données d’exécution nécessaires](EXECUTION_TERRAIN_V1.md) |
+| Quelle source consulter pour cette enquête ? | [Répertoire thématique des sources publiques](SOURCES.md) |
 | Comment retrouver une institution ? | [Référentiel](REFERENTIEL_INSTITUTIONNEL_V1.md) et [recherche de compétences](RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md) |
 | Que révèle un marché public ? | [Six études de cas](SIX_CAS_PILOTES_BOAMP_2026-10.md) et [appariement des avis et des attributions](RAPPROCHEMENT_REFERENCES_DECP_BOAMP_V1.md) |
+| Comment rapprocher les financements associatifs ? | [Exemple budgétaire et protocole](FINANCEMENTS_ASSOCIATIFS.md) |
 | Comment refaire les calculs ? | [Reproductibilité](REPRODUCTIBILITE.md) et [architecture](ARCHITECTURE.md) |
 | Comment comparer les méthodes ? | [Mesures](EVALUATION_TECHNIQUE_V0.5.md) et [séances indépendantes](../evaluation/PROTOCOLE_SESSIONS_INDEPENDANTES_V1.md) |
 

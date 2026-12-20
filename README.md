@@ -15,6 +15,7 @@ Frontière étudie le parcours d’un besoin public, de son expression à la pre
 | Quel délai mesurer pour un recrutement ou un avis scientifique ? | [Quatre cas et règles de calcul](docs/EXECUTION_TERRAIN_V1.md) |
 | Comment distinguer une intention d’une action réalisée ? | [Rectification sur la sûreté nucléaire](donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md) |
 | Comment repérer un besoin dans les marchés publics ? | [Six études de cas](docs/SIX_CAS_PILOTES_BOAMP_2026-10.md) |
+| Quelle source consulter pour cette enquête ? | [Répertoire thématique des sources publiques](docs/SOURCES.md) |
 | Où chercher une compétence publique ? | [Référentiel institutionnel](institutionnel/README.md) et [méthode de recherche](docs/RECHERCHE_CAPACITES_INSTITUTIONNELLES_V1.md) |
 | Comment évaluer la méthode ? | [Protocole de comparaison](docs/EVALUATION_TECHNIQUE_V0.5.md) et [jeu réservé](evaluation/README.md) |
 

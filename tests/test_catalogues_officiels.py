@@ -44,3 +44,43 @@ def test_sources_hal_cordis_restent_candidats_sans_ingestion():
     assert "sans_ingestion" in cordis["statut"]
     assert "clé" in cordis["remarque"]
     assert "quotas" in cordis["remarque"]
+
+
+def test_repertoire_public_et_registre_concordent():
+    """Chaque fiche figure une fois sous le bon usage avec son lien et son producteur."""
+    registre = json.loads(REGISTRE.read_text(encoding="utf-8"))
+    guide = REGISTRE.parents[2] / "docs" / "SOURCES.md"
+    sections = {}
+    for ligne in guide.read_text(encoding="utf-8").splitlines():
+        if ligne.startswith("## "):
+            titre = ligne[3:]
+            assert titre not in sections
+            sections[titre] = []
+        elif ligne.startswith("| ["):
+            sections[titre].append(ligne)
+    fiches = registre["catalogues"]
+    assert set(sections) == {fiche["usage"] for fiche in fiches}
+    for usage, lignes in sections.items():
+        attendues = [
+            f'| [{f["nom"]}](<{f["documentation"]}>) | {f["producteur"]} |'
+            for f in fiches if f["usage"] == usage
+        ]
+        assert sorted(lignes) == sorted(attendues)
+
+
+def test_dates_et_statuts_des_sources_documentaires():
+    from datetime import date
+
+    registre = json.loads(REGISTRE.read_text(encoding="utf-8"))
+    version = date.fromisoformat(registre["version"])
+    for fiche in registre["catalogues"]:
+        if fiche["statut"] != "decouverte_documentaire_uniquement":
+            continue
+        assert fiche["ingestion_testee"] is False
+        jour = fiche["date_observation_documentaire"]
+        if jour is not None:
+            assert date.fromisoformat(jour).isoformat() == jour
+            assert date.fromisoformat(jour) <= version
+        assert isinstance(fiche["formats_documentes"], list)
+        assert fiche["licence"].strip()
+        assert fiche["acces"].strip()
