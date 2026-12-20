@@ -1,0 +1,56 @@
+name: Reconstitution des observations BOAMP et DECP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/reprise-acheteurs.yml"
+      - "scripts/verifier_reprise_acheteurs.py"
+      - "scripts/reprendre_acheteurs.sh"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: reprise-acheteurs
+  cancel-in-progress: false
+
+jobs:
+  reprise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Retrouver la série de la branche principale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source_id=$(gh run list --workflow index-boamp-historique.yml --branch main \
+            --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          [[ "$source_id" =~ ^[0-9]+$ ]]
+          gh run download "$source_id" --name "index-public-boamp-$source_id" --dir "$RUNNER_TEMP/index"
+          mkdir "$RUNNER_TEMP/reprise"
+          printf '%s\n' "$source_id" "$GITHUB_SHA" > "$RUNNER_TEMP/reprise/origine.txt"
+      - name: Contrôler les réponses et reconstruire les dossiers
+        run: bash scripts/reprendre_acheteurs.sh "$RUNNER_TEMP/index" "$RUNNER_TEMP/reprise"
+      - name: Inventorier également les étapes partielles
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/reprise"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum --check --quiet SHA256SUMS
+          sha256sum SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reprise-acheteurs-${{ github.run_id }}
+          path: ${{ runner.temp }}/reprise/
+          retention-days: 90
+          if-no-files-found: error
