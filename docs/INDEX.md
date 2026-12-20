@@ -12,6 +12,7 @@ Quels obstacles retardent la contribution scientifique ?
 
 ### Questions et hypothèses
 
+- [Que mesure le délai qui sépare un avis d’un acte public ?](DELAIS_AVIS_JORF.md)
 - [Quand la publication inverse l’ordre d’un avis et d’une décision](AVIS_ET_DECISIONS.md)
 
 - [Quel délai les documents publics permettent-ils de mesurer ?](DELAIS_ET_PREUVES.md)

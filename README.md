@@ -10,6 +10,8 @@ Frontière étudie le parcours d’un besoin public, de son expression à la pre
 
 [Lire l’étude sur les délais](docs/DELAIS_ET_PREUVES.md) · [Comparer les voies de mobilisation](docs/COMPARER_LES_VOIES.md)
 
+[Que mesure le délai qui sépare un avis d’un acte public ?](docs/DELAIS_AVIS_JORF.md) · 1 536 actes, six organismes recherchés et les limites de la comparaison.
+
 [Quand la publication inverse l’ordre d’un avis et d’une décision](docs/AVIS_ET_DECISIONS.md) · 17 avis de la Haute Autorité de santé et quatre arrêtés rapprochés.
 
 ## Explorer les travaux

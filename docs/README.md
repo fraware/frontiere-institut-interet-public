@@ -2,6 +2,8 @@
 
 Une administration cherche à faire transcrire ses réunions. La délibération qui autorise un essai, le premier compte rendu produit et le temps de travail économisé répondent à trois questions différentes. Le [cas de La Fibre64](DELIBERATIONS_LOCALES.md) montre comment distinguer ces étapes lorsque les pièces disponibles sont incomplètes.
 
+[Avis et actes du Journal officiel](DELAIS_AVIS_JORF.md) · [Reproduire les calculs](../donnees/jorf/README.md)
+
 [Étude sur les délais](DELAIS_ET_PREUVES.md) · [Comparaison des voies de mobilisation](COMPARER_LES_VOIES.md) · [Reprise des 60 avis](REPRODUCTIBILITE.md#reconstituer-les-dossiers-de-lecture-de-60-avis)
 
 ## Six parcours
