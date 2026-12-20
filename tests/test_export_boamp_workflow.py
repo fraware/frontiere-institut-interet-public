@@ -14,7 +14,7 @@ def test_export_boamp_sans_ecriture_vers_depot():
     assert "contents: write" not in contenu
     assert "scripts/exporter_archive_boamp.py exporter" in contenu
     assert "scripts/exporter_archive_boamp.py verifier" in contenu
-    assert "actions/upload-artifact@v4" in contenu
+    assert "actions/upload-artifact@v7" in contenu
     assert "retention-days: 30" in contenu
     assert 'REVISION=$(git rev-parse HEAD)' in contenu
     assert "sha256_paquet" in contenu
