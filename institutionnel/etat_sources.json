@@ -1,33 +1,33 @@
 {
   "nombre_sources": 15,
-  "observe_le": "2026-10-15T09:54:29+00:00",
+  "observe_le": "2026-12-21T12:58:35+00:00",
   "registre_version": "1.4",
   "sources": [
     {
       "cadence_attendue": "quotidienne_ou_evenementielle",
       "criticite": "critique",
       "fraicheur": {
-        "age_jours": 5,
+        "age_jours": 0,
         "seuil_jours": 14,
         "statut": "FRAIS"
       },
       "nom": "Référentiel de l'organisation administrative de l'État",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-09T10:14:34.699000+00:00",
+        "derniere_mise_a_jour": "2026-12-21T07:41:30.988000+00:00",
         "derniere_modification": "2025-12-11T16:33:55.359000+00:00",
-        "empreinte": "ca6a3a542b37a200d01f39e104330c18f92cffa7034797c8341e479099a8c82b",
+        "empreinte": "c0056850ce10462aec929f5b3fe262bb1aec25e9d7c1db3d1aa723bef06e3429",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "57343feb88ee3823b0d1b934",
         "licence": "fr-lo",
         "ressources": [
           {
-            "derniere_modification": "2026-10-09T10:14:34.699416+00:00",
+            "derniere_modification": "2026-12-21T07:41:30.988239+00:00",
             "disponible": true,
-            "empreinte_source": "387281ab9500633b0724335800fad2e25cd4512a",
+            "empreinte_source": "d8ec2bde77244e8736db95d140f5885a446f5ec1",
             "format": "zip",
             "id": "462274f2-b494-469f-81c3-e63a22ce2ff3",
-            "taille": 33914,
+            "taille": 45629,
             "titre": "Référentiel : flux année courante zippé au format JSON",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/RefOrgaAdminEtat/FluxAnneeCourante/",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/462274f2-b494-469f-81c3-e63a22ce2ff3"
@@ -55,12 +55,12 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/a2c205f5-6371-4fed-abcc-0ed2cf6dddc4"
           },
           {
-            "derniere_modification": "2026-10-09T02:32:03+00:00",
+            "derniere_modification": "2026-12-21T03:32:03+00:00",
             "disponible": true,
-            "empreinte_source": "0240e590f0a6e78329741222e2a74aa19e263a2b",
+            "empreinte_source": "cc76f7e3f3eb55719c97bc02f1d48a24a9b54d21",
             "format": "zip",
             "id": "d0158eb2-6772-49c2-afb1-732e573ba1e5",
-            "taille": 3174921,
+            "taille": 3178366,
             "titre": "Dernier référentiel zippé au format JSON",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/RefOrgaAdminEtat/FluxAnneeCourante/dila_refOrga_admin_Etat_fr_latest.zip",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/d0158eb2-6772-49c2-afb1-732e573ba1e5"
@@ -80,22 +80,22 @@
         "titre": "Référentiel de l'organisation administrative de l'Etat",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dila_roae"
     },
     {
       "cadence_attendue": "quotidienne_ou_evenementielle",
       "criticite": "critique",
       "fraicheur": {
-        "age_jours": 6,
+        "age_jours": 0,
         "seuil_jours": 14,
         "statut": "FRAIS"
       },
       "nom": "Annuaire de l'administration — Base de données locales",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-09T02:38:10+00:00",
+        "derniere_mise_a_jour": "2026-12-21T03:38:07+00:00",
         "derniere_modification": "2026-03-04T15:21:07.215000+00:00",
-        "empreinte": "7b6afc6440f91acee6e7ae27be6e8755c564df13cca08cee40348cd81710808a",
+        "empreinte": "afb60400ff0ff3ccdca49a3bda338e2431a76a8c27fb1b557080a286fcb1b8bb",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "53699fe4a3a729239d206227",
@@ -113,18 +113,18 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/120efe64-a749-42b7-b1bf-d92e6e3f2fa9"
           },
           {
-            "derniere_modification": "2025-10-15T09:08:38+00:00",
+            "derniere_modification": "2025-10-31T11:15:00+00:00",
             "disponible": true,
-            "empreinte_source": "512cccd1dee1534679998c4501282b66693c5262",
+            "empreinte_source": "f4bc57b9c00b77fa657e6fae11affecd4b6cb94e",
             "format": "pdf",
             "id": "34ffc308-a0fc-463a-8cd5-063d7901dead",
-            "taille": 476281,
+            "taille": 474252,
             "titre": "Présentation de l'API Annuaire de l'administration et des services publics ",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/Base_donn%c3%83%c2%a9es_locales/DILA_API-Annuaire_l_administration_Service-public.gouv.fr_Presentation_20251001.pdf",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/34ffc308-a0fc-463a-8cd5-063d7901dead"
           },
           {
-            "derniere_modification": "2026-10-09T02:38:10+00:00",
+            "derniere_modification": "2026-12-21T03:38:07+00:00",
             "disponible": true,
             "empreinte_source": null,
             "format": "json",
@@ -135,12 +135,12 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/73302880-e4df-4d4c-8676-1a61bb997f3d"
           },
           {
-            "derniere_modification": "2025-10-15T09:05:53+00:00",
+            "derniere_modification": "2025-10-31T11:09:03+00:00",
             "disponible": true,
-            "empreinte_source": "aac9d350598e481bc0eb1df0ca30dfa1b46de34d",
+            "empreinte_source": "60044505f9c0583ab2dc73bec9f17859ecd91ad0",
             "format": "pdf",
             "id": "8c5e2022-ea88-4030-a16b-90804810336d",
-            "taille": 480126,
+            "taille": 478812,
             "titre": "Présentation de l'API Annuaire de l'administration : compétence géographique des services locaux",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/Base_donn%c3%83%c2%a9es_locales/DILA_API-Annuaire_l_administration_competence_geographique_Service-public.gouv.fr_Presentation_20251001.pdf",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/8c5e2022-ea88-4030-a16b-90804810336d"
@@ -160,7 +160,7 @@
         "titre": "Service-public.gouv.fr - Annuaire de l’administration - Base de données locales",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dila_annuaire_local"
     },
     {
@@ -174,52 +174,52 @@
       "nom": "Annuaire de l'administration — Compétence géographique locale",
       "observation": {
         "derniere_modification_http": null,
-        "empreinte": "e6c3fe6929e3232f27301438657fdc6674fd0ffc0d4729ae1c19b2054dadf44b",
-        "empreinte_partielle": "f9b27c5c379ce7a96a69623e38b817212ad61dd1b352e75e2999bcca79d6aca9",
+        "empreinte": "8eccd38c6134793c4ba664c4450da3b0a5b558a080a8ba56d65dd39d8d403ba2",
+        "empreinte_partielle": "e277e1957087a4b515fcba2efa40488edb22b5a6ee8d4d145db8071422f29d7c",
         "etag": null,
         "etat_http": 200,
-        "taille_http": "318169",
+        "taille_http": "324009",
         "type_observation": "page_officielle",
         "url": "https://api-lannuaire.service-public.gouv.fr/explore/dataset/api-lannuaire-administration-locale-competence-geographique/"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dila_competence_geographique"
     },
     {
       "cadence_attendue": "annuelle_avec_verification_hebdomadaire",
       "criticite": "critique",
       "fraicheur": {
-        "age_jours": 287,
+        "age_jours": 354,
         "seuil_jours": 400,
         "statut": "FRAIS"
       },
       "nom": "Code officiel géographique 2026",
       "observation": {
         "derniere_modification_http": null,
-        "empreinte": "4cdd892b542f332e9b1265ca4f75ee6afb84dbf27bdc6abd91f2eb6583bcc7dc",
-        "empreinte_partielle": "262b67dd4c62fb11865da207a41fe0b89aa3b783ea739febf9890bb6f4baedd5",
+        "empreinte": "9e94ff3b0a474ab3be52fb58c3236567b130db7beb293f8b2987c744daf61f67",
+        "empreinte_partielle": "fe8cecbc6bf482db0808b6247d1d71fc0a8a282f5e6fa6145423b74f682f7166",
         "etag": null,
         "etat_http": 200,
         "taille_http": null,
         "type_observation": "page_officielle",
         "url": "https://www.insee.fr/fr/information/8740222"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "insee_cog"
     },
     {
       "cadence_attendue": "frequente",
       "criticite": "critique",
       "fraicheur": {
-        "age_jours": 1,
+        "age_jours": 0,
         "seuil_jours": 21,
         "statut": "FRAIS"
       },
       "nom": "Base nationale sur les intercommunalités",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-14T04:29:15.073000+00:00",
+        "derniere_mise_a_jour": "2026-12-21T06:04:48.715000+00:00",
         "derniere_modification": "2026-07-13T07:59:34.424000+00:00",
-        "empreinte": "b5b3085bc53dfc83c4c6ac6af3d01e04cec85ad9eeb41f2ae1aa5f386f81e7ee",
+        "empreinte": "2c2416737631f9e3a3f5482f29cd7cc021289f8342e0809622c3c66c4b9b4430",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "5e1f20058b4c414d3f94460d",
@@ -240,12 +240,12 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/25571b3e-a5ce-4567-bfb4-650504644d7b"
           },
           {
-            "derniere_modification": "2026-10-14T04:29:15.073304+00:00",
+            "derniere_modification": "2026-12-21T06:04:48.715069+00:00",
             "disponible": true,
-            "empreinte_source": "8e0d9c6750ff4e24603a319af4ec3274dfcc73f8",
+            "empreinte_source": "5f90c647183788c8f89ec786e5b9d0451ad258df",
             "format": "xlsx",
             "id": "348cc004-22b4-4b12-9281-b00d4ccb1d88",
-            "taille": 79315266,
+            "taille": 80278755,
             "titre": "Export BANATIC issu du site officiel",
             "url": "https://www.banatic.interieur.gouv.fr/consultation/api/export/pregenere/telecharger/France",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/348cc004-22b4-4b12-9281-b00d4ccb1d88"
@@ -324,21 +324,29 @@
         "titre": "Base nationale sur les intercommunalités",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dgcl_banatic"
     },
     {
       "cadence_attendue": "annuelle",
-      "code_erreur": "ACCES_REFUSE_CLIENT_AUTOMATISE",
       "criticite": "haute",
-      "erreur": "HTTPError: HTTP Error 403: Forbidden",
       "fraicheur": {
         "age_jours": null,
-        "seuil_jours": null,
-        "statut": "ERREUR"
+        "seuil_jours": 400,
+        "statut": "INDETERMINE"
       },
       "nom": "Opérateurs de l'État — PLF 2026",
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observation": {
+        "derniere_modification_http": null,
+        "empreinte": "922ff56cbae67411cb56de192f622a1bc3d35408af7bf48ee256a2b83414862c",
+        "empreinte_partielle": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+        "etag": null,
+        "etat_http": 200,
+        "taille_http": "212",
+        "type_observation": "page_officielle",
+        "url": "https://www.budget.gouv.fr/documentation/file-download/31510"
+      },
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "budget_operateurs_2026"
     },
     {
@@ -352,7 +360,7 @@
         "statut": "ERREUR"
       },
       "nom": "Autorités administratives indépendantes et autorités publiques indépendantes",
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "legifrance_aai_api"
     },
     {
@@ -365,9 +373,9 @@
       },
       "nom": "Journal officiel — Lois et décrets",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-14T04:42:59.069000+00:00",
-        "derniere_modification": "2026-07-31T16:24:39.209000+00:00",
-        "empreinte": "e8c447f67f13003a0aaeb8eaf1b4ce513a449c84cdca8efe27467d51b6f889a9",
+        "derniere_mise_a_jour": "2026-12-20T02:04:30.991000+00:00",
+        "derniere_modification": "2026-11-09T10:48:41.217000+00:00",
+        "empreinte": "dfbf3f0ac629d94fcd878e312e92da68e5361e556d3ccda8d831e0f843b0fd38",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "53ca3560a3a7294a1ddd784e",
@@ -399,23 +407,23 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/28dbc276-ab81-4902-8569-cd61776016a6"
           },
           {
-            "derniere_modification": "2026-10-14T03:33:19.487247+00:00",
+            "derniere_modification": "2026-12-20T02:04:30.991389+00:00",
             "disponible": true,
-            "empreinte_source": "9a56379c3120740d6bbe3ac1f9dd3ef0ebe09d74",
+            "empreinte_source": "012ca18a333bdc12abb99cd2a0f82210a6163300",
             "format": "xml",
             "id": "4ec72a95-2113-4f90-a632-0aeace534f71",
-            "taille": 149302,
+            "taille": 15366,
             "titre": "JORF simple",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/JORFSIMPLE/",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/4ec72a95-2113-4f90-a632-0aeace534f71"
           },
           {
-            "derniere_modification": "2026-10-14T04:42:59.069566+00:00",
+            "derniere_modification": "2026-12-20T01:21:22.757742+00:00",
             "disponible": true,
-            "empreinte_source": "f8aac469df35ee34de94536dc0a0661d3beabd66",
+            "empreinte_source": "cca17a905637d7b84fab97bb197f2b4a0d917fe4",
             "format": "xml",
             "id": "825258fd-8d0c-4356-b684-b33b72b2e81f",
-            "taille": 144238,
+            "taille": 14868,
             "titre": "JORF Données légales ",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/JORF/",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/825258fd-8d0c-4356-b684-b33b72b2e81f"
@@ -423,10 +431,10 @@
           {
             "derniere_modification": "2017-08-28T16:54:30+00:00",
             "disponible": true,
-            "empreinte_source": null,
+            "empreinte_source": "3caa67b3c196824041764f8739d661465bf99103",
             "format": "pdf",
             "id": "a57e6f65-58ca-48bf-b527-37fd88cfcb71",
-            "taille": null,
+            "taille": 60433,
             "titre": "Présentation du JORF",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/JORF/DILA_JORF_Presentation_20170824.pdf",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/a57e6f65-58ca-48bf-b527-37fd88cfcb71"
@@ -435,7 +443,7 @@
         "titre": "JORF: les données de l'édition ''Lois et décrets'' du Journal officiel ",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dila_jorf"
     },
     {
@@ -450,7 +458,7 @@
       "observation": {
         "derniere_mise_a_jour": "2026-04-16T05:56:00+00:00",
         "derniere_modification": "2026-07-31T16:07:16.243000+00:00",
-        "empreinte": "c2a94457475b92a4281c55e561fa26eeec4f8b2479b61966af9cddb504dedf8d",
+        "empreinte": "434f817c3a10e396d001654cc3ef90a35b16c15e57f209a9c05cc17ee8ec2132",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "598d7459c751df5a5e67466d",
@@ -459,10 +467,10 @@
           {
             "derniere_modification": "2017-08-29T05:44:00+00:00",
             "disponible": true,
-            "empreinte_source": null,
+            "empreinte_source": "29bb2cd983e9d2cacb4fd026a44325851299cc77",
             "format": "pdf",
             "id": "a8be71be-a5b7-4885-8713-514cc0306a93",
-            "taille": null,
+            "taille": 53231,
             "titre": "Présentation du protocole du Gouvernement",
             "url": "https://echanges.dila.gouv.fr/OPENDATA/Protocole_du_Gouvernement/DILA_Protocole-Gouvernement_Presentation20170824.pdf",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/a8be71be-a5b7-4885-8713-514cc0306a93"
@@ -482,7 +490,7 @@
         "titre": "Protocole du Gouvernement",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "dila_protocole_gouvernement"
     },
     {
@@ -496,15 +504,15 @@
       "nom": "Principaux établissements d'enseignement supérieur",
       "observation": {
         "derniere_modification_http": null,
-        "empreinte": "c6ef36d3076c0c5223c8bcbbac2f71100eea205090a9859429c81beed1b9faba",
-        "empreinte_partielle": "e7ebb09a9b02c71bba677fa5d73bc4d34824d0fd04c4a8ee147969388ae6ccd8",
+        "empreinte": "6758e9b082e9aca2be5d498cf998ac61e13b155d1f48644b5612ed6332181692",
+        "empreinte_partielle": "e63d71f0e78d1ea2b5e0594ca17bf525fe0e0862763365b581f670c44033a3eb",
         "etag": null,
         "etat_http": 200,
-        "taille_http": "123470",
+        "taille_http": "127577",
         "type_observation": "page_officielle",
         "url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-principaux-etablissements-enseignement-superieur/"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "mesr_etablissements"
     },
     {
@@ -518,15 +526,15 @@
       "nom": "Répertoire national des structures de recherche",
       "observation": {
         "derniere_modification_http": null,
-        "empreinte": "3e9d5a0027834cefd0cf86c47d8a6583aa67f34ff2460a003db534f0c1424f26",
-        "empreinte_partielle": "ae17e4a38cf5fa683cba8fd27c8b1e3d7b17951ff7b475f73dffc9a8c0e20299",
+        "empreinte": "c7c8a666afa0c90ffcea9a18c379a9dfa58d3fa573f7bc8d1e6d0fc8af4a5174",
+        "empreinte_partielle": "3bdb1673b703e7af5656e293e84b9831b171ddd762d0f78236392edb475ccd2a",
         "etag": null,
         "etat_http": 200,
-        "taille_http": "122085",
+        "taille_http": "126188",
         "type_observation": "page_officielle",
         "url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-repertoire-national-structures-recherche/"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "mesr_rnsr"
     },
     {
@@ -540,15 +548,15 @@
       "nom": "Structures de recherche publiques actives — RNSR",
       "observation": {
         "derniere_modification_http": null,
-        "empreinte": "4466d6eeb09fb2555ac577bfb61a997d43c12d1f1744f3abebb418903b324c21",
-        "empreinte_partielle": "7545669b73282097390e4d2048985681a3a7a7abaf8a9297c9f99bc8c90888d6",
+        "empreinte": "dc3beec69dce27373c5790815ad50247a5c85436c35dcd23aa1e65d9750da92f",
+        "empreinte_partielle": "689ea938637cf4feb403e579fa3231fc8f03e71b147101993ff26635a09488ac",
         "etag": null,
         "etat_http": 200,
-        "taille_http": "121879",
+        "taille_http": "125980",
         "type_observation": "page_officielle",
         "url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-structures-recherche-publiques-actives/"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "mesr_rnsr_structures_actives"
     },
     {
@@ -561,14 +569,28 @@
       },
       "nom": "FINESS — Structures",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-15T02:17:27.560000+00:00",
-        "derniere_modification": "2026-10-15T02:17:27.561000+00:00",
-        "empreinte": "5ea37b36f863dbce4b1dfaf85485218fa5d5c367b6827b049d7543f754a8d2c6",
+        "derniere_mise_a_jour": "2026-12-21T03:24:12.040000+00:00",
+        "derniere_modification": "2026-12-21T03:24:12.059000+00:00",
+        "empreinte": "a1609e9627e357e3842101e0af4ed5acf3fa187f763a36751825b530818a715d",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "69fb10fd3d405934d1077e01",
         "licence": "lov2",
         "ressources": [
+          {
+            "derniere_modification": "2026-12-01T03:24:47.558000+00:00",
+            "disponible": true,
+            "empreinte_source": {
+              "type": "sha1",
+              "value": "fb47ae9a502f9838e01b31dc656439aa6ec4f79a"
+            },
+            "format": "json.gz",
+            "id": "489f0a3f-a485-4edb-9aa6-1c5d4861e89e",
+            "taille": 52009189,
+            "titre": "finess-structures-mensuel-202611.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-structures-1/20261201-032442/finess-structures-mensuel-202611.json.gz",
+            "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/489f0a3f-a485-4edb-9aa6-1c5d4861e89e"
+          },
           {
             "derniere_modification": "2026-08-01T04:15:18.009000+00:00",
             "disponible": true,
@@ -584,17 +606,31 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/7b8218bc-faf9-4660-a8d8-1027e5679f08"
           },
           {
-            "derniere_modification": "2026-10-15T02:17:27.560000+00:00",
+            "derniere_modification": "2026-11-01T03:22:10.634000+00:00",
             "disponible": true,
             "empreinte_source": {
               "type": "sha1",
-              "value": "ea66656a2979b10ff45d4aaaf8a767021c7ff204"
+              "value": "fae0829b9b744f4e465cdbab18c22b198987c672"
+            },
+            "format": "json.gz",
+            "id": "9f714ec9-3f0b-4ad5-a08c-4a7c6fa4f111",
+            "taille": 51753164,
+            "titre": "finess-structures-mensuel-202610.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-structures-1/20261101-032138/finess-structures-mensuel-202610.json.gz",
+            "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/9f714ec9-3f0b-4ad5-a08c-4a7c6fa4f111"
+          },
+          {
+            "derniere_modification": "2026-12-21T03:24:12.040000+00:00",
+            "disponible": true,
+            "empreinte_source": {
+              "type": "sha1",
+              "value": "01e81c75b420e65ab520b0ee591b53eaef5b8c40"
             },
             "format": "json.gz",
             "id": "cd493959-fb03-41e5-9347-0edd14dfbc22",
-            "taille": 51622624,
-            "titre": "finess-structures-journalier-20261015.json.gz",
-            "url": "https://static.data.gouv.fr/resources/finess-structures-1/20261015-021720/finess-structures-journalier-20261015.json.gz",
+            "taille": 52181925,
+            "titre": "finess-structures-journalier-20261221.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-structures-1/cd493959-fb03-41e5-9347-0edd14dfbc22/20261221-032410/finess-structures-journalier-20261221.json.gz",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/cd493959-fb03-41e5-9347-0edd14dfbc22"
           },
           {
@@ -629,7 +665,7 @@
         "titre": "FINESS - Structures",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "ans_finess_structures"
     },
     {
@@ -642,9 +678,9 @@
       },
       "nom": "FINESS — Activités",
       "observation": {
-        "derniere_mise_a_jour": "2026-10-15T02:17:39.497000+00:00",
-        "derniere_modification": "2026-10-15T02:17:39.497000+00:00",
-        "empreinte": "97997d5f604ff9ac111e869a15cc1a8a07ec4b2d6a5f2e00dfb7117d4340f99e",
+        "derniere_mise_a_jour": "2026-12-21T03:24:16.310000+00:00",
+        "derniere_modification": "2026-12-21T03:24:16.324000+00:00",
+        "empreinte": "9b6fe75a5e9c4f31e8536cf0443f5b0ef57444004c443667e69a5c2485adac7e",
         "etag": null,
         "etat_http": 200,
         "id_jeu": "69faffb8789b9dc5135058b1",
@@ -663,6 +699,34 @@
             "titre": "finess-activites-mensuel-202609.json.gz",
             "url": "https://static.data.gouv.fr/resources/finess-activites-1/20261001-021946/finess-activites-mensuel-202609.json.gz",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/18cd94a1-cba6-436c-8a34-512b17417687"
+          },
+          {
+            "derniere_modification": "2026-11-01T03:22:50.307000+00:00",
+            "disponible": true,
+            "empreinte_source": {
+              "type": "sha1",
+              "value": "2a54338bf077afb7859bdc8438b49c465a799a75"
+            },
+            "format": "json.gz",
+            "id": "5a187a8a-8215-4d5e-bd9c-1ed5e0000f72",
+            "taille": 61414912,
+            "titre": "finess-activites-mensuel-202610.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-activites-1/20261101-032213/finess-activites-mensuel-202610.json.gz",
+            "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/5a187a8a-8215-4d5e-bd9c-1ed5e0000f72"
+          },
+          {
+            "derniere_modification": "2026-12-01T03:24:56.528000+00:00",
+            "disponible": true,
+            "empreinte_source": {
+              "type": "sha1",
+              "value": "efa66f1677991bb7dde070f7d7ee86daeae6f011"
+            },
+            "format": "json.gz",
+            "id": "69ce0944-0dd6-4efa-8dff-30812d5e7f25",
+            "taille": 61884699,
+            "titre": "finess-activites-mensuel-202611.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-activites-1/20261201-032454/finess-activites-mensuel-202611.json.gz",
+            "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/69ce0944-0dd6-4efa-8dff-30812d5e7f25"
           },
           {
             "derniere_modification": "2026-08-01T04:15:23.341000+00:00",
@@ -693,24 +757,24 @@
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/d620a995-68b7-42a7-a02c-cb522748bc6b"
           },
           {
-            "derniere_modification": "2026-10-15T02:17:39.497000+00:00",
+            "derniere_modification": "2026-12-21T03:24:16.310000+00:00",
             "disponible": true,
             "empreinte_source": {
               "type": "sha1",
-              "value": "ce48924f74dd6ae8dcb52083ab5d899f42744112"
+              "value": "923074d1472cfae87cfa0cc05bbfb1328facd29e"
             },
             "format": "json.gz",
             "id": "ed12913c-6bb2-4e47-8434-2f6e4f961c8e",
-            "taille": 58998220,
-            "titre": "finess-activites-journalier-20261015.json.gz",
-            "url": "https://static.data.gouv.fr/resources/finess-activites-1/20261015-021729/finess-activites-journalier-20261015.json.gz",
+            "taille": 62288858,
+            "titre": "finess-activites-journalier-20261221.json.gz",
+            "url": "https://static.data.gouv.fr/resources/finess-activites-1/ed12913c-6bb2-4e47-8434-2f6e4f961c8e/20261221-032414/finess-activites-journalier-20261221.json.gz",
             "url_stable": "https://www.data.gouv.fr/api/1/datasets/r/ed12913c-6bb2-4e47-8434-2f6e4f961c8e"
           }
         ],
         "titre": "FINESS - Activités",
         "type_observation": "metadonnees_data_gouv"
       },
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "ans_finess_activites"
     },
     {
@@ -724,7 +788,7 @@
         "statut": "ERREUR"
       },
       "nom": "Portefeuille de l'Agence des participations de l'État",
-      "observe_le": "2026-10-15T09:54:29+00:00",
+      "observe_le": "2026-12-21T12:58:35+00:00",
       "source_id": "ape_portefeuille"
     }
   ],

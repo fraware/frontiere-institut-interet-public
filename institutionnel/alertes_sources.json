@@ -1,17 +1,39 @@
 {
   "alertes": [
     {
-      "ancienne_empreinte": "2ddbb68581981ee61c1c38379789fcca128fa2b82ea9f78de4d30ec73ffcb798",
+      "ancienne_empreinte": "ca6a3a542b37a200d01f39e104330c18f92cffa7034797c8341e479099a8c82b",
       "criticite": "critique",
-      "nouvelle_empreinte": "e6c3fe6929e3232f27301438657fdc6674fd0ffc0d4729ae1c19b2054dadf44b",
+      "nouvelle_empreinte": "c0056850ce10462aec929f5b3fe262bb1aec25e9d7c1db3d1aa723bef06e3429",
+      "source_id": "dila_roae",
+      "type": "SOURCE_MODIFIEE"
+    },
+    {
+      "ancienne_empreinte": "7b6afc6440f91acee6e7ae27be6e8755c564df13cca08cee40348cd81710808a",
+      "criticite": "critique",
+      "nouvelle_empreinte": "afb60400ff0ff3ccdca49a3bda338e2431a76a8c27fb1b557080a286fcb1b8bb",
+      "source_id": "dila_annuaire_local",
+      "type": "SOURCE_MODIFIEE"
+    },
+    {
+      "ancienne_empreinte": "e6c3fe6929e3232f27301438657fdc6674fd0ffc0d4729ae1c19b2054dadf44b",
+      "criticite": "critique",
+      "nouvelle_empreinte": "8eccd38c6134793c4ba664c4450da3b0a5b558a080a8ba56d65dd39d8d403ba2",
       "source_id": "dila_competence_geographique",
       "type": "SOURCE_MODIFIEE"
     },
     {
-      "criticite": "haute",
-      "detail": "HTTPError: HTTP Error 403: Forbidden",
-      "source_id": "budget_operateurs_2026",
-      "type": "ACCES_REFUSE_CLIENT_AUTOMATISE"
+      "ancienne_empreinte": "4cdd892b542f332e9b1265ca4f75ee6afb84dbf27bdc6abd91f2eb6583bcc7dc",
+      "criticite": "critique",
+      "nouvelle_empreinte": "9e94ff3b0a474ab3be52fb58c3236567b130db7beb293f8b2987c744daf61f67",
+      "source_id": "insee_cog",
+      "type": "SOURCE_MODIFIEE"
+    },
+    {
+      "ancienne_empreinte": "b5b3085bc53dfc83c4c6ac6af3d01e04cec85ad9eeb41f2ae1aa5f386f81e7ee",
+      "criticite": "critique",
+      "nouvelle_empreinte": "2c2416737631f9e3a3f5482f29cd7cc021289f8342e0809622c3c66c4b9b4430",
+      "source_id": "dgcl_banatic",
+      "type": "SOURCE_MODIFIEE"
     },
     {
       "criticite": "haute",
@@ -20,37 +42,51 @@
       "type": "ACCES_REFUSE_CLIENT_AUTOMATISE"
     },
     {
-      "ancienne_empreinte": "3c58c71f9f834f41892e17b950a0cbe117a58ccb4423d6416d5a66a19521f29d",
+      "ancienne_empreinte": "e8c447f67f13003a0aaeb8eaf1b4ce513a449c84cdca8efe27467d51b6f889a9",
+      "criticite": "critique",
+      "nouvelle_empreinte": "dfbf3f0ac629d94fcd878e312e92da68e5361e556d3ccda8d831e0f843b0fd38",
+      "source_id": "dila_jorf",
+      "type": "SOURCE_MODIFIEE"
+    },
+    {
+      "ancienne_empreinte": "c2a94457475b92a4281c55e561fa26eeec4f8b2479b61966af9cddb504dedf8d",
+      "criticite": "critique",
+      "nouvelle_empreinte": "434f817c3a10e396d001654cc3ef90a35b16c15e57f209a9c05cc17ee8ec2132",
+      "source_id": "dila_protocole_gouvernement",
+      "type": "SOURCE_MODIFIEE"
+    },
+    {
+      "ancienne_empreinte": "c6ef36d3076c0c5223c8bcbbac2f71100eea205090a9859429c81beed1b9faba",
       "criticite": "haute",
-      "nouvelle_empreinte": "c6ef36d3076c0c5223c8bcbbac2f71100eea205090a9859429c81beed1b9faba",
+      "nouvelle_empreinte": "6758e9b082e9aca2be5d498cf998ac61e13b155d1f48644b5612ed6332181692",
       "source_id": "mesr_etablissements",
       "type": "SOURCE_MODIFIEE"
     },
     {
-      "ancienne_empreinte": "12c3c16e0b9c90d099ebee370a4e4b94a93f5ff5509091b7af49847603778ef9",
+      "ancienne_empreinte": "3e9d5a0027834cefd0cf86c47d8a6583aa67f34ff2460a003db534f0c1424f26",
       "criticite": "haute",
-      "nouvelle_empreinte": "3e9d5a0027834cefd0cf86c47d8a6583aa67f34ff2460a003db534f0c1424f26",
+      "nouvelle_empreinte": "c7c8a666afa0c90ffcea9a18c379a9dfa58d3fa573f7bc8d1e6d0fc8af4a5174",
       "source_id": "mesr_rnsr",
       "type": "SOURCE_MODIFIEE"
     },
     {
-      "ancienne_empreinte": "da0a13821b73317b738c56267f4f4e22367986cce854ec8a5a8f9eda30d82952",
+      "ancienne_empreinte": "4466d6eeb09fb2555ac577bfb61a997d43c12d1f1744f3abebb418903b324c21",
       "criticite": "haute",
-      "nouvelle_empreinte": "4466d6eeb09fb2555ac577bfb61a997d43c12d1f1744f3abebb418903b324c21",
+      "nouvelle_empreinte": "dc3beec69dce27373c5790815ad50247a5c85436c35dcd23aa1e65d9750da92f",
       "source_id": "mesr_rnsr_structures_actives",
       "type": "SOURCE_MODIFIEE"
     },
     {
-      "ancienne_empreinte": "a2e7fd851123c0450b5e398f11e28295fae45b88359c33cdf6f8b489e68a96cc",
+      "ancienne_empreinte": "5ea37b36f863dbce4b1dfaf85485218fa5d5c367b6827b049d7543f754a8d2c6",
       "criticite": "haute",
-      "nouvelle_empreinte": "5ea37b36f863dbce4b1dfaf85485218fa5d5c367b6827b049d7543f754a8d2c6",
+      "nouvelle_empreinte": "a1609e9627e357e3842101e0af4ed5acf3fa187f763a36751825b530818a715d",
       "source_id": "ans_finess_structures",
       "type": "SOURCE_MODIFIEE"
     },
     {
-      "ancienne_empreinte": "f39bdf31643b2871dd53393a917d4a9d202658e933e9a0e4bcb6ac7a7a768e13",
+      "ancienne_empreinte": "97997d5f604ff9ac111e869a15cc1a8a07ec4b2d6a5f2e00dfb7117d4340f99e",
       "criticite": "haute",
-      "nouvelle_empreinte": "97997d5f604ff9ac111e869a15cc1a8a07ec4b2d6a5f2e00dfb7117d4340f99e",
+      "nouvelle_empreinte": "9b6fe75a5e9c4f31e8536cf0443f5b0ef57444004c443667e69a5c2485adac7e",
       "source_id": "ans_finess_activites",
       "type": "SOURCE_MODIFIEE"
     },
@@ -61,6 +97,6 @@
       "type": "ACCES_REFUSE_CLIENT_AUTOMATISE"
     }
   ],
-  "observe_le": "2026-10-15T09:54:29+00:00",
+  "observe_le": "2026-12-21T12:58:35+00:00",
   "version": "1"
 }
