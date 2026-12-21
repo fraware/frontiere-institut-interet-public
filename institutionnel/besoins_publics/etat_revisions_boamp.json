@@ -2,25 +2,25 @@
   "aucune_variation_ne_prouve_stabilite_totale": true,
   "changements_observes": [],
   "completude_historique_etablie": false,
-  "controle_le": "2026-12-20T19:35:06+00:00",
+  "controle_le": "2026-12-21T00:43:51+00:00",
   "controles": [
     {
-      "jour": "2025-05-24",
+      "jour": "2025-05-28",
       "retour_releve_initial": false,
       "variation": false
     },
     {
-      "jour": "2025-05-25",
+      "jour": "2025-05-29",
       "retour_releve_initial": false,
       "variation": false
     },
     {
-      "jour": "2025-05-26",
+      "jour": "2025-05-30",
       "retour_releve_initial": false,
       "variation": false
     },
     {
-      "jour": "2025-05-27",
+      "jour": "2025-05-31",
       "retour_releve_initial": false,
       "variation": false
     },
@@ -35,7 +35,7 @@
       "variation": false
     }
   ],
-  "dernier_jour_relecture_circulaire": "2025-05-27",
+  "dernier_jour_relecture_circulaire": "2025-05-31",
   "erreurs": [],
   "etat_connu_par_jour": {
     "2025-01-08": {
@@ -598,6 +598,22 @@
       "observe_le": "2026-12-20T19:35:06+00:00",
       "sha256_gzip": "8403a4ae97da8f11dabc39fcb05b89a016551d2102c01fa52d85f71d2fa4ca32"
     },
+    "2025-05-28": {
+      "observe_le": "2026-12-21T00:43:51+00:00",
+      "sha256_gzip": "10e9f99bf9eb938c4a5b9cf9ce42786321e88168a20c60f8af03cfee0e826f93"
+    },
+    "2025-05-29": {
+      "observe_le": "2026-12-21T00:43:51+00:00",
+      "sha256_gzip": "38df8f9ff8aa7ccbd59c1c6b65952baeda905ce4f075089c473edeaaafe496f5"
+    },
+    "2025-05-30": {
+      "observe_le": "2026-12-21T00:43:51+00:00",
+      "sha256_gzip": "670425a102b26b62aa006fa20ee6106c1be7bd2d1406c1af38a28f0717f15481"
+    },
+    "2025-05-31": {
+      "observe_le": "2026-12-21T00:43:51+00:00",
+      "sha256_gzip": "594a42b777c1aad9068fc4f5423588c93df0d34a62798fb8289b9f43d6d1622a"
+    },
     "2026-09-08": {
       "observe_le": "2026-10-11T18:03:28+00:00",
       "sha256_gzip": "3e87f10442912e2fbb951239d518ffb2f0b0b26032982cc7af2c563a4d19c187"
@@ -687,11 +703,11 @@
       "sha256_gzip": "5a17f5a4d152a258d48c39a29f9bdd5ae69d4d6f04c2bbede2d5802b8e0ea629"
     },
     "2026-09-30": {
-      "observe_le": "2026-12-20T19:35:06+00:00",
+      "observe_le": "2026-12-21T00:43:51+00:00",
       "sha256_gzip": "d5901bbfc1c69c8c6bec27ba723d28e7dea71fc01e3a4b1402327e8f7773bad9"
     },
     "2026-10-01": {
-      "observe_le": "2026-12-20T19:35:06+00:00",
+      "observe_le": "2026-12-21T00:43:51+00:00",
       "sha256_gzip": "e733cd80fc9fa22fe2ac6fe148517d1c07cf68fb5994e9149662494b7b69ae53"
     }
   },
