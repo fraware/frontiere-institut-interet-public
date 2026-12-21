@@ -73,14 +73,14 @@ Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couvertu
 <!-- FRONTIERE:ETAT_REFERENTIEL:DEBUT -->
 | Couverture institutionnelle | État |
 | --- | ---: |
-| Enregistrements de l’Annuaire de l’administration couverts | 93 742 / 93 742 |
-| Services issus du Référentiel de l’organisation administrative de l’État | 7 908 |
-| Services et guichets locaux issus de l’Annuaire | 85 834 |
-| Relations hiérarchiques résolues dans l’organisation de l’État | 8 076 |
-| Relations hiérarchiques résolues parmi les services locaux | 4 158 |
+| Enregistrements de l’Annuaire de l’administration couverts | 93 769 / 93 769 |
+| Services issus du Référentiel de l’organisation administrative de l’État | 7 915 |
+| Services et guichets locaux issus de l’Annuaire | 85 854 |
+| Relations hiérarchiques résolues dans l’organisation de l’État | 8 091 |
+| Relations hiérarchiques résolues parmi les services locaux | 4 134 |
 | Unités territoriales issues du Code officiel géographique 2026 | 40 345 |
 | Relations entre unités territoriales | 150 421 |
-| Références de l’Annuaire reliées à une unité territoriale actuelle | 305 508 / 305 515 |
+| Références de l’Annuaire reliées à une unité territoriale actuelle | 305 400 / 305 407 |
 | Références territoriales anciennes expliquées par l’historique officiel | 7 / 7 |
 <!-- FRONTIERE:ETAT_REFERENTIEL:FIN -->
 
