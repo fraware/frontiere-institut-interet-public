@@ -105,7 +105,7 @@ Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activ
 
 ## Citer et réutiliser
 
-Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, Institut pour l’intérêt public, [version 0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
+Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
 
 Le code original est sous [Apache-2.0](LICENSE) et les textes originaux sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Les données et contenus tiers ont des [conditions de réutilisation distinctes](REUTILISATION.md).
 
