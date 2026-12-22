@@ -63,7 +63,7 @@ function notice(doc, revision) {
   const chemin = doc.provenance;
   if (typeof chemin === "string" && /^[a-z0-9_./-]+$/i.test(chemin) && !chemin.includes("..")) {
     const lien = element("a", "Archive et provenance ↗");
-    lien.href = "https://github.com/fraware/frontiere-institut-interet-public/blob/" +
+    lien.href = "https://github.com/fraware/frontiere-interet-public/blob/" +
       (/^[0-9a-f]{40}$/.test(revision || "") ? revision : "main") + "/" +
       chemin.split("/").map(encodeURIComponent).join("/");
     lien.target = "_blank";

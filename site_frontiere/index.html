@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="FRONTIÈRE : archives documentaires de la commande et de l'emploi publics en France, avec provenance et limites explicites.">
+  <meta name="description" content="Frontière étudie la transmission des compétences publiques à travers 50 trajectoires. Explorez les sources, les comparaisons et le simulateur de relève.">
   <title>FRONTIÈRE · Observatoire de l'intérêt public</title>
   <style>
     :root{color-scheme:light;--ink:#17282a;--sub:#50666b;--line:#d8e0df;--paper:#f6f8f6;--accent:#245d58}
@@ -50,15 +50,26 @@
 </head>
 <body>
   <header class="head">
-    <div class="wrap"><div class="wordmark">FRONTIÈRE</div><a href="https://github.com/fraware/frontiere-institut-interet-public">Dépôt et archives documentaires ↗</a></div>
+    <div class="wrap"><div class="wordmark">FRONTIÈRE</div><a href="https://github.com/fraware/frontiere-interet-public">Dépôt et archives documentaires ↗</a></div>
   </header>
   <main class="wrap">
     <div class="eyebrow">Institut pour l’intérêt public · France</div>
-    <h1>Marchés et emplois publics en France</h1>
-    <p class="intro">Retrouvez un avis de consultation, une offre d’emploi ou une attribution de marché et consultez sa source.</p>
-    <div class="status"><strong>Périmètre de la recherche.</strong> Les résultats portent sur un échantillon non exhaustif des archives. Les dates correspondent aux relevés des sources, sans actualisation en temps réel. Ce site ne collecte pas de données en continu.</div>
+    <h1>Qui sait encore faire après le départ de l’expert ?</h1>
+    <p class="intro">Un service peut continuer à fonctionner grâce à un prestataire. Comment savoir si l’équipe saurait agir seule ? Frontière suit 50 tâches dans les administrations publiques.</p>
+    <nav aria-label="Accès direct"><a href="./atlas.html">Atlas interactif</a> · <a href="#recherche">Rechercher dans les archives</a> · <a href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites">Données et méthodes</a></nav>
+    <section aria-labelledby="etude">
+      <h2 id="etude">Les capacités publiques · 22 décembre 2026</h2>
+      <div class="grid">
+        <article class="card"><h3>Que sait faire l’équipe ?</h3><p>Parcourez 145 observations sur 50 tâches. Repérez qui exécute le travail, avec quels outils et quels appuis.</p><a href="./trajectoires.html">Explorer les trajectoires →</a></article>
+        <article class="card"><h3>Après la rupture</h3><p>Sur 39 ruptures, 17 ont une suite documentée, parfois sur une tâche voisine. Que peut-on encore vérifier deux ans plus tard ?</p><a href="./suivi.html">Comparer les dossiers →</a></article>
+        <article class="card"><h3>Qui peut prendre la relève ?</h3><p>Retirez tour à tour l’aide du prédécesseur et celle du prestataire. Les scénarios sont fictifs. Les onze dossiers étudiés précisent les preuves qui manquent.</p><a href="./releve.html">Simuler une relève →</a></article>
+      </div>
+      <p><a href="./atlas.html#vue=capacites">Neuf tâches initiales</a> · <a href="./atlas.html#vue=preuves">Examiner les 45 fiches</a> · <a href="./atlas.html#vue=temps&amp;mode=poids">Quand une hausse devient une baisse</a></p>
+    </section>
     <section class="recherche" id="recherche" aria-labelledby="titre-recherche">
-      <h2 id="titre-recherche">Rechercher dans les archives</h2><p><a href="./releve.html">Qui sait encore faire ? →</a> · <a href="./suivi.html">Après la rupture · Comparer les trajectoires →</a> · <a href="./trajectoires.html">Cinquante trajectoires de capacités publiques →</a> · <a href="./atlas.html#vue=capacites">Qui peut reprendre la tâche ? →</a> · <a href="./atlas.html#vue=preuves">Examiner les 45 fiches →</a> · <a href="./atlas.html">Atlas interactif →</a> · <a href="./atlas.html#vue=temps&amp;mode=poids">Quand une hausse devient une baisse →</a> · <a href="./recherche-etendue.html">Recherche étendue par source et année ↗</a></p>
+      <h2 id="titre-recherche">Rechercher dans les archives</h2>
+      <p><a href="./recherche-etendue.html">Recherche étendue par source et année ↗</a></p>
+      <div class="status"><strong>Périmètre de la recherche.</strong> Les résultats portent sur un échantillon non exhaustif des archives. Les dates correspondent aux relevés des sources, sans actualisation en temps réel. Ce site ne collecte pas de données en continu.</div>
       <p class="desc">Avis BOAMP, offres d'emplois publics et marchés attribués DECP. Les résultats conservent une référence documentaire vérifiable.</p>
       <form id="formulaire-recherche" class="recherche-form en-chargement" role="search">
         <div>
@@ -85,14 +96,14 @@
       <h2 id="sources">Sources des archives</h2>
       <p class="desc">Les sources sont distinctes. Les archives contiennent des observations datées dont la couverture et les limites figurent dans leurs manifestes.</p>
       <div class="grid">
-        <article class="card"><h3>Avis de marchés publics</h3><p>BOAMP : publications de consultations et besoins exprimés dans la commande publique, conservés avec leurs références et dates d'observation.</p><a href="https://github.com/fraware/frontiere-institut-interet-public/tree/main/institutionnel/besoins_publics/historique_boamp">Parcourir les archives BOAMP ↗</a></article>
-        <article class="card"><h3>Emplois publics</h3><p>Offres de postes et compétences recherchées par les employeurs publics. Le manifeste distingue les références uniques des variantes observées.</p><a href="https://github.com/fraware/frontiere-institut-interet-public/blob/main/institutionnel/besoins_publics/manifest_offres_postes.json">Consulter le manifeste des emplois ↗</a></article>
-        <article class="card"><h3>Marchés attribués</h3><p>DECP : attributions documentées, acheteurs et objets contractuels, avec provenance AIFE et DGFiP. Les échantillons ne constituent pas un recensement exhaustif.</p><a href="https://github.com/fraware/frontiere-institut-interet-public/tree/main/institutionnel/decp">Consulter le corpus DECP ↗</a></article>
+        <article class="card"><h3>Avis de marchés publics</h3><p>BOAMP : publications de consultations et besoins exprimés dans la commande publique, conservés avec leurs références et dates d'observation.</p><a href="https://github.com/fraware/frontiere-interet-public/tree/main/institutionnel/besoins_publics/historique_boamp">Parcourir les archives BOAMP ↗</a></article>
+        <article class="card"><h3>Emplois publics</h3><p>Offres de postes et compétences recherchées par les employeurs publics. Le manifeste distingue les références uniques des variantes observées.</p><a href="https://github.com/fraware/frontiere-interet-public/blob/main/institutionnel/besoins_publics/manifest_offres_postes.json">Consulter le manifeste des emplois ↗</a></article>
+        <article class="card"><h3>Marchés attribués</h3><p>DECP : attributions documentées, acheteurs et objets contractuels, avec provenance AIFE et DGFiP. Les échantillons ne constituent pas un recensement exhaustif.</p><a href="https://github.com/fraware/frontiere-interet-public/tree/main/institutionnel/decp">Consulter le corpus DECP ↗</a></article>
       </div>
     </section>
     <section class="principle" aria-labelledby="method"><h2 id="method">Une méthode vérifiable</h2><p>Chaque observation doit pouvoir être ramenée à sa source et à son contexte. Une offre de poste, un avis de consultation et un marché attribué sont trois faits documentaires différents. Leur rapprochement demande une preuve supplémentaire. Les volumes présents dans le dépôt sont des archives de recherche, sans garantie de fraîcheur en temps réel.</p></section>
   </main>
-  <footer class="footer"><div class="wrap">FRONTIÈRE · Institut pour l’intérêt public · <a href="https://github.com/fraware/frontiere-institut-interet-public">Code et documentation</a></div></footer>
+  <footer class="footer"><div class="wrap">FRONTIÈRE · Institut pour l’intérêt public · <a href="https://github.com/fraware/frontiere-interet-public">Code et documentation</a></div></footer>
   <script type="module" src="./recherche.js"></script>
 </body>
 </html>

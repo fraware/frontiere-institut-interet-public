@@ -1,18 +1,17 @@
 # Atlas de l’action publique
 
-[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-7)
+[Édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-8) · [Retour au projet](../README.md)
 
-[Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) · [Télécharger le simulateur autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Releve.html) · [Protocole](../capacites/releve/README.md)
+| Explorer en ligne | Version hors ligne | Vérifier |
+| --- | --- | --- |
+| [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Releve.html) | [Méthode](../capacites/releve/README.md) |
+| [Après la rupture · Comparaisons et échéances](https://frontiere-observatoire-public.onrender.com/suivi.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Suivi.html) | [Méthode](../capacites/suivi/README.md) |
+| [Cinquante trajectoires de capacités publiques](https://frontiere-observatoire-public.onrender.com/trajectoires.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Trajectoires.html) | [Méthode](../capacites/panel/README.md) |
+| [Atlas · Carte, relations, délais, preuves et capacités](https://frontiere-observatoire-public.onrender.com/atlas.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Atlas_interactif.html) | [Code de calcul](../scripts/atlas.py) |
 
-[Après la rupture · Le suivi des 50 dossiers](https://frontiere-observatoire-public.onrender.com/suivi.html) · [Télécharger le suivi autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Suivi.html) · [Méthode](../capacites/suivi/README.md)
+Le simulateur utilise des situations fictives. Pour retrouver les faits documentés, ouvrez les trajectoires, puis le suivi. L’atlas conserve les neuf tâches initiales pour permettre la comparaison avec la série élargie.
 
 Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
-
-## Cinquante trajectoires de capacités publiques
-
-[Consulter les dossiers](https://frontiere-observatoire-public.onrender.com/trajectoires.html) · [Télécharger le complément autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Trajectoires.html) · [Résultats et limites](../capacites/panel/README.md) · [Quatrième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-4)
-
-La série élargie distingue les faits des dates de publication et des jalons de projet. La sixième exploration conserve les neuf tâches du protocole initial.
 
 ## 01 · Combien de structures la carte laisse-t-elle de côté ?
 
@@ -31,7 +30,7 @@ Partez de l’université de Bordeaux. Parmi ses 27 fournisseurs repérés, choi
 
 Les **8 582 lignes** retenues forment **5 332 paires**. Plusieurs lots ou versions peuvent citer une paire dans le même avis. L’interface sépare pièces et avis distincts. Un lien documente une attribution déclarée. Pour évaluer une dépendance économique, il faudrait aussi connaître les dépenses exécutées, les solutions de remplacement et la couverture des achats.
 
-**Hiérarchie administrative.** Changez de registre pour examiner les huit centres rattachés à Inria dans les [annuaires de la DILA](../institutionnel/relations). Les 12 234 mentions de rattachement direct donnent 12 233 paires orientées. Une tutelle ne prouve ni financement ni collaboration scientifique. Aucun rapprochement entre registres ne repose sur la ressemblance des noms.
+**Hiérarchie administrative.** Changez de registre pour examiner les huit centres rattachés à Inria dans les [annuaires de la DILA](../institutionnel/relations). Les 12 225 mentions de rattachement direct donnent 12 224 paires orientées. Une tutelle ne prouve ni financement ni collaboration scientifique. Aucun rapprochement entre registres ne repose sur la ressemblance des noms.
 
 Les voisins sont classés par nombre décroissant de liens dans le sens inverse, puis par nom. Le dessin montre neuf voisins par page et jusqu’à neuf autres entités liées au voisin sélectionné. Les listes permettent de poursuivre le parcours. Les résultats de recherche portent sur le rôle choisi.
 

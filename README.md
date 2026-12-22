@@ -1,42 +1,25 @@
 # Frontière
 
-**Comment une administration mobilise-t-elle une expertise scientifique ou technique, et quand commence-t-elle à s’en servir ?**
+**Quand une administration fait appel à une expertise, que sait-elle encore faire après le départ de l’expert ?**
 
-Frontière est un projet de recherche de l’Institut pour l’intérêt public. Nous rapprochons les demandes, les avis, les décisions et les traces d’usage pour établir ce que les documents publics permettent de dater.
+Frontière est un projet de recherche de l’Institut pour l’intérêt public. Nous suivons les décisions, les actes d’exécution et les changements d’équipe pour comprendre comment les administrations acquièrent, utilisent et conservent des compétences scientifiques et techniques.
 
-[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas interactif](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
+[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas hors ligne](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
-## Qui sait encore faire ?
+## [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html)
 
-Une recrue peut réussir sans son prédécesseur et rester dépendante du prestataire. Le simulateur distingue les deux appuis. Onze dossiers montrent quelles preuves permettraient de mesurer la transmission et le retour au niveau initial.
+**Étude du 22 décembre 2026** · [Protocole et résultats](capacites/releve/README.md) · [Simuler une relève](https://frontiere-observatoire-public.onrender.com/releve.html#experience) · [Télécharger les quatre explorations](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-8)
 
-[Simuler la relève](https://frontiere-observatoire-public.onrender.com/releve.html) · [Protocole et calcul local](capacites/releve/README.md)
+Une recrue sait corriger une facture sans appeler son prédécesseur. Peut-elle encore le faire si le prestataire cesse de fournir les relevés de consommation ? Cet exemple fictif illustre pourquoi la transmission du savoir et la maîtrise des infrastructures se mesurent séparément.
 
-## Après la rupture
+Le corpus rassemble **145 observations sur 50 tâches**. Sur 39 épisodes de rupture, 17 ont une suite documentée, parfois sur une fonction voisine. La poursuite d’un service peut aussi bien traduire une transmission réussie que le maintien d’un appui extérieur. Les onze dossiers étudiés de près ne fournissent aucun essai comparable de relève sans prédécesseur. **Le simulateur permet de préparer une épreuve. Les résultats simulés sont fictifs.**
 
-Une fonction peut survivre à la fermeture de son logiciel. Que conserve l’administration quand la personne qui savait résoudre les cas difficiles s’en va ? Sur 50 dossiers, nous distinguons la continuité du service, les traces techniques et la capacité à agir sans appui.
-
-[Explorer le suivi](https://frontiere-observatoire-public.onrender.com/suivi.html) · [Comparer Bordeaux, Lyon et Toulouse](https://frontiere-observatoire-public.onrender.com/suivi.html#eau) · [Méthode et données](capacites/suivi/README.md)
-
-## Que reste-t-il quand l’équipe change ?
-
-Dans la Sarthe, la chambre régionale décrit une perte de savoir après des départs de chefs de projet. Pour l’architecte technique, elle identifie un risque si le titulaire part. Comment distinguer une fragilité, une perte et une capacité retrouvée ?
-
-[Parcourir les cinquante trajectoires](https://frontiere-observatoire-public.onrender.com/trajectoires.html#cas=SOC) · [Étudier les mécanismes de persistance](capacites/panel/README.md) · [Examiner les arrêts](https://frontiere-observatoire-public.onrender.com/trajectoires.html#cas=AVR&episode=arret)
-
-## Qui peut reprendre la tâche ?
-
-Une régie peut facturer ses abonnés et dépendre encore d’un tiers pour relever les compteurs. Nous suivons neuf tâches de 2008 à 2026. Seules trois présentent au moins deux dates d’exécution. Pour savoir si une autre équipe peut prendre la relève, il faut une épreuve distincte.
-
-[Explorer les neuf trajectoires](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01) · [Retrouver les 31 observations](capacites/) · [Éprouver l’autonomie](capacites/PROTOCOLE.md)
-
-## Quand une compétence devient-elle utilisable ?
-
-En avril 2025, France compétences signale au Sénat la perte d’une compétence en analyse de données. Le rapport de juillet reprend cette audition. Les 89 jours écoulés entre les deux documents ajoutent-ils 89 jours de difficulté constatée ? Pour le savoir, il faut retrouver l’origine des deux affirmations.
-
-[Examiner le témoignage](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E02) · [Lire sa reprise](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E03) · [Vérifier les 45 fiches](atlas/VERIFIER.md)
-
-Les dix dossiers ont été choisis pour étudier des problèmes de mesure. Chaque fiche indique la pièce, la limite de lecture et une observation qui pourrait changer la conclusion. La relecture humaine indépendante reste à conduire.
+| Question | Exploration | Données et limites |
+| --- | --- | --- |
+| Que conserve une équipe après un départ ? | [Les 50 trajectoires, en commençant par la Sarthe](https://frontiere-observatoire-public.onrender.com/trajectoires.html#cas=SOC) | [Quatre mécanismes de persistance](capacites/panel/README.md) |
+| Que peut-on vérifier à 3, 6, 12 et 24 mois ? | [Comparer Bordeaux, Lyon et Toulouse](https://frontiere-observatoire-public.onrender.com/suivi.html#eau) | [Suivi des ruptures](capacites/suivi/README.md) |
+| Qui exécute réellement la tâche ? | [Les neuf tâches du corpus initial](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01) | [31 observations](capacites/) et [protocole](capacites/PROTOCOLE.md) |
+| Deux publications apportent-elles deux preuves ? | [Audition de France compétences](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E02) et [reprise dans le rapport](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E03) | [45 fiches sur dix dossiers](atlas/VERIFIER.md), en attente de relecture humaine indépendante |
 
 ## Une hausse qui devient une baisse
 
@@ -56,7 +39,7 @@ Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes d
 
 À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
 
-[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 
@@ -79,6 +62,16 @@ Ces durées décrivent les actes publiés pendant la période. Les 28 dates inco
 [Plan d’analyse](donnees/jorf/PROTOCOLE.md) · [Tables et provenance](donnees/jorf/README.md) · [Calculs](scripts/mesurer_visas.py) · [Signaler une correction](https://github.com/fraware/frontiere-interet-public/issues/new?template=resultat.yml)
 
 ## Reproduire les résultats
+
+Pour les capacités publiques, depuis la racine de la branche `main`, utiliser Python 3.11 ou 3.12. Les calculs fonctionnent hors ligne.
+
+```bash
+python -m scripts.panel > bilan-trajectoires.json
+python -m scripts.suivi
+python -m scripts.releve
+```
+
+### Étude du Journal officiel
 
 Avec Python 3.11 ou 3.12, télécharger [frontiere-jorf-0.6.0.zip](https://github.com/fraware/frontiere-interet-public/releases/download/v0.6.0/frontiere-jorf-0.6.0.zip) et exécuter directement l’archive. Le calcul utilise uniquement la bibliothèque standard. Le fichier contient aussi les six tables, le protocole et le résultat de référence.
 
@@ -125,14 +118,14 @@ Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couvertu
 <!-- FRONTIERE:ETAT_REFERENTIEL:DEBUT -->
 | Couverture institutionnelle | État |
 | --- | ---: |
-| Enregistrements de l’Annuaire de l’administration couverts | 93 742 / 93 742 |
-| Services issus du Référentiel de l’organisation administrative de l’État | 7 908 |
-| Services et guichets locaux issus de l’Annuaire | 85 834 |
-| Relations hiérarchiques résolues dans l’organisation de l’État | 8 076 |
-| Relations hiérarchiques résolues parmi les services locaux | 4 158 |
+| Enregistrements de l’Annuaire de l’administration couverts | 93 769 / 93 769 |
+| Services issus du Référentiel de l’organisation administrative de l’État | 7 915 |
+| Services et guichets locaux issus de l’Annuaire | 85 854 |
+| Relations hiérarchiques résolues dans l’organisation de l’État | 8 091 |
+| Relations hiérarchiques résolues parmi les services locaux | 4 134 |
 | Unités territoriales issues du Code officiel géographique 2026 | 40 345 |
 | Relations entre unités territoriales | 150 421 |
-| Références de l’Annuaire reliées à une unité territoriale actuelle | 305 508 / 305 515 |
+| Références de l’Annuaire reliées à une unité territoriale actuelle | 305 400 / 305 407 |
 | Références territoriales anciennes expliquées par l’historique officiel | 7 / 7 |
 <!-- FRONTIERE:ETAT_REFERENTIEL:FIN -->
 
@@ -143,7 +136,7 @@ Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couvertu
 Le prototype traite des données de démonstration. En l’absence d’authentification, réserver son usage à la machine locale et aux données publiques ou fictives. Consulter les [précautions de sécurité](SECURITE.md).
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/fraware/frontiere-interet-public.git
+git clone --depth 1 --branch main https://github.com/fraware/frontiere-interet-public.git
 cd frontiere-interet-public
 python -m venv .venv
 source .venv/bin/activate
@@ -157,7 +150,9 @@ Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activ
 
 ## Citer et réutiliser
 
-Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
+Pour les explorations interactives, citer [l’édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-8) et préciser le dossier et la sélection.
+
+Pour le logiciel et les calculs du Journal officiel, citer Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
 
 Le code original est sous [Apache-2.0](LICENSE) et les textes originaux sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Les données et contenus tiers ont des [conditions de réutilisation distinctes](REUTILISATION.md).
 

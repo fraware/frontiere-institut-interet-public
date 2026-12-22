@@ -285,6 +285,14 @@ test("chronologie institutionnelle documentaire : dates BOAMP et DECP distinctes
     const page = await navigateur.newPage({ viewport: { width: 1100, height: 820 } });
     const erreurs = [];
     page.on("pageerror", e => erreurs.push(String(e)));
+    // Le contenu de l’extrait courant varie indépendamment des avis historiques.
+    const base = resolve(RACINE, "partitions");
+    const { partitions } = JSON.parse(await readFile(resolve(base, "manifeste.json"), "utf8"));
+    const marches = [];
+    for (const part of partitions.filter(p => p.source === "decp")) {
+      marches.push(...JSON.parse(await readFile(resolve(base, part.fichier), "utf8")));
+    }
+    assert.ok(marches.length > 0);
     for (const [siret, avis] of [
       ["21060027600013", "25-94670"],
       ["18002002600019", "26-62030"]
@@ -296,8 +304,18 @@ test("chronologie institutionnelle documentaire : dates BOAMP et DECP distinctes
       const chronologie = page.locator("#chronologie-documentaire");
       assert.match(await chronologie.textContent(), new RegExp(avis));
       assert.match(await chronologie.textContent(), /aucun contrat|ni lien contractuel/i);
-      assert.match(await chronologie.textContent(), /notification ou publication déclarée/);
-      assert.equal(await chronologie.locator("li").count() > 0, true);
+      const attendus = marches.filter(m => m.id.startsWith(siret + "/"));
+      const lignes = await chronologie.locator("li").allTextContents();
+      assert.equal(lignes.length, Math.min(100, attendus.length + 1));
+      const decp = lignes.filter(l => l.includes("DECP — date documentaire"));
+      assert.equal(decp.length, lignes.length - 1);
+      for (const ligne of decp) {
+        assert.match(ligne, /notification ou publication déclarée/);
+        assert.ok(attendus.some(m => ligne.includes(m.id) && ligne.includes(m.date)));
+      }
+      if (!attendus.length) {
+        assert.match(await chronologie.textContent(), /Aucun marché dans cet extrait/);
+      }
       const contenu = await chronologie.textContent();
       assert.match(contenu, /avis BOAMP corroboré/);
       assert.equal((await chronologie.locator("li").allTextContents())

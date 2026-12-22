@@ -13,7 +13,7 @@ function ecrire(racine, chemin, valeur) {
   writeFileSync(file, bytes);
   return createHash("sha256").update(bytes).digest("hex");
 }
-function preparer() {
+function preparer(titre = "Responsable informatique") {
   const racine = mkdtempSync(join(tmpdir(), "frontiere-statique-"));
   const boampPath = "institutionnel/besoins_publics/annonces_boamp.json";
   const emploisBase = "institutionnel/besoins_publics/offres_postes/";
@@ -34,7 +34,7 @@ function preparer() {
   for (let i = 0; i < 16; i++) {
     const name = "lot_" + i.toString(16).padStart(2, "0") + ".jsonl";
     const lignes = [
-      { reference: "EMP" + i + "A", intitule: "Responsable informatique",
+      { reference: "EMP" + i + "A", intitule: titre,
         organisme: "Centre public", publication_debut: i === 0 ? "10/10/2026" : "2026-10-0" + (i % 9 + 1),
         localisation: "Lyon", metier: "Informatique", cle_enregistrement: "k" + i },
       { reference: "EMP" + i + "B", intitule: "Ingénieure de recherche",
@@ -42,7 +42,7 @@ function preparer() {
         localisation: "Paris", metier: "Recherche", cle_enregistrement: "z" + i }
     ];
     empreintes_partitions[name] = ecrire(racine, emploisBase + name,
-      lignes.map(x => JSON.stringify(x)).join("\n") + "\n");
+      lignes.map(x => JSON.stringify(x)).join(i ? "\n" : "\r\n") + (i ? "\n" : ""));
   }
   ecrire(racine, "institutionnel/besoins_publics/manifest_offres_postes.json", {
     version: "emplois-publics-extraits-v1",
@@ -159,4 +159,16 @@ test("distinguer indexation, publication et observation avec dates sources absen
     assert.match(m.nature_des_dates_documentaires.decp, /notification/);
     assert.notEqual(m.nature_des_dates_documentaires.decp, "Date d'acquisition");
   } finally { rmSync(root, { recursive:true, force:true }); }
+});
+
+test("les séparateurs Unicode internes ne coupent pas les offres JSONL", async () => {
+  const racine = preparer("Responsable\u2028des études\u2029publiques");
+  try {
+    const { indexerEmplois } = await import("../scripts/construire_index_statique.mjs");
+    const resultat = await indexerEmplois(racine);
+    assert.equal(resultat.total_candidats, 32);
+    assert.equal(resultat.extraits.filter(x => x.titre.includes("publiques")).length, 16);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
 });

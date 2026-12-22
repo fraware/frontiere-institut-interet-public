@@ -7,7 +7,6 @@
  */
 import { createHash } from "node:crypto";
 import { createReadStream, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
-import { createInterface } from "node:readline";
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -98,6 +97,18 @@ async function hacherFichier(fichier) {
 function resserrer(candidats, maximum) {
   return limiter(candidats, maximum);
 }
+// En JSONL, U+2028 et U+2029 peuvent figurer dans une chaîne JSON.
+// Seul LF termine un enregistrement, y compris pour les fichiers CRLF.
+async function* lignesJsonl(fichier) {
+  let reste = "";
+  for await (const bloc of createReadStream(fichier, { encoding: "utf8" })) {
+    const lignes = (reste + bloc).split("\n");
+    reste = lignes.pop();
+    verifier(reste.length <= 24_001, "Ligne CSP hors plafond.");
+    for (const ligne of lignes) yield ligne.replace(/\r$/, "");
+  }
+  if (reste) yield reste.replace(/\r$/, "");
+}
 export async function indexerEmplois(racine, maximum = PLAFONDS.emplois) {
   const manifestePath = "institutionnel/besoins_publics/manifest_offres_postes.json";
   const { donnees: manifeste, empreinte } = charger(racine, manifestePath);
@@ -113,7 +124,7 @@ export async function indexerEmplois(racine, maximum = PLAFONDS.emplois) {
     verifier(statSync(absolu).size <= 40_000_000, "Partition CSP trop volumineuse.");
     const courant = await hacherFichier(absolu);
     verifier(courant === partitions[fichier], "Empreinte CSP incompatible : " + fichier);
-    const lecteur = createInterface({ input: createReadStream(absolu, { encoding: "utf8" }), crlfDelay: Infinity });
+    const lecteur = lignesJsonl(absolu);
     let numeroLigne = 0;
     for await (const ligne of lecteur) {
       numeroLigne++;

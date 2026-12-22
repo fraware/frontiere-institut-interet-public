@@ -65,11 +65,11 @@ L’ordre des symboles reprend celui des événements dans chaque dossier. Le pr
 <a id="06"></a>
 ## 06 · Connaître les coordonnées suffit-il à orienter une demande ?
 
-![62 017 fiches sur 93 742 contiennent des coordonnées et un champ mission vide.](annuaire.svg)
+![62 521 fiches sur 93 769 contiennent des coordonnées et un champ mission vide.](annuaire.svg)
 
 [Image haute définition](png/annuaire.png) · [Dessin vectoriel](annuaire.svg) · [Fiches locales](../institutionnel/entites/locales) · [Organisation de l’État](../institutionnel/entites/roae)
 
-Chaque fiche compte une fois. Le calcul vérifie simultanément la présence d’au moins une entrée de coordonnées et l’absence de mission renseignée après normalisation. Sur 93 742 fiches, 31 436 renseignent les deux champs et 289 les laissent tous deux vides. Les coordonnées incluent notamment adresses, téléphones et sites. Un intitulé ou une autre source renseigne parfois sur le service compétent. Pour mesurer la difficulté réelle d’orientation, il faudrait observer les demandes adressées, les redirections et les réponses.
+Chaque fiche compte une fois. Le calcul vérifie simultanément la présence d’au moins une entrée de coordonnées et l’absence de mission renseignée après normalisation. Sur 93 769 fiches, 30 514 renseignent les deux champs et 734 les laissent tous deux vides. Les coordonnées incluent notamment adresses, téléphones et sites. Un intitulé ou une autre source renseigne parfois sur le service compétent. Pour mesurer la difficulté réelle d’orientation, il faudrait observer les demandes adressées, les redirections et les réponses.
 
 ## Reproduire et partager
 

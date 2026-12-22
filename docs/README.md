@@ -1,5 +1,7 @@
 # Guide de lecture
 
+Pour étudier la transmission des compétences, partir des [50 trajectoires](../capacites/panel/README.md), puis [comparer les suites des ruptures](../capacites/suivi/README.md). Le [protocole de relève](../capacites/releve/README.md) précise comment tester l’autonomie réelle. Les [quatre explorations](../atlas/README.md) sont disponibles hors ligne.
+
 Une administration cherche à faire transcrire ses réunions. La délibération qui autorise un essai, le premier compte rendu produit et le temps de travail économisé répondent à trois questions différentes. Le [cas de La Fibre64](DELIBERATIONS_LOCALES.md) montre comment distinguer ces étapes lorsque les pièces disponibles sont incomplètes.
 
 [Avis et actes du Journal officiel](DELAIS_AVIS_JORF.md) · [Reproduire les calculs](../donnees/jorf/README.md)

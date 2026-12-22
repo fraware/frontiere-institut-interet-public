@@ -49,7 +49,7 @@ atomique. Une base existante reste inchangée si la reconstruction
     python -m scripts.indexer_commande_publique_sqlite rechercher --base /tmp/commande.sqlite3 --expression "quantique"
     python -m scripts.indexer_commande_publique_sqlite rechercher --base /tmp/commande.sqlite3 --identifiant 26-100001
     python -m scripts.indexer_commande_publique_sqlite rechercher --base /tmp/commande.sqlite3 --siret 21590271900016
-    python -m scripts.indexer_commande_publique_sqlite rechercher --base /tmp/commande.sqlite3 --source decp --identifiant 21590271900016/2025026000000000
+    python -m scripts.indexer_commande_publique_sqlite rechercher --base /tmp/commande.sqlite3 --source decp --identifiant 21590271900016/2025P25019
     python -m pytest -q tests/test_indexer_commande_publique_sqlite.py
 
 Le texte est interrogé par mots littéraux, les paramètres SQL sont

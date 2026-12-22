@@ -1,26 +1,26 @@
 {
-  "attestations_documentaires": 5946,
+  "attestations_documentaires": 6809,
   "besoins_encore_ouverts_demontres": 0,
   "conformite_reglementaire_complete_verifiee": false,
-  "construit_le": "2026-10-14T22:38:41+00:00",
+  "construit_le": "2026-12-22T11:30:57+00:00",
   "controle_integrite_sqlite": "ok",
   "correspondances_boamp_verifiees": 0,
   "empreintes_releves_publies": {
-    "aife": "9aa9e27d8efd9cbc537bbb225091e6f92e17c8968f507af2347c45cd8cd462b4",
-    "dgfip": "06b0fc60729bee53227e0054e3dfb2381636240e8cd6554f8e4934e21dbf95cb"
+    "aife": "6365deb16d6faceec1afd65ab38bad07876ede30edb81314b801b10faf5f84e9",
+    "dgfip": "4fb7c1eb0ae655218c9adf9c65b7d2e4d6278c0d6ce3201a0b9dd77e773f58bd"
   },
-  "enregistrements_normalises_par_fichier": 5946,
-  "fichiers_documentaires": 47,
-  "fichiers_sources_distincts": 47,
+  "enregistrements_normalises_par_fichier": 6809,
+  "fichiers_documentaires": 51,
+  "fichiers_sources_distincts": 51,
   "identites_avec_plusieurs_variantes": 22,
-  "identites_distinctes_par_siret_et_id_marche": 5643,
+  "identites_distinctes_par_siret_et_id_marche": 6469,
   "notices_detaillees_manquantes": 0,
-  "repetitions_de_variantes_deja_observees": 281,
+  "repetitions_de_variantes_deja_observees": 318,
   "sources": {
     "aife_api_decp": 1,
-    "dgfip_pes_marche": 46
+    "dgfip_pes_marche": 50
   },
   "statut": "deux_releves_publics_complets_sans_couverture_nationale",
-  "variantes_documentaires_distinctes": 5665,
+  "variantes_documentaires_distinctes": 6491,
   "version": "index-unifie-decp-v1"
 }

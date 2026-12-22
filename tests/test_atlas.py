@@ -23,7 +23,7 @@ def test_carte():
 
 def test_reseaux():
     for nom, calcul, mentions, paires in [
-        ("liens", atlas.hierarchie, 12234, 12233),
+        ("liens", atlas.hierarchie, 12225, 12224),
         ("achats", atlas.contrats, 8582, 5332),
     ]:
         d = lecture(nom)

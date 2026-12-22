@@ -144,7 +144,7 @@ jobs:
             --identifiant 26-100001 > "$RUNNER_TEMP/avis.json"
           python -m scripts.indexer_commande_publique_sqlite rechercher \
             --base "$RUNNER_TEMP/commande-publique.sqlite3" \
-            --identifiant '21590271900016/2025026000000000' > "$RUNNER_TEMP/marche.json"
+            --identifiant '21590271900016/2025P25019' > "$RUNNER_TEMP/marche.json"
           python - "$RUNNER_TEMP/avis.json" "$RUNNER_TEMP/marche.json" <<'PY'
           import json
           import sys

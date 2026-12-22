@@ -208,7 +208,7 @@ function ajouterResultat(d, source, zone) {
     const lienSource=document.createElement("a");
     if (/^[a-z0-9_./-]+$/i.test(d.provenance || "") && !d.provenance.includes("..")) {
       const sha=/^[0-9a-f]{40}$/.test(manifeste.revision_sources || "") ? manifeste.revision_sources : "main";
-      lien(lienSource,"https://github.com/fraware/frontiere-institut-interet-public/blob/" + sha +
+      lien(lienSource,"https://github.com/fraware/frontiere-interet-public/blob/" + sha +
         "/" + d.provenance.split("/").map(encodeURIComponent).join("/"),"Archive et provenance");
       preuve.append(lienSource);
     }
@@ -379,7 +379,7 @@ async function afficherAvisBoampCorrobores(siret) {
     const rev = /^[a-f0-9]{40}$/.test(manifeste.revision_sources || "")
       ? manifeste.revision_sources : "main";
     lien(preuve,
-      "https://github.com/fraware/frontiere-institut-interet-public/blob/" + rev +
+      "https://github.com/fraware/frontiere-interet-public/blob/" + rev +
       "/institutionnel/besoins_publics/correspondances_siret_boamp_decp_17.json",
       "Consulter le registre et les empreintes");
     ligne.append(description, preuve);
@@ -413,7 +413,10 @@ function afficherChronologieDocumentaire(siret, marches, avis) {
     francais.format(chronologie.decomptes.avis_boamp_etude) +
     " avis BOAMP corroboré(s) dans l'étude indépendante.";
   const reserve = document.createElement("p");
-  reserve.textContent = chronologie.limite_interpretation +
+  const absence = !marches.length && chronologie.decomptes.avis_boamp_etude
+    ? "Aucun marché dans cet extrait. Les correspondances historiques proviennent d’autres relevés. "
+    : "";
+  reserve.textContent = absence + chronologie.limite_interpretation +
     " Les référentiels administratifs sont présentés séparément, " +
     "sans leur attribuer une date de création ou de changement.";
   const liste = document.createElement("ol");
@@ -433,7 +436,7 @@ function afficherChronologieDocumentaire(siret, marches, avis) {
     const archive = document.createElement("a");
     const sha = /^[a-f0-9]{40}$/.test(manifeste.revision_sources || "")
       ? manifeste.revision_sources : "main";
-    lien(archive, "https://github.com/fraware/frontiere-institut-interet-public/blob/" +
+    lien(archive, "https://github.com/fraware/frontiere-interet-public/blob/" +
       sha + "/" + evenement.provenance.split("/").map(encodeURIComponent).join("/"),
       "Source archivée et preuves");
     ligne.append(date, provenance, intitule, archive);

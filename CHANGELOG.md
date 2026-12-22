@@ -2,7 +2,11 @@
 
 Ce fichier résume les principales étapes publiques du projet. Les détails complets restent disponibles dans l’historique Git.
 
-## [0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0) · 20 décembre 2026
+## [Atlas de l’action publique](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-8) · 22 décembre 2026
+
+Les quatre explorations réunissent l’atlas, les 50 trajectoires, leur suivi et le simulateur de relève. Le guide distingue les faits observés des scénarios fictifs. La carte et les relations administratives intègrent le nouvel annuaire. Le bilan unifié des marchés recense 6 809 observations pour 6 469 identités. La recherche préserve les séparateurs Unicode à l’intérieur des offres d’emploi.
+
+## [0.6.0](https://github.com/fraware/frontiere-interet-public/releases/tag/v0.6.0) · 20 décembre 2026
 
 ### Avis scientifiques et décisions publiques
 
