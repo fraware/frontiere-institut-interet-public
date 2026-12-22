@@ -5,7 +5,7 @@ Ce répertoire contient les données normalisées utilisées par FRONTIÈRE pour
 ## État courant
 
 <!-- FRONTIERE:ETAT_INSTITUTIONNEL:DEBUT -->
-Dernier cycle complet observé le **2026-12-21** :
+Dernier cycle complet observé le **2026-12-22** :
 
 - **7 915 services ou organismes** issus du Référentiel de l’organisation administrative de l’État, avec **8 091 relations hiérarchiques résolues** ;
 - **85 854 services et guichets locaux** issus de l’Annuaire de l’administration, avec **4 134 relations hiérarchiques locales ou croisées** ;
