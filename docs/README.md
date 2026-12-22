@@ -6,6 +6,8 @@ Une administration cherche à faire transcrire ses réunions. La délibération 
 
 [Étude sur les délais](DELAIS_ET_PREUVES.md) · [Comparaison des voies de mobilisation](COMPARER_LES_VOIES.md) · [Reprise des 60 avis](REPRODUCTIBILITE.md#reconstituer-les-dossiers-de-lecture-de-60-avis)
 
+[Frontière en six figures](../figures/README.md) · [Précision des dates](../figures/README.md#05) · [Couverture de l’annuaire](../figures/README.md#06)
+
 ## Six parcours
 
 | Parcours | Point de départ | Pour approfondir |

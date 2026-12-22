@@ -4,7 +4,15 @@
 
 Frontière est un projet de recherche de l’Institut pour l’intérêt public. Nous rapprochons les demandes, les avis, les décisions et les traces d’usage pour établir ce que les documents publics permettent de dater.
 
-[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-institut-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
+[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
+
+## Peut-on se fier à l’ordre des publications ?
+
+[![Deux arrêtés à un jour d’écart paraissent dans l’ordre inverse, à 23 jours d’intervalle.](figures/paire.svg)](figures/README.md#01)
+
+Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes datés à un jour d’écart et parus à des dates distinctes, **18 334 paraissent dans l’ordre inverse**. Compter aussi les parutions simultanées fait passer la proportion de 32,3 % à 27,8 %.
+
+[Parcourir les six figures](figures/README.md) · [Examiner les dénominateurs](figures/README.md#02) · [Télécharger l’image](figures/png/paire.png)
 
 ## De la demande à la décision
 
@@ -24,11 +32,11 @@ Du 16 novembre au 13 décembre 2026, nous avons examiné les 1 536 décrets et a
 
 Ces durées décrivent les actes publiés pendant la période. Les 28 dates incomplètes concernent toutes la commission de la transparence. La détection des avis attend une relecture humaine indépendante.
 
-[Plan d’analyse](donnees/jorf/PROTOCOLE.md) · [Tables et provenance](donnees/jorf/README.md) · [Calculs](scripts/mesurer_visas.py) · [Signaler une correction](https://github.com/fraware/frontiere-institut-interet-public/issues/new?template=resultat.yml)
+[Plan d’analyse](donnees/jorf/PROTOCOLE.md) · [Tables et provenance](donnees/jorf/README.md) · [Calculs](scripts/mesurer_visas.py) · [Signaler une correction](https://github.com/fraware/frontiere-interet-public/issues/new?template=resultat.yml)
 
 ## Reproduire les résultats
 
-Avec Python 3.11 ou 3.12, télécharger [frontiere-jorf-0.6.0.zip](https://github.com/fraware/frontiere-institut-interet-public/releases/download/v0.6.0/frontiere-jorf-0.6.0.zip) et exécuter directement l’archive. Le calcul utilise uniquement la bibliothèque standard. Le fichier contient aussi les six tables, le protocole et le résultat de référence.
+Avec Python 3.11 ou 3.12, télécharger [frontiere-jorf-0.6.0.zip](https://github.com/fraware/frontiere-interet-public/releases/download/v0.6.0/frontiere-jorf-0.6.0.zip) et exécuter directement l’archive. Le calcul utilise uniquement la bibliothèque standard. Le fichier contient aussi les six tables, le protocole et le résultat de référence.
 
 ```bash
 python frontiere-jorf-0.6.0.zip > bilan.json
@@ -91,8 +99,8 @@ Ces chiffres décrivent les fichiers intégrés. Ils renseignent sur la couvertu
 Le prototype traite des données de démonstration. En l’absence d’authentification, réserver son usage à la machine locale et aux données publiques ou fictives. Consulter les [précautions de sécurité](SECURITE.md).
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/fraware/frontiere-institut-interet-public.git
-cd frontiere-institut-interet-public
+git clone --depth 1 --branch v0.6.0 https://github.com/fraware/frontiere-interet-public.git
+cd frontiere-interet-public
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -105,8 +113,8 @@ Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activ
 
 ## Citer et réutiliser
 
-Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-institut-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
+Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
 
 Le code original est sous [Apache-2.0](LICENSE) et les textes originaux sous [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Les données et contenus tiers ont des [conditions de réutilisation distinctes](REUTILISATION.md).
 
-[Contribuer](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Vérifications automatiques](https://github.com/fraware/frontiere-institut-interet-public/actions/workflows/ci.yml) · [Sécurité](SECURITE.md)
+[Contribuer](CONTRIBUTING.md) · [Historique](CHANGELOG.md) · [Vérifications automatiques](https://github.com/fraware/frontiere-interet-public/actions/workflows/ci.yml) · [Sécurité](SECURITE.md)
