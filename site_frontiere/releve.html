@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qui sait encore faire ? · Frontière</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #122f34;
+        background: #f8f6ee;
+        font: 16px/1.55 system-ui;
+      }
+      main,
+      nav {
+        max-width: 1070px;
+        margin: auto;
+        padding: 20px 5%;
+      }
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav,
+      section {
+        border-bottom: 1px solid #bac4bb;
+      }
+      section {
+        padding: 42px 0;
+      }
+      a {
+        color: #006457;
+        text-underline-offset: 4px;
+      }
+      small,
+      nav {
+        font-weight: bold;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+      small {
+        color: #924127;
+      }
+      h1,
+      h2,
+      h3 {
+        font: normal clamp(37px, 5vw, 57px) / 1.07 Georgia;
+        letter-spacing: -0.04em;
+        margin: 19px 0;
+      }
+      h1 {
+        font-size: clamp(54px, 8vw, 95px);
+      }
+      h3 {
+        font-size: 28px;
+      }
+      p {
+        max-width: 70ch;
+      }
+      .lead {
+        font: 23px/1.35 Georgia;
+      }
+      .big {
+        font: clamp(38px, 6vw, 65px) Georgia;
+        letter-spacing: -0.05em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #d6dcd5;
+      }
+      .dark {
+        background: #123a3a;
+        color: white;
+        padding: 25px;
+        margin: 20px 0;
+      }
+      .dark small {
+        color: #f7ce97;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .card p {
+        margin: 5px 0;
+      }
+      .bar {
+        height: 13px;
+        background: #147769;
+        margin: 8px 0;
+      }
+      .muted {
+        color: #486060;
+        font-size: 14px;
+      }
+      label,
+      button,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        color: inherit;
+        background: white;
+        padding: 9px 13px;
+        border: 1px solid #708681;
+        cursor: pointer;
+        border-radius: 4px;
+        max-width: 100%;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+      }
+      label {
+        font-weight: 600;
+      }
+      select {
+        font-weight: 400;
+      }
+      button[aria-pressed="true"] {
+        background: #123a3a;
+        color: white;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #c96532;
+        outline-offset: 3px;
+      }
+      #presets {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      #presets button {
+        font-size: 14px;
+      }
+      [data-result="réussi"] {
+        border-left: 6px solid #147769;
+      }
+      [data-result="échoué"] {
+        border-left: 6px solid #bd582e;
+      }
+      #timeline {
+        position: relative;
+        margin: 35px 0 29px;
+        height: 20px;
+        background: #dedfd6;
+      }
+      #timeline span {
+        position: absolute;
+        height: 20px;
+        left: 0;
+        background: #156f62;
+      }
+      #timeline i {
+        position: absolute;
+        top: -8px;
+        height: 36px;
+        border-left: 3px solid #923c1e;
+      }
+      input {
+        width: 100%;
+        accent-color: #147769;
+      }
+      #cas {
+        columns: 2;
+        column-gap: 24px;
+      }
+      details {
+        break-inside: avoid;
+        border-top: 1px solid #bac4bb;
+        padding: 11px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #006457;
+      }
+      article {
+        padding: 12px 0;
+      }
+      @media (max-width: 680px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card,
+        .dark {
+          padding: 15px;
+        }
+        #cas {
+          columns: 1;
+        }
+        section {
+          padding: 28px 0;
+        }
+        .lead {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      FRONTIÈRE　/　07<a href="#experience">Simuler la relève</a
+      ><a href="#temps">Dater la perte</a
+      ><a href="#preuves">Examiner les pièces</a>
+    </nav>
+    <main>
+      <section>
+        <small>CAPACITÉS PUBLIQUES　·　22 DÉCEMBRE 2026</small>
+        <h1>Qui sait encore faire ?</h1>
+        <p class="lead">
+          Une recrue sait répondre sans appeler son prédécesseur. Mais elle
+          appelle le prestataire. Qu’a réellement transmis le service ?
+        </p>
+        <p>
+          Sur 50 tâches examinées, trois dossiers décrivent une pratique de
+          transmission et un quatrième la recommande. Aucun ne donne le résultat
+          d’une épreuve comparable chez un nouvel arrivant sans son
+          prédécesseur. Le nombre de services dépendants reste inconnu.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <small>EAU DE PARIS　/　FACTURATION</small>
+            <h3>Deux bascules</h3>
+            <div class="bar" style="width: 85.7%"></div>
+            Rive gauche · 18 mois
+            <div class="bar"></div>
+            Rive droite · 21 mois
+            <p class="muted">
+              Depuis la reprise du 1ᵉʳ janvier 2010. Déploiement d’UNIDIS en
+              juillet et octobre 2011.
+            </p>
+          </div>
+          <div class="card">
+            <small>MÊME RÉGIE　/　TÉLÉRELÈVE</small>
+            <h3>Deux systèmes propriétaires</h3>
+            <p>
+              Sur les deux rives, les équipements hérités exigeaient les
+              systèmes et les personnels des anciens délégataires. Une
+              contrainte technique pouvait subsister malgré la reprise de la
+              facturation.
+            </p>
+            <a href="#TEL">Examiner les deux contrôles</a>
+          </div>
+        </div>
+        <p class="muted">
+          Les marchés transitoires s’élèvent à 33 705 450 € pour quatre domaines
+          confondus. Cette somme ne permet pas de chiffrer la formation ni le
+          coût de la seule facturation.
+        </p>
+      </section>
+      <section id="experience">
+        <small>01　/　EXPÉRIENCE FICTIVE · AUCUN RÉSULTAT DE TERRAIN</small>
+        <h2>Retirer un appui à la fois</h2>
+        <p>
+          Une recrue traite quatre lots inédits de difficulté comparable. Les
+          accès, le temps et les règles restent identiques. Modifiez chaque
+          résultat ou explorez les scénarios.
+        </p>
+        <div id="presets"></div>
+        <div class="grid" id="arms"></div>
+        <div class="dark" aria-live="polite">
+          <small>LECTURE DU SCÉNARIO</small>
+          <div class="grid">
+            <div>
+              <h3>Sans prédécesseur</h3>
+              <span id="one"></span> · prestataire disponible
+            </div>
+            <div>
+              <h3>Sans les deux</h3>
+              <span id="two"></span> · aucun des deux appuis
+            </div>
+          </div>
+          <p id="profil" class="lead"></p>
+        </div>
+        <p>
+          Le témoin doit réussir. Si une permission manque ou qu’une aide
+          interdite intervient, choisir « inconnu ». Une seule comparaison
+          décrit ces lots. Pour isoler un mécanisme, répéter sur des lots
+          réservés en variant l’ordre.
+        </p>
+      </section>
+      <section id="temps">
+        <small>02　/　FRANCE COMPÉTENCES · AUDITION DU 3 AVRIL 2025</small>
+        <h2>Une difficulté en cours</h2>
+        <p>
+          La direction indique ne plus maîtriser en interne le langage R pour
+          certaines simulations depuis octobre 2024. Le jour exact manque.
+          Déplacez le début supposé pour voir ce que cette incertitude change.
+        </p>
+        <label for="jour"
+          >Hypothèse de début · <output id="date"></output></label
+        ><input id="jour" type="range" min="1" max="31" value="16" />
+        <div class="row">
+          <strong class="big" id="duree"></strong
+          ><span>écoulés à l’audition</span>
+        </div>
+        <div id="timeline" aria-hidden="true"><span></span><i></i></div>
+        <p id="mois"></p>
+        <p>
+          <b>Entre 154 et 184 jours étaient déjà écoulés.</b> Le trait rouille
+          marque six mois calendaires. La déclaration couvre le troisième mois.
+          Seuls les débuts du 1ᵉʳ au 3 octobre placent le sixième mois au plus
+          tard le jour de l’audition. La date de retour au niveau initial reste
+          inconnue.
+        </p>
+        <p class="muted">
+          Les 31 dates ne sont pas supposées équiprobables. Le rapport de
+          juillet reprend le témoignage. Il ne prolonge pas l’observation.
+          <a href="#FCR">Retrouver les pièces</a>
+        </p>
+      </section>
+      <section id="preuves">
+        <small>03　/　REGISTRE DOCUMENTAIRE</small>
+        <h2>Quelle pièce manque ?</h2>
+        <p>
+          Onze lectures ciblées parmi les cinquante tâches. Pour chacune, un
+          fait, sa limite et une épreuve qui permettrait de progresser.
+        </p>
+        <div id="cas"></div>
+        <details>
+          <summary>Retrouver les épreuves proposées pour les 50 tâches</summary>
+          <div id="all"></div>
+        </details>
+      </section>
+      <p>
+        <a
+          href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/releve"
+          >Protocole, calcul et registre local</a
+        >
+        ·
+        <a href="https://frontiere-observatoire-public.onrender.com/suivi.html"
+          >Après la rupture</a
+        >
+      </p>
+    </main>
+    <script type="application/json" id="data">
+      {"lignes": [{"cas": "API", "unite": "API Apprentissage", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Tester si une équipe réceptrice peut corriger une donnée et documenter la modification sans les auteurs."}, {"cas": "ARO", "unite": "Météo-France · CNRM", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire tourner une version figée sur une période inédite et diagnostiquer une sortie aberrante"}, {"cas": "AVI", "unite": "Météo-France · Aviation", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Vérifier sur données historiques la conformité d’une production reprise par une autre équipe habilitée."}, {"cas": "AVR", "unite": "Avril · France VAE", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Comparer des parcours complets avant et après intégration à France VAE."}, {"cas": "BAN", "unite": "Fiches de banc", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Vérifier sur une nouvelle séance si une équipe peut produire des fiches ordonnées à partir du dépôt publié."}, {"cas": "BOR", "unite": "Bordeaux · Régie de l’eau", "transmission": "", "personne": "", "infrastructure": "BOR03", "perte": "", "lecture_ciblee": "non", "epreuve": "Suivre un dossier d’abonné avant et après élargissement et documenter les interventions extérieures."}, {"cas": "CAL", "unite": "Météo-France · Calcul intensif", "transmission": "", "personne": "", "infrastructure": "CAL02", "perte": "", "lecture_ciblee": "non", "epreuve": "Sur un calcul public de référence, tester la reproductibilité par des agents absents de la migration initiale."}, {"cas": "CAS", "unite": "Justice · Cassiopée", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire reconstruire à une équipe indépendante une exigence métier et ses arbitrages successifs."}, {"cas": "CLA", "unite": "Classe à 12", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Demander à un nouvel enseignant de retrouver et adapter une séquence avec les ressources conservées."}, {"cas": "COB", "unite": "Cobot", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Sans les auteurs, retrouver les pièces, installer une copie et obtenir des annotations vérifiables."}, {"cas": "COM", "unite": "Lotocar · CoMobi", "transmission": "", "personne": "COM02", "infrastructure": "", "perte": "", "lecture_ciblee": "oui", "epreuve": "Reconstituer séparément les trajets réalisés dans le Lot après le changement et les moyens d’animation maintenus."}, {"cas": "DEV", "unite": "Devoirs Faits la Communauté", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Rechercher dans les canaux successeurs une pratique transmise entre deux établissements après la fermeture."}, {"cas": "DIT", "unite": "DITP · Conseil interne", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire reprendre une mission par une autre équipe interne et documenter les achats complémentaires."}, {"cas": "DOS", "unite": "DossierSCO", "transmission": "", "personne": "", "infrastructure": "DOS02,DOS03", "perte": "", "lecture_ciblee": "non", "epreuve": "Mesurer sur dossiers fictifs la reprise sans double saisie dans le système de gestion du collège."}, {"cas": "EPR", "unite": "EDF et filière · Flamanville", "transmission": "", "personne": "", "infrastructure": "", "perte": "EPR03", "lecture_ciblee": "oui", "epreuve": "Comparer la transmission des décisions qualité entre deux cohortes de chefs de projet à partir de dossiers clos."}, {"cas": "ESP", "unite": "Météo-France", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Rejouer une situation réservée comportant une lacune de données satellite"}, {"cas": "FAC", "unite": "Eau de Paris", "transmission": "FAC02", "personne": "", "infrastructure": "FAC03,FAC04", "perte": "", "lecture_ciblee": "oui", "epreuve": "Traiter un changement de tarif puis une régularisation sur un lot témoin"}, {"cas": "FCR", "unite": "France compétences", "transmission": "", "personne": "FCR02", "infrastructure": "", "perte": "FCR01", "lecture_ciblee": "oui", "epreuve": "Faire reconstruire une simulation archivale puis traiter un nouveau plan de comptes"}, {"cas": "FON", "unite": "DGFiP", "transmission": "", "personne": "", "infrastructure": "FON01", "perte": "", "lecture_ciblee": "non", "epreuve": "Examiner un lot inédit de signalements anonymisés, dont des faux positifs"}, {"cas": "GRE", "unite": "Grenoble · Eau", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Comparer les procédures, les équipes et les interventions antérieures et postérieures au changement."}, {"cas": "INE", "unite": "Insee · DREES · CNAF", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Implémenter un barème inédit et comparer la sortie à un calcul indépendant"}, {"cas": "LEX", "unite": "LexImpact · Assemblée nationale", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire reproduire à une autre personne un chiffrage inédit et rapprocher les cas limites."}, {"cas": "LOU", "unite": "Armées · Louvois", "transmission": "", "personne": "", "infrastructure": "LOU03", "perte": "", "lecture_ciblee": "non", "epreuve": "Comparer le traitement d’une régularisation anonymisée par deux générations de gestionnaires."}, {"cas": "LYO", "unite": "Eau du Grand Lyon", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire contrôler par une deuxième équipe un calcul comportant un changement de tranche."}, {"cas": "MAN", "unite": "Mano · SESAN", "transmission": "MAN03", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "oui", "epreuve": "Confier une évolution du suivi à l’équipe d’accueil sur dossiers fictifs, sans les premiers développeurs."}, {"cas": "MAS", "unite": "Montpellier · Assainissement", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire reconstituer les obligations et les interventions d’un dossier par un nouvel agent à partir des archives transférées."}, {"cas": "MPE", "unite": "Montpellier · Eau potable", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Comparer la résolution d’un même cas par un salarié transféré et par un nouvel agent."}, {"cas": "MUS", "unite": "Montpellier · Relation abonnés", "transmission": "MUS01", "personne": "", "infrastructure": "MUS01", "perte": "", "lecture_ciblee": "oui", "epreuve": "Faire résoudre un dégrèvement par une recrue avec les procédures seules, puis comparer au dossier arbitré."}, {"cas": "NIC", "unite": "Eau d’Azur · Nice", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Vérifier qui traite un dossier d’exploitation sur deux communes intégrées à des dates éloignées."}, {"cas": "OCS", "unite": "IGN", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Traiter une zone réservée puis corriger une erreur de classification signalée"}, {"cas": "ONP", "unite": "État · Opérateur national de paye", "transmission": "", "personne": "", "infrastructure": "ONP02", "perte": "", "lecture_ciblee": "non", "epreuve": "Éprouver le rapprochement de règles de paie hétérogènes par les équipes ministérielles."}, {"cas": "PAC", "unite": "Pacoupa", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Rechercher une préconisation effectivement produite par le nouveau circuit sur un immeuble inédit."}, {"cas": "PAS", "unite": "DGFiP · Prélèvement à la source", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Observer une régularisation traitée par des agents arrivés après le déploiement initial."}, {"cas": "PAY", "unite": "Eau de Paris", "transmission": "", "personne": "", "infrastructure": "PAY01", "perte": "", "lecture_ciblee": "non", "epreuve": "Traiter un lot comportant un doublon et une facture incomplète"}, {"cas": "PEP", "unite": "Peps · RexAgri", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Vérifier le traitement d’une contribution récente par le repreneur et identifier qui entretient la plateforme."}, {"cas": "PLA", "unite": "Plante & Moi", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire instruire une demande par une commune sans l’équipe du concours."}, {"cas": "PNJ", "unite": "Justice · PNIJ", "transmission": "", "personne": "", "infrastructure": "PNJ02", "perte": "", "lecture_ciblee": "non", "epreuve": "Comparer les délais de traitement et les appuis sur des incidents clos, sans accéder au contenu des procédures."}, {"cas": "PRO", "unite": "Promotion de Profil accélérée", "transmission": "PRO02", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "oui", "epreuve": "Chercher une procédure réutilisée par un conseiller non associé à l’expérimentation et vérifier son usage."}, {"cas": "RAD", "unite": "Météo-France · Nouvelle-Calédonie", "transmission": "", "personne": "", "infrastructure": "RAD01,RAD02,RAD03,RAD04", "perte": "", "lecture_ciblee": "non", "epreuve": "Obtenir les dates de rétablissement et les traces du service de substitution avant de conclure."}, {"cas": "REN", "unite": "La Bonne Rénov’", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire comparer sur un logement inédit le conseil repris et une expertise de référence."}, {"cas": "SAR", "unite": "Sarthe · Architecture informatique", "transmission": "", "personne": "SAR02", "infrastructure": "", "perte": "", "lecture_ciblee": "oui", "epreuve": "Faire examiner la compatibilité d’un projet fictif par un suppléant sans consulter le titulaire."}, {"cas": "SCR", "unite": "Police nationale · Scribe", "transmission": "", "personne": "", "infrastructure": "SCR06", "perte": "", "lecture_ciblee": "non", "epreuve": "Tester si une équipe nouvelle reconstitue à partir du dossier le périmètre validé après le retrait."}, {"cas": "SIU", "unite": "Sirius", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Tester la publication modérée de nouveaux témoignages par le service successeur."}, {"cas": "SOC", "unite": "Sarthe · Projets informatiques", "transmission": "", "personne": "SOC02,SOC03", "infrastructure": "", "perte": "SOC03", "lecture_ciblee": "oui", "epreuve": "Faire reprendre à un successeur un dossier d’interconnexion fictif et vérifier les arbitrages qu’il peut retrouver."}, {"cas": "SRH", "unite": "Éducation nationale · Sirhen", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Tracer quelles fonctions restent exploitées et qui peut les modifier sans les premiers intégrateurs."}, {"cas": "TEL", "unite": "Eau de Paris", "transmission": "", "personne": "", "infrastructure": "TEL01,TEL03", "perte": "", "lecture_ciblee": "oui", "epreuve": "Rejouer les flux des deux technologies et traiter une interruption en environnement isolé"}, {"cas": "TRA", "unite": "transport.data.gouv.fr", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Faire valider un nouveau flux par le repreneur et observer la résolution d’un rejet."}, {"cas": "URB", "unite": "Urbaclic", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Sur une parcelle nouvelle, rapprocher les règles et leurs versions sans l’équipe initiale."}, {"cas": "URV", "unite": "UrbanVitaliz", "transmission": "", "personne": "", "infrastructure": "", "perte": "", "lecture_ciblee": "non", "epreuve": "Confier un dossier interrompu à un second urbaniste en ne lui laissant que le suivi enregistré."}, {"cas": "VAP", "unite": "VApp", "transmission": "", "personne": "VAP02,VAP03", "infrastructure": "", "perte": "", "lecture_ciblee": "oui", "epreuve": "Faire reconstruire par une nouvelle équipe une réponse vérifiée sur un projet réservé à partir des ressources laissées."}], "lectures": {"MUS": {"cas": "MUS", "pieces": "P44", "constat": "À Montpellier, trois chargés de clientèle et une gestionnaire de facturation rejoignent l’équipe. Le prestataire participe aux procédures.", "limite": "L’outil, les effectifs et les procédures changent ensemble. Le baromètre ne distingue pas les recrues.", "preuve": "Dossier de dégrèvement traité par une recrue avec journal des appels, délai et décision du destinataire."}, "MAN": {"cas": "MAN", "pieces": "P32", "constat": "Le service rapporte plus de 490 séances en 2024.", "limite": "Le volume agrège l’année du transfert. Former les utilisateurs ne démontre pas la transmission de la maintenance.", "preuve": "Correction inédite réalisée par un arrivant et contrôlée sur des dossiers fictifs."}, "PRO": {"cas": "PRO", "pieces": "P38", "constat": "La clôture s’accompagne d’une recommandation de passation.", "limite": "La recommandation ne prouve ni remise ni appropriation.", "preuve": "Version remise et utilisation par un conseiller arrivé après la fermeture."}, "FAC": {"cas": "FAC", "pieces": "P01 P02 P03", "constat": "Une formation précède les mises en service successives. La facturation est ensuite décrite en régie.", "limite": "Les deux marchés couvrent quatre domaines. La bascule ne mesure pas le niveau individuel.", "preuve": "Régularisation d’une facture atypique par une recrue, sans ancien délégataire ni prédécesseur."}, "TEL": {"cas": "TEL", "pieces": "P01 P04", "constat": "La chambre rapporte que les équipements hérités exigeaient les systèmes et les personnels des anciens délégataires.", "limite": "La contrainte est historique et circonscrite. Elle ne démontre pas un arrêt de la distribution ni une dépendance actuelle.", "preuve": "Rejeu de deux flux historiques avec et sans assistance, accès autorisés constants."}, "SAR": {"cas": "SAR", "pieces": "P55", "constat": "Le contrôle signale qu’il est difficile de doubler le poste d’architecte.", "limite": "Il s’agit d’un risque. Aucun retrait effectif du titulaire n’est observé ici.", "preuve": "Avis motivé de compatibilité rendu par le suppléant sur une demande inédite."}, "SOC": {"cas": "SOC", "pieces": "P55", "constat": "Le contrôle associe le départ du 1er septembre 2023 à un ralentissement du projet social et décrit une perte de savoir.", "limite": "Une difficulté de suivi des dossiers coexiste. La publication ne date pas la fin du ralentissement.", "preuve": "Reconstitution d’un arbitrage par le successeur, puis reprise chronométrée sur deux lots."}, "COM": {"cas": "COM", "pieces": "P35", "constat": "La préfecture ne maintient pas la personne chargée du déploiement dans le Lot et ne trouve pas de repreneur.", "limite": "Le redémarrage dans le Tarn concerne une autre unité. Les moyens du poste ont changé.", "preuve": "Registre local des demandes réellement prises en charge dans le Lot après le départ."}, "VAP": {"cas": "VAP", "pieces": "P29", "constat": "Le départ du porteur et la recherche d’un repreneur précèdent la fermeture.", "limite": "Les difficultés de financement empêchent d’isoler l’effet du départ.", "preuve": "Orientation exacte sur un dossier inédit par une équipe disposant du même budget."}, "FCR": {"cas": "FCR", "pieces": "P19 P20", "constat": "La direction signale la perte de maîtrise interne du langage R pour certaines simulations et une difficulté persistante en avril 2025.", "limite": "Le rapport de juillet reprend la même audition. Une embauche ne suffirait pas à dater le rétablissement.", "preuve": "Reproduire un calcul antérieur puis une variante inédite, avec validation distincte et relevé des heures."}, "EPR": {"cas": "EPR", "pieces": "P57", "constat": "Le diagnostic concerne la capacité de conduire de grands chantiers. EDF a annoncé un plan de restauration.", "limite": "Une enveloppe de filière et la clôture du plan ne chiffrent pas la restauration d’un savoir précis.", "preuve": "Deux équipes successives instruisent des dossiers qualité comparables selon un barème figé."}}, "sources": {"P44": "https://regiedeseaux.montpellier3m.fr/medias/pdf/Fichiers-Regie-des-Eaux-Montpellier.pdf", "P32": "https://www.beta.gouv.fr/startups/mano.html", "P38": "https://www.beta.gouv.fr/startups/promotion-de-profil-acceleree.html", "P01": "https://www.ccomptes.fr/sites/default/files/EzPublish/Rapport-d-observations-d--finitives-et-sa-r--ponse_7.pdf", "P02": "https://www.eaudeparis.fr/sites/default/files/2022-05/LivreRemunicipalisation.pdf", "P03": "https://cdn.paris.fr/paris/2022/06/15/7f18483d9217a3cfb67d99be0658fd92.pdf", "P04": "https://www.ccomptes.fr/sites/default/files/2017-09/IDR2017-41.pdf", "P55": "https://www.ccomptes.fr/fr/documents/70367", "P35": "https://beta.gouv.fr/startups/comobi.html", "P29": "https://www.beta.gouv.fr/startups/vapp.html", "P19": "https://www.senat.fr/rap/r24-807-2/r24-807-2_mono.html", "P20": "https://www.senat.fr/rap/r24-807-1/r24-807-121.html", "P57": "https://www.ccomptes.fr/system/files/2020-08/20200709-rapport-filiere-EPR.pdf"}, "durees": [154, 184], "horizons": [{"mois": 3, "debut": "2025-01-01", "fin": "2025-01-31"}, {"mois": 6, "debut": "2025-04-01", "fin": "2025-04-30"}, {"mois": 12, "debut": "2025-10-01", "fin": "2025-10-31"}, {"mois": 24, "debut": "2026-10-01", "fin": "2026-10-31"}], "bascules": [546, 638], "table": {"réussi|réussi|réussi|réussi": {"releve": "succès", "retrait": "succès", "profil": "Réussite sans les deux appuis sur ce lot"}, "réussi|réussi|réussi|échoué": {"releve": "succès", "retrait": "échec", "profil": "Chaque appui suffit séparément sur les lots testés"}, "réussi|réussi|réussi|inconnu": {"releve": "succès", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|réussi|échoué|réussi": {"releve": "échec", "retrait": "succès", "profil": "Résultats discordants, vérifier les lots et l’effet de l’aide"}, "réussi|réussi|échoué|échoué": {"releve": "échec", "retrait": "échec", "profil": "Seul le maintien du prédécesseur préserve la réussite"}, "réussi|réussi|échoué|inconnu": {"releve": "échec", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|réussi|inconnu|réussi": {"releve": "indéterminé", "retrait": "succès", "profil": "Réussite sans les deux appuis sur ce lot"}, "réussi|réussi|inconnu|échoué": {"releve": "indéterminé", "retrait": "échec", "profil": "Profil incomplet"}, "réussi|réussi|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|échoué|réussi|réussi": {"releve": "succès", "retrait": "succès", "profil": "Résultats discordants, vérifier les lots et l’effet de l’aide"}, "réussi|échoué|réussi|échoué": {"releve": "succès", "retrait": "échec", "profil": "Seul le maintien du prestataire préserve la réussite"}, "réussi|échoué|réussi|inconnu": {"releve": "succès", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|échoué|échoué|réussi": {"releve": "échec", "retrait": "succès", "profil": "Résultats discordants, vérifier les lots et l’effet de l’aide"}, "réussi|échoué|échoué|échoué": {"releve": "échec", "retrait": "échec", "profil": "Seule la configuration avec les deux appuis réussit"}, "réussi|échoué|échoué|inconnu": {"releve": "échec", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|échoué|inconnu|réussi": {"releve": "indéterminé", "retrait": "succès", "profil": "Résultats discordants, vérifier les lots et l’effet de l’aide"}, "réussi|échoué|inconnu|échoué": {"releve": "indéterminé", "retrait": "échec", "profil": "Profil incomplet"}, "réussi|échoué|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|inconnu|réussi|réussi": {"releve": "succès", "retrait": "succès", "profil": "Réussite sans les deux appuis sur ce lot"}, "réussi|inconnu|réussi|échoué": {"releve": "succès", "retrait": "échec", "profil": "Profil incomplet"}, "réussi|inconnu|réussi|inconnu": {"releve": "succès", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|inconnu|échoué|réussi": {"releve": "échec", "retrait": "succès", "profil": "Résultats discordants, vérifier les lots et l’effet de l’aide"}, "réussi|inconnu|échoué|échoué": {"releve": "échec", "retrait": "échec", "profil": "Profil incomplet"}, "réussi|inconnu|échoué|inconnu": {"releve": "échec", "retrait": "indéterminé", "profil": "Profil incomplet"}, "réussi|inconnu|inconnu|réussi": {"releve": "indéterminé", "retrait": "succès", "profil": "Réussite sans les deux appuis sur ce lot"}, "réussi|inconnu|inconnu|échoué": {"releve": "indéterminé", "retrait": "échec", "profil": "Profil incomplet"}, "réussi|inconnu|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Profil incomplet"}, "échoué|réussi|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|réussi|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|échoué|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "échoué|inconnu|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|réussi|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|échoué|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|réussi|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|réussi|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|réussi|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|échoué|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|échoué|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|échoué|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|inconnu|réussi": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|inconnu|échoué": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}, "inconnu|inconnu|inconnu|inconnu": {"releve": "indéterminé", "retrait": "indéterminé", "profil": "Témoin non concluant"}}}
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        d = JSON.parse($("data").textContent);
+      function add(p, tag, s) {
+        let x = document.createElement(tag);
+        x.textContent = s;
+        p.append(x);
+        return x;
+      }
+      const issues = ["réussi", "échoué", "inconnu"];
+      let arms = [
+        "Les deux appuis · témoin",
+        "Prédécesseur seul",
+        "Prestataire seul",
+        "Aucun des deux",
+      ].map((nom, i) => {
+        let l = add($("arms"), "label", nom);
+        l.className = "card";
+        let s = add(l, "select", "");
+        for (let x of issues) add(s, "option", x);
+        s.onchange = () => render(-1);
+        return s;
+      });
+      function render(n) {
+        let key = arms
+            .map((s) => {
+              s.parentElement.dataset.result = s.value;
+              return s.value;
+            })
+            .join("|"),
+          r = d.table[key];
+        $("one").textContent = r.releve;
+        $("two").textContent = r.retrait;
+        $("profil").textContent = r.profil;
+        Array.from($("presets").children).forEach((b, i) =>
+          b.setAttribute("aria-pressed", i === n),
+        );
+      }
+      for (let [i, [name, values]] of [
+        ["Prestataire décisif", "0101"],
+        ["Appuis substituables", "0001"],
+        ["Sans aide", "0000"],
+        ["Témoin en échec", "1001"],
+        ["Tout effacer", "2222"],
+      ].entries()) {
+        let b = add($("presets"), "button", name);
+        b.onclick = () => {
+          arms.forEach((s, j) => (s.value = issues[+values[j]]));
+          render(i);
+        };
+      }
+      $("presets").firstChild.click();
+      function update() {
+        let j = +$("jour").value,
+          days = d.durees[1] - j + 1,
+          months =
+            (Date.UTC(2025, 3, Math.min(j, 30)) - Date.UTC(2024, 9, j)) /
+            86400000;
+        $("date").textContent = j + " octobre 2024";
+        $("duree").textContent = days + " jours";
+        $("timeline").firstElementChild.style.width = (days / 190) * 100 + "%";
+        $("timeline").lastElementChild.style.left = (months / 190) * 100 + "%";
+        $("mois").textContent =
+          "Six mois le " +
+          Math.min(j, 30) +
+          " avril 2025 · " +
+          (days >= months
+            ? "échéance atteinte à l’audition"
+            : "échéance postérieure à l’audition");
+      }
+      $("jour").oninput = update;
+      update();
+      for (let [k, r] of Object.entries(d.lectures)) {
+        let p = add($("cas"), "details", "");
+        p.id = k;
+        add(p, "summary", k + " · " + d.lignes.find((x) => x.cas === k).unite);
+        add(p, "p", r.constat);
+        add(p, "p", r.limite);
+        add(p, "b", "Pièce à obtenir");
+        add(p, "p", r.preuve);
+        for (let id of r.pieces.split(" "))
+          add(p, "a", id + " ↗　").href = d.sources[id];
+      }
+      for (let x of d.lignes) {
+        let p = add($("all"), "article", "");
+        add(p, "b", x.cas + " · " + x.unite);
+        add(p, "p", x.epreuve);
+      }
+      function openCase() {
+        let k = location.hash.slice(1);
+        if (Object.hasOwn(d.lectures, k)) {
+          $(k).open = true;
+          $(k).scrollIntoView();
+        }
+      }
+      window.onhashchange = openCase;
+      openCase();
+    </script>
+  </body>
+</html>

@@ -8,6 +8,7 @@ Chaque document figure dans une rubrique principale. Les versions antérieures d
 
 ## Recherche
 
+- [Qui sait encore faire ? Transmission, dépendance et reconstitution](../capacites/releve/README.md)
 - [Après la rupture · Comparaisons et mesure de la dépréciation](../capacites/suivi/README.md)
 - [Que reste-t-il quand l’équipe change ? Cinquante trajectoires et quatre mécanismes](../capacites/panel/README.md)
 

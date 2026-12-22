@@ -6,6 +6,12 @@ Frontière est un projet de recherche de l’Institut pour l’intérêt public.
 
 [Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas interactif](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
+## Qui sait encore faire ?
+
+Une recrue peut réussir sans son prédécesseur et rester dépendante du prestataire. Le simulateur distingue les deux appuis. Onze dossiers montrent quelles preuves permettraient de mesurer la transmission et le retour au niveau initial.
+
+[Simuler la relève](https://frontiere-observatoire-public.onrender.com/releve.html) · [Protocole et calcul local](capacites/releve/README.md)
+
 ## Après la rupture
 
 Une fonction peut survivre à la fermeture de son logiciel. Que conserve l’administration quand la personne qui savait résoudre les cas difficiles s’en va ? Sur 50 dossiers, nous distinguons la continuité du service, les traces techniques et la capacité à agir sans appui.
@@ -50,7 +56,7 @@ Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes d
 
 À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
 
-[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-6/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 

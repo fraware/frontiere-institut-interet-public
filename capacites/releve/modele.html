@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qui sait encore faire ? · Frontière</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #122f34;
+        background: #f8f6ee;
+        font: 16px/1.55 system-ui;
+      }
+      main,
+      nav {
+        max-width: 1070px;
+        margin: auto;
+        padding: 20px 5%;
+      }
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav,
+      section {
+        border-bottom: 1px solid #bac4bb;
+      }
+      section {
+        padding: 42px 0;
+      }
+      a {
+        color: #006457;
+        text-underline-offset: 4px;
+      }
+      small,
+      nav {
+        font-weight: bold;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+      small {
+        color: #924127;
+      }
+      h1,
+      h2,
+      h3 {
+        font: normal clamp(37px, 5vw, 57px) / 1.07 Georgia;
+        letter-spacing: -0.04em;
+        margin: 19px 0;
+      }
+      h1 {
+        font-size: clamp(54px, 8vw, 95px);
+      }
+      h3 {
+        font-size: 28px;
+      }
+      p {
+        max-width: 70ch;
+      }
+      .lead {
+        font: 23px/1.35 Georgia;
+      }
+      .big {
+        font: clamp(38px, 6vw, 65px) Georgia;
+        letter-spacing: -0.05em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #d6dcd5;
+      }
+      .dark {
+        background: #123a3a;
+        color: white;
+        padding: 25px;
+        margin: 20px 0;
+      }
+      .dark small {
+        color: #f7ce97;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .card p {
+        margin: 5px 0;
+      }
+      .bar {
+        height: 13px;
+        background: #147769;
+        margin: 8px 0;
+      }
+      .muted {
+        color: #486060;
+        font-size: 14px;
+      }
+      label,
+      button,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        color: inherit;
+        background: white;
+        padding: 9px 13px;
+        border: 1px solid #708681;
+        cursor: pointer;
+        border-radius: 4px;
+        max-width: 100%;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+      }
+      label {
+        font-weight: 600;
+      }
+      select {
+        font-weight: 400;
+      }
+      button[aria-pressed="true"] {
+        background: #123a3a;
+        color: white;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #c96532;
+        outline-offset: 3px;
+      }
+      #presets {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      #presets button {
+        font-size: 14px;
+      }
+      [data-result="réussi"] {
+        border-left: 6px solid #147769;
+      }
+      [data-result="échoué"] {
+        border-left: 6px solid #bd582e;
+      }
+      #timeline {
+        position: relative;
+        margin: 35px 0 29px;
+        height: 20px;
+        background: #dedfd6;
+      }
+      #timeline span {
+        position: absolute;
+        height: 20px;
+        left: 0;
+        background: #156f62;
+      }
+      #timeline i {
+        position: absolute;
+        top: -8px;
+        height: 36px;
+        border-left: 3px solid #923c1e;
+      }
+      input {
+        width: 100%;
+        accent-color: #147769;
+      }
+      #cas {
+        columns: 2;
+        column-gap: 24px;
+      }
+      details {
+        break-inside: avoid;
+        border-top: 1px solid #bac4bb;
+        padding: 11px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #006457;
+      }
+      article {
+        padding: 12px 0;
+      }
+      @media (max-width: 680px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card,
+        .dark {
+          padding: 15px;
+        }
+        #cas {
+          columns: 1;
+        }
+        section {
+          padding: 28px 0;
+        }
+        .lead {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      FRONTIÈRE　/　07<a href="#experience">Simuler la relève</a
+      ><a href="#temps">Dater la perte</a
+      ><a href="#preuves">Examiner les pièces</a>
+    </nav>
+    <main>
+      <section>
+        <small>CAPACITÉS PUBLIQUES　·　22 DÉCEMBRE 2026</small>
+        <h1>Qui sait encore faire ?</h1>
+        <p class="lead">
+          Une recrue sait répondre sans appeler son prédécesseur. Mais elle
+          appelle le prestataire. Qu’a réellement transmis le service ?
+        </p>
+        <p>
+          Sur 50 tâches examinées, trois dossiers décrivent une pratique de
+          transmission et un quatrième la recommande. Aucun ne donne le résultat
+          d’une épreuve comparable chez un nouvel arrivant sans son
+          prédécesseur. Le nombre de services dépendants reste inconnu.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <small>EAU DE PARIS　/　FACTURATION</small>
+            <h3>Deux bascules</h3>
+            <div class="bar" style="width: 85.7%"></div>
+            Rive gauche · 18 mois
+            <div class="bar"></div>
+            Rive droite · 21 mois
+            <p class="muted">
+              Depuis la reprise du 1ᵉʳ janvier 2010. Déploiement d’UNIDIS en
+              juillet et octobre 2011.
+            </p>
+          </div>
+          <div class="card">
+            <small>MÊME RÉGIE　/　TÉLÉRELÈVE</small>
+            <h3>Deux systèmes propriétaires</h3>
+            <p>
+              Sur les deux rives, les équipements hérités exigeaient les
+              systèmes et les personnels des anciens délégataires. Une
+              contrainte technique pouvait subsister malgré la reprise de la
+              facturation.
+            </p>
+            <a href="#TEL">Examiner les deux contrôles</a>
+          </div>
+        </div>
+        <p class="muted">
+          Les marchés transitoires s’élèvent à 33 705 450 € pour quatre domaines
+          confondus. Cette somme ne permet pas de chiffrer la formation ni le
+          coût de la seule facturation.
+        </p>
+      </section>
+      <section id="experience">
+        <small>01　/　EXPÉRIENCE FICTIVE · AUCUN RÉSULTAT DE TERRAIN</small>
+        <h2>Retirer un appui à la fois</h2>
+        <p>
+          Une recrue traite quatre lots inédits de difficulté comparable. Les
+          accès, le temps et les règles restent identiques. Modifiez chaque
+          résultat ou explorez les scénarios.
+        </p>
+        <div id="presets"></div>
+        <div class="grid" id="arms"></div>
+        <div class="dark" aria-live="polite">
+          <small>LECTURE DU SCÉNARIO</small>
+          <div class="grid">
+            <div>
+              <h3>Sans prédécesseur</h3>
+              <span id="one"></span> · prestataire disponible
+            </div>
+            <div>
+              <h3>Sans les deux</h3>
+              <span id="two"></span> · aucun des deux appuis
+            </div>
+          </div>
+          <p id="profil" class="lead"></p>
+        </div>
+        <p>
+          Le témoin doit réussir. Si une permission manque ou qu’une aide
+          interdite intervient, choisir « inconnu ». Une seule comparaison
+          décrit ces lots. Pour isoler un mécanisme, répéter sur des lots
+          réservés en variant l’ordre.
+        </p>
+      </section>
+      <section id="temps">
+        <small>02　/　FRANCE COMPÉTENCES · AUDITION DU 3 AVRIL 2025</small>
+        <h2>Une difficulté en cours</h2>
+        <p>
+          La direction indique ne plus maîtriser en interne le langage R pour
+          certaines simulations depuis octobre 2024. Le jour exact manque.
+          Déplacez le début supposé pour voir ce que cette incertitude change.
+        </p>
+        <label for="jour"
+          >Hypothèse de début · <output id="date"></output></label
+        ><input id="jour" type="range" min="1" max="31" value="16" />
+        <div class="row">
+          <strong class="big" id="duree"></strong
+          ><span>écoulés à l’audition</span>
+        </div>
+        <div id="timeline" aria-hidden="true"><span></span><i></i></div>
+        <p id="mois"></p>
+        <p>
+          <b>Entre 154 et 184 jours étaient déjà écoulés.</b> Le trait rouille
+          marque six mois calendaires. La déclaration couvre le troisième mois.
+          Seuls les débuts du 1ᵉʳ au 3 octobre placent le sixième mois au plus
+          tard le jour de l’audition. La date de retour au niveau initial reste
+          inconnue.
+        </p>
+        <p class="muted">
+          Les 31 dates ne sont pas supposées équiprobables. Le rapport de
+          juillet reprend le témoignage. Il ne prolonge pas l’observation.
+          <a href="#FCR">Retrouver les pièces</a>
+        </p>
+      </section>
+      <section id="preuves">
+        <small>03　/　REGISTRE DOCUMENTAIRE</small>
+        <h2>Quelle pièce manque ?</h2>
+        <p>
+          Onze lectures ciblées parmi les cinquante tâches. Pour chacune, un
+          fait, sa limite et une épreuve qui permettrait de progresser.
+        </p>
+        <div id="cas"></div>
+        <details>
+          <summary>Retrouver les épreuves proposées pour les 50 tâches</summary>
+          <div id="all"></div>
+        </details>
+      </section>
+      <p>
+        <a
+          href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/releve"
+          >Protocole, calcul et registre local</a
+        >
+        ·
+        <a href="https://frontiere-observatoire-public.onrender.com/suivi.html"
+          >Après la rupture</a
+        >
+      </p>
+    </main>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        d = JSON.parse($("data").textContent);
+      function add(p, tag, s) {
+        let x = document.createElement(tag);
+        x.textContent = s;
+        p.append(x);
+        return x;
+      }
+      const issues = ["réussi", "échoué", "inconnu"];
+      let arms = [
+        "Les deux appuis · témoin",
+        "Prédécesseur seul",
+        "Prestataire seul",
+        "Aucun des deux",
+      ].map((nom, i) => {
+        let l = add($("arms"), "label", nom);
+        l.className = "card";
+        let s = add(l, "select", "");
+        for (let x of issues) add(s, "option", x);
+        s.onchange = () => render(-1);
+        return s;
+      });
+      function render(n) {
+        let key = arms
+            .map((s) => {
+              s.parentElement.dataset.result = s.value;
+              return s.value;
+            })
+            .join("|"),
+          r = d.table[key];
+        $("one").textContent = r.releve;
+        $("two").textContent = r.retrait;
+        $("profil").textContent = r.profil;
+        Array.from($("presets").children).forEach((b, i) =>
+          b.setAttribute("aria-pressed", i === n),
+        );
+      }
+      for (let [i, [name, values]] of [
+        ["Prestataire décisif", "0101"],
+        ["Appuis substituables", "0001"],
+        ["Sans aide", "0000"],
+        ["Témoin en échec", "1001"],
+        ["Tout effacer", "2222"],
+      ].entries()) {
+        let b = add($("presets"), "button", name);
+        b.onclick = () => {
+          arms.forEach((s, j) => (s.value = issues[+values[j]]));
+          render(i);
+        };
+      }
+      $("presets").firstChild.click();
+      function update() {
+        let j = +$("jour").value,
+          days = d.durees[1] - j + 1,
+          months =
+            (Date.UTC(2025, 3, Math.min(j, 30)) - Date.UTC(2024, 9, j)) /
+            86400000;
+        $("date").textContent = j + " octobre 2024";
+        $("duree").textContent = days + " jours";
+        $("timeline").firstElementChild.style.width = (days / 190) * 100 + "%";
+        $("timeline").lastElementChild.style.left = (months / 190) * 100 + "%";
+        $("mois").textContent =
+          "Six mois le " +
+          Math.min(j, 30) +
+          " avril 2025 · " +
+          (days >= months
+            ? "échéance atteinte à l’audition"
+            : "échéance postérieure à l’audition");
+      }
+      $("jour").oninput = update;
+      update();
+      for (let [k, r] of Object.entries(d.lectures)) {
+        let p = add($("cas"), "details", "");
+        p.id = k;
+        add(p, "summary", k + " · " + d.lignes.find((x) => x.cas === k).unite);
+        add(p, "p", r.constat);
+        add(p, "p", r.limite);
+        add(p, "b", "Pièce à obtenir");
+        add(p, "p", r.preuve);
+        for (let id of r.pieces.split(" "))
+          add(p, "a", id + " ↗　").href = d.sources[id];
+      }
+      for (let x of d.lignes) {
+        let p = add($("all"), "article", "");
+        add(p, "b", x.cas + " · " + x.unite);
+        add(p, "p", x.epreuve);
+      }
+      function openCase() {
+        let k = location.hash.slice(1);
+        if (Object.hasOwn(d.lectures, k)) {
+          $(k).open = true;
+          $(k).scrollIntoView();
+        }
+      }
+      window.onhashchange = openCase;
+      openCase();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+cas;unite;transmission;personne;infrastructure;perte;lecture_ciblee;epreuve
+API;API Apprentissage;;;;;non;Tester si une équipe réceptrice peut corriger une donnée et documenter la modification sans les auteurs.
+ARO;Météo-France · CNRM;;;;;non;Faire tourner une version figée sur une période inédite et diagnostiquer une sortie aberrante
+AVI;Météo-France · Aviation;;;;;non;Vérifier sur données historiques la conformité d’une production reprise par une autre équipe habilitée.
+AVR;Avril · France VAE;;;;;non;Comparer des parcours complets avant et après intégration à France VAE.
+BAN;Fiches de banc;;;;;non;Vérifier sur une nouvelle séance si une équipe peut produire des fiches ordonnées à partir du dépôt publié.
+BOR;Bordeaux · Régie de l’eau;;;BOR03;;non;Suivre un dossier d’abonné avant et après élargissement et documenter les interventions extérieures.
+CAL;Météo-France · Calcul intensif;;;CAL02;;non;Sur un calcul public de référence, tester la reproductibilité par des agents absents de la migration initiale.
+CAS;Justice · Cassiopée;;;;;non;Faire reconstruire à une équipe indépendante une exigence métier et ses arbitrages successifs.
+CLA;Classe à 12;;;;;non;Demander à un nouvel enseignant de retrouver et adapter une séquence avec les ressources conservées.
+COB;Cobot;;;;;non;Sans les auteurs, retrouver les pièces, installer une copie et obtenir des annotations vérifiables.
+COM;Lotocar · CoMobi;;COM02;;;oui;Reconstituer séparément les trajets réalisés dans le Lot après le changement et les moyens d’animation maintenus.
+DEV;Devoirs Faits la Communauté;;;;;non;Rechercher dans les canaux successeurs une pratique transmise entre deux établissements après la fermeture.
+DIT;DITP · Conseil interne;;;;;non;Faire reprendre une mission par une autre équipe interne et documenter les achats complémentaires.
+DOS;DossierSCO;;;DOS02,DOS03;;non;Mesurer sur dossiers fictifs la reprise sans double saisie dans le système de gestion du collège.
+EPR;EDF et filière · Flamanville;;;;EPR03;oui;Comparer la transmission des décisions qualité entre deux cohortes de chefs de projet à partir de dossiers clos.
+ESP;Météo-France;;;;;non;Rejouer une situation réservée comportant une lacune de données satellite
+FAC;Eau de Paris;FAC02;;FAC03,FAC04;;oui;Traiter un changement de tarif puis une régularisation sur un lot témoin
+FCR;France compétences;;FCR02;;FCR01;oui;Faire reconstruire une simulation archivale puis traiter un nouveau plan de comptes
+FON;DGFiP;;;FON01;;non;Examiner un lot inédit de signalements anonymisés, dont des faux positifs
+GRE;Grenoble · Eau;;;;;non;Comparer les procédures, les équipes et les interventions antérieures et postérieures au changement.
+INE;Insee · DREES · CNAF;;;;;non;Implémenter un barème inédit et comparer la sortie à un calcul indépendant
+LEX;LexImpact · Assemblée nationale;;;;;non;Faire reproduire à une autre personne un chiffrage inédit et rapprocher les cas limites.
+LOU;Armées · Louvois;;;LOU03;;non;Comparer le traitement d’une régularisation anonymisée par deux générations de gestionnaires.
+LYO;Eau du Grand Lyon;;;;;non;Faire contrôler par une deuxième équipe un calcul comportant un changement de tranche.
+MAN;Mano · SESAN;MAN03;;;;oui;Confier une évolution du suivi à l’équipe d’accueil sur dossiers fictifs, sans les premiers développeurs.
+MAS;Montpellier · Assainissement;;;;;non;Faire reconstituer les obligations et les interventions d’un dossier par un nouvel agent à partir des archives transférées.
+MPE;Montpellier · Eau potable;;;;;non;Comparer la résolution d’un même cas par un salarié transféré et par un nouvel agent.
+MUS;Montpellier · Relation abonnés;MUS01;;MUS01;;oui;Faire résoudre un dégrèvement par une recrue avec les procédures seules, puis comparer au dossier arbitré.
+NIC;Eau d’Azur · Nice;;;;;non;Vérifier qui traite un dossier d’exploitation sur deux communes intégrées à des dates éloignées.
+OCS;IGN;;;;;non;Traiter une zone réservée puis corriger une erreur de classification signalée
+ONP;État · Opérateur national de paye;;;ONP02;;non;Éprouver le rapprochement de règles de paie hétérogènes par les équipes ministérielles.
+PAC;Pacoupa;;;;;non;Rechercher une préconisation effectivement produite par le nouveau circuit sur un immeuble inédit.
+PAS;DGFiP · Prélèvement à la source;;;;;non;Observer une régularisation traitée par des agents arrivés après le déploiement initial.
+PAY;Eau de Paris;;;PAY01;;non;Traiter un lot comportant un doublon et une facture incomplète
+PEP;Peps · RexAgri;;;;;non;Vérifier le traitement d’une contribution récente par le repreneur et identifier qui entretient la plateforme.
+PLA;Plante & Moi;;;;;non;Faire instruire une demande par une commune sans l’équipe du concours.
+PNJ;Justice · PNIJ;;;PNJ02;;non;Comparer les délais de traitement et les appuis sur des incidents clos, sans accéder au contenu des procédures.
+PRO;Promotion de Profil accélérée;PRO02;;;;oui;Chercher une procédure réutilisée par un conseiller non associé à l’expérimentation et vérifier son usage.
+RAD;Météo-France · Nouvelle-Calédonie;;;RAD01,RAD02,RAD03,RAD04;;non;Obtenir les dates de rétablissement et les traces du service de substitution avant de conclure.
+REN;La Bonne Rénov’;;;;;non;Faire comparer sur un logement inédit le conseil repris et une expertise de référence.
+SAR;Sarthe · Architecture informatique;;SAR02;;;oui;Faire examiner la compatibilité d’un projet fictif par un suppléant sans consulter le titulaire.
+SCR;Police nationale · Scribe;;;SCR06;;non;Tester si une équipe nouvelle reconstitue à partir du dossier le périmètre validé après le retrait.
+SIU;Sirius;;;;;non;Tester la publication modérée de nouveaux témoignages par le service successeur.
+SOC;Sarthe · Projets informatiques;;SOC02,SOC03;;SOC03;oui;Faire reprendre à un successeur un dossier d’interconnexion fictif et vérifier les arbitrages qu’il peut retrouver.
+SRH;Éducation nationale · Sirhen;;;;;non;Tracer quelles fonctions restent exploitées et qui peut les modifier sans les premiers intégrateurs.
+TEL;Eau de Paris;;;TEL01,TEL03;;oui;Rejouer les flux des deux technologies et traiter une interruption en environnement isolé
+TRA;transport.data.gouv.fr;;;;;non;Faire valider un nouveau flux par le repreneur et observer la résolution d’un rejet.
+URB;Urbaclic;;;;;non;Sur une parcelle nouvelle, rapprocher les règles et leurs versions sans l’équipe initiale.
+URV;UrbanVitaliz;;;;;non;Confier un dossier interrompu à un second urbaniste en ne lui laissant que le suivi enregistré.
+VAP;VApp;;VAP02,VAP03;;;oui;Faire reconstruire par une nouvelle équipe une réponse vérifiée sur un projet réservé à partir des ressources laissées.

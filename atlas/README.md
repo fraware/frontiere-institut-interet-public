@@ -1,14 +1,16 @@
 # Atlas de l’action publique
 
-[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-6/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-6)
+[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-7)
 
-[Après la rupture · Le suivi des 50 dossiers](https://frontiere-observatoire-public.onrender.com/suivi.html) · [Télécharger le suivi autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-6/Frontiere_Suivi.html) · [Méthode](../capacites/suivi/README.md)
+[Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) · [Télécharger le simulateur autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Releve.html) · [Protocole](../capacites/releve/README.md)
+
+[Après la rupture · Le suivi des 50 dossiers](https://frontiere-observatoire-public.onrender.com/suivi.html) · [Télécharger le suivi autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Suivi.html) · [Méthode](../capacites/suivi/README.md)
 
 Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
 
 ## Cinquante trajectoires de capacités publiques
 
-[Consulter les dossiers](https://frontiere-observatoire-public.onrender.com/trajectoires.html) · [Télécharger le complément autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-6/Frontiere_Trajectoires.html) · [Résultats et limites](../capacites/panel/README.md) · [Quatrième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-4)
+[Consulter les dossiers](https://frontiere-observatoire-public.onrender.com/trajectoires.html) · [Télécharger le complément autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-7/Frontiere_Trajectoires.html) · [Résultats et limites](../capacites/panel/README.md) · [Quatrième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-4)
 
 La série élargie distingue les faits des dates de publication et des jalons de projet. La sixième exploration conserve les neuf tâches du protocole initial.
 
