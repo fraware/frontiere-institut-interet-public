@@ -21,7 +21,7 @@ https://www.insee.fr/fr/statistiques/fichier/8740222/cog_ensemble_2026_csv.zip
 ## État courant
 
 <!-- FRONTIERE:ETAT_COG:DEBUT -->
-État du dernier cycle complet, observé le **2026-12-21**.
+État du dernier cycle complet, observé le **2026-12-22**.
 
 L’archive officielle produit **40 345 unités territoriales courantes** et **150 421 relations entre territoires**, avec **0 relation non résolue**.
 

@@ -1,32 +1,32 @@
 {
-  "derniere_modification_http": "Mon, 21 Dec 2026 03:32:03 GMT",
-  "etag_http": "\"307f7e-6631c805278c0\"",
+  "derniere_modification_http": "Tue, 22 Dec 2026 03:32:03 GMT",
+  "etag_http": "\"307fa3-663309e28e413\"",
   "licence": "Licence Ouverte 2.0",
-  "nom_fichier_json": "dila_refOrga_admin_Etat_fr_20261221.json",
+  "nom_fichier_json": "dila_refOrga_admin_Etat_fr_20261222.json",
   "nom_fichier_telecharge": "dila_refOrga_admin_Etat_fr_latest.zip",
   "nombre_relations": 8091,
   "nombre_services": 7915,
-  "observe_le": "2026-12-21T13:35:11+00:00",
-  "octets_zip": 3178366,
+  "observe_le": "2026-12-22T12:59:55+00:00",
+  "octets_zip": 3178403,
   "page_source": "https://www.data.gouv.fr/datasets/referentiel-de-lorganisation-administrative-de-letat",
   "partitions_entites": [
     {
       "fichier": "institutionnel/entites/roae/roae_00.jsonl",
       "nombre": 259,
-      "octets": 1449462,
-      "sha256": "0ab7a0ba78f51ff8987fca05b2c4cdca5da68790f87db35e624847a4702f17c5"
+      "octets": 1449860,
+      "sha256": "ad7ba96c64d017d22e7c59093bda1d66913a953a475d124d477fd8df22c7211c"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_01.jsonl",
       "nombre": 256,
-      "octets": 1415601,
-      "sha256": "db1181e7c80f9eec3af18a7e8844398e538f77cbb002edb05b55cf27dbb3b27e"
+      "octets": 1416015,
+      "sha256": "b5ef8298c553b0b37e37a57b652880f5da43c5d263304b59dafcd5a9adb7fcf5"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_02.jsonl",
       "nombre": 230,
-      "octets": 1287257,
-      "sha256": "7637267019c82d8587dd9158bfce18488a8be408da09cc9ea5a0ab1aacc50ccc"
+      "octets": 1287631,
+      "sha256": "337c9fc93317e73fbe8b1860ff5ce544f9e1b321697ed11ef8bdb80ae3f033b8"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_03.jsonl",
@@ -49,26 +49,26 @@
     {
       "fichier": "institutionnel/entites/roae/roae_06.jsonl",
       "nombre": 274,
-      "octets": 1480636,
-      "sha256": "4b20b6dbfe6ba8139ab86482b66f4db02ec7218d726426eb7235224143a24e7e"
+      "octets": 1480256,
+      "sha256": "ecbeb69351babbf85251f5539de91eb6916236326b3fa51f7fbda01c5eb28ca0"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_07.jsonl",
       "nombre": 236,
-      "octets": 1296066,
-      "sha256": "12201ae05f8e2434b4cca569f1352e278c3451c42bda42c11d5380942b6e734b"
+      "octets": 1296068,
+      "sha256": "15c708cfc2d087e32188f6a0c2dcbdc0e649215972bd94ebf3e17973f42d46b4"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_08.jsonl",
       "nombre": 237,
-      "octets": 1362972,
-      "sha256": "7c920817a5f6e04752fac5757793c1693fe4e33c208f6f5183568a9c700ab4c8"
+      "octets": 1362307,
+      "sha256": "75d40b227b989a58c2145511118d240739aeda596aef0c686b08d24c2940a97a"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_09.jsonl",
       "nombre": 255,
-      "octets": 1481624,
-      "sha256": "6e19cac4c94dcda82daed38637e3ab695d400da970a204e8792e489f5c64a758"
+      "octets": 1481644,
+      "sha256": "12b936f6af870a9a2d479265c293fabf70035ba80ee9c0dbe974b0320492d805"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_10.jsonl",
@@ -79,20 +79,20 @@
     {
       "fichier": "institutionnel/entites/roae/roae_11.jsonl",
       "nombre": 244,
-      "octets": 1355777,
-      "sha256": "0b311ceac3aec72bf42eb3f2f5949ef6900342b68ff7ce464b69c339699b1482"
+      "octets": 1355781,
+      "sha256": "6054fb149a4ca47e7f46c724b70fb70d2225f8c8b3cd4479d5683eeb4b739cfc"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_12.jsonl",
       "nombre": 239,
-      "octets": 1301571,
-      "sha256": "428b93dc45c4c8ae2781e63f486182384973f851dff9b48a01eab48aaa68bdd1"
+      "octets": 1302152,
+      "sha256": "f61280196f32c4dc6562a915a5f5938079f395365dcc0d12c5b92a9197f31ea7"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_13.jsonl",
       "nombre": 243,
-      "octets": 1340598,
-      "sha256": "d3d7ddb49033604b0287ae3fc31a58fcc0ad859f27e5df189b7905ffddfafcc4"
+      "octets": 1340588,
+      "sha256": "a4a57a6d0619f4c4c4fd561a2faecba7aa63dae9457ebe2d24e91f89904d34b4"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_14.jsonl",
@@ -103,26 +103,26 @@
     {
       "fichier": "institutionnel/entites/roae/roae_15.jsonl",
       "nombre": 242,
-      "octets": 1341056,
-      "sha256": "f84559f06105efe9ee9ecb1ee22004fd2e85a005b67aa2d1b4ead3b8f658a29c"
+      "octets": 1341088,
+      "sha256": "335496eb7f06872b6df13141e1afd1e381effe30f1c4af4233a2820db5f1f399"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_16.jsonl",
       "nombre": 241,
-      "octets": 1337824,
-      "sha256": "6c4a47c94c8df0bc441604dd4c1891ecb2658bf98ac4929c8bae73cfad8ed46a"
+      "octets": 1337828,
+      "sha256": "b5e501522d09633ed7738b97b453877a1e4b6c0281206ccf70f99314f52b094d"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_17.jsonl",
       "nombre": 258,
-      "octets": 1417734,
-      "sha256": "dbccd93390530d101d82f528af27c0d6279cc7e78fe60f4841b5c566cbb214fd"
+      "octets": 1417746,
+      "sha256": "1189c209f17d8ec8a93fbfa6fdf1fb2883f3b33aad687de817f52ecf9ee7470f"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_18.jsonl",
       "nombre": 263,
-      "octets": 1442250,
-      "sha256": "6dfb4d4ae84c5d8119002cb9a4f1f0472078fbdb9fa03ed6266ffb4d872ffacd"
+      "octets": 1442292,
+      "sha256": "28fc9b0e151989eb5d84556054704b21298cda4188d152b191bd9bc020060020"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_19.jsonl",
@@ -133,8 +133,8 @@
     {
       "fichier": "institutionnel/entites/roae/roae_20.jsonl",
       "nombre": 241,
-      "octets": 1376674,
-      "sha256": "97818c949f478f49eb08c890b4761b1288e89274af0814ece8798f16d0aea472"
+      "octets": 1376678,
+      "sha256": "b2c8910f17bc5e860307c580f7d3df86c4edcaed4199b49598740244a82e3d70"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_21.jsonl",
@@ -151,20 +151,20 @@
     {
       "fichier": "institutionnel/entites/roae/roae_23.jsonl",
       "nombre": 249,
-      "octets": 1359726,
-      "sha256": "d42571287ecd95e68fcae29f8ebbfcf7792d0d29aadc4d70bd7a60d49b7c30e7"
+      "octets": 1359038,
+      "sha256": "f2d3223d979eb970f87f2980404d66351b4bf902c198a175eb3938877317d22b"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_24.jsonl",
       "nombre": 253,
-      "octets": 1400397,
-      "sha256": "a7c0de47d8f5471065c0ca0ff6e1d94108e363e01d05a17abb2c3083f9d620f9"
+      "octets": 1400381,
+      "sha256": "308d81aef51a50758866459a215959ccc32c50cf616282a40d8be091336b55a7"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_25.jsonl",
       "nombre": 259,
-      "octets": 1403739,
-      "sha256": "e4e601abd304fca172ddab4ee2bcb22dd2c1ef2073ac3e5c9d0e361460f22a20"
+      "octets": 1403977,
+      "sha256": "71f4bcf4ae864a843374f98ab622cf79a3d6e28df63ec060ff6d4f5bed548c69"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_26.jsonl",
@@ -175,14 +175,14 @@
     {
       "fichier": "institutionnel/entites/roae/roae_27.jsonl",
       "nombre": 218,
-      "octets": 1251302,
-      "sha256": "c0e266d43fb92b1f7b1615f872146d735ecbcf8c325ec4b7c04aa776dcba3993"
+      "octets": 1251316,
+      "sha256": "50513cdffc2618e5b3084a069d57c9a1fc6b47a6716836e73b5568bcc15976f2"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_28.jsonl",
       "nombre": 256,
-      "octets": 1444651,
-      "sha256": "c30cd336a7ae43839b812c8ad9657047306616f0a19e6f6cac2acac2ad54f622"
+      "octets": 1444665,
+      "sha256": "b5ea7c980509ca821b5b922eb5a153024faf786f5b31cb67c0e59674fc818c6e"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_29.jsonl",
@@ -193,14 +193,14 @@
     {
       "fichier": "institutionnel/entites/roae/roae_30.jsonl",
       "nombre": 245,
-      "octets": 1316699,
-      "sha256": "b4838d41e18e86360cd1ef0de736d8e81ff3ac86220ea4a4eddcfb59efeafb93"
+      "octets": 1316711,
+      "sha256": "047d883207cb1c7ea94431929715be48c319f4ddb4108c272001662dac936cfd"
     },
     {
       "fichier": "institutionnel/entites/roae/roae_31.jsonl",
       "nombre": 228,
-      "octets": 1284784,
-      "sha256": "17dfa58bc29c5833330bb46d7386d3def199d155c285742865963a8d9b004a18"
+      "octets": 1284786,
+      "sha256": "3b3493c2b1d26b08067678336809e3fb8a929adb45802f53608a33c152106643"
     }
   ],
   "partitions_relations": [
@@ -303,7 +303,7 @@
   ],
   "paternite": "Service-Public.gouv.fr / DILA",
   "producteur": "Direction de l'information légale et administrative",
-  "sha256_zip": "771d85446b1ec6f0328c7fa9455fc9608fd4ddef7459fdaf145d0ed5a4ad2d2d",
+  "sha256_zip": "95e992fe92922640a3721e7ab4864f3c16da585517b7529611b97b630f43b675",
   "source_id": "dila_roae",
   "url_telechargement_longue": "https://echanges.dila.gouv.fr/OPENDATA/RefOrgaAdminEtat/FluxAnneeCourante/dila_refOrga_admin_Etat_fr_latest.zip",
   "version": "1",
