@@ -1,13 +1,13 @@
 # Atlas de l’action publique
 
-[Édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-8) · [Retour au projet](../README.md)
+[Édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-9) · [Retour au projet](../README.md)
 
 | Explorer en ligne | Version hors ligne | Vérifier |
 | --- | --- | --- |
-| [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Releve.html) | [Méthode](../capacites/releve/README.md) |
-| [Après la rupture · Comparaisons et échéances](https://frontiere-observatoire-public.onrender.com/suivi.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Suivi.html) | [Méthode](../capacites/suivi/README.md) |
-| [Cinquante trajectoires de capacités publiques](https://frontiere-observatoire-public.onrender.com/trajectoires.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Trajectoires.html) | [Méthode](../capacites/panel/README.md) |
-| [Atlas · Carte, relations, délais, preuves et capacités](https://frontiere-observatoire-public.onrender.com/atlas.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-8/Frontiere_Atlas_interactif.html) | [Code de calcul](../scripts/atlas.py) |
+| [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Releve.html) | [Méthode](../capacites/releve/README.md) |
+| [Après la rupture · Comparaisons et échéances](https://frontiere-observatoire-public.onrender.com/suivi.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Suivi.html) | [Méthode](../capacites/suivi/README.md) |
+| [Cinquante trajectoires de capacités publiques](https://frontiere-observatoire-public.onrender.com/trajectoires.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Trajectoires.html) | [Méthode](../capacites/panel/README.md) |
+| [Atlas · Carte, relations, délais, preuves et capacités](https://frontiere-observatoire-public.onrender.com/atlas.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Atlas_interactif.html) | [Code de calcul](../scripts/atlas.py) |
 
 Le simulateur utilise des situations fictives. Pour retrouver les faits documentés, ouvrez les trajectoires, puis le suivi. L’atlas conserve les neuf tâches initiales pour permettre la comparaison avec la série élargie.
 
@@ -36,7 +36,7 @@ Les voisins sont classés par nombre décroissant de liens dans le sens inverse,
 
 ## 03 · Quel seuil rend la date de publication décisive ?
 
-Dans **Délais**, passez de **30 j** à **180 j**. Les six carrés orange au second seuil représentent des actes pris dans le délai mais publiés après son expiration. Ouvrez-les, puis changez d’avis de référence ou de semaine. La courbe recalcule les 366 seuils entiers de 0 à 365 jours, à population fixée.
+Dans **Délais**, passez de **30 j** à **180 j**. Les six carrés de la catégorie « Publication seule au-delà du seuil » au second seuil représentent des actes pris dans le délai mais publiés après son expiration. Ouvrez-les, puis changez d’avis de référence ou de semaine. La courbe recalcule les 366 seuils entiers de 0 à 365 jours, à population fixée.
 
 Sur 1 536 décrets et arrêtés parus du 16 novembre au 13 décembre 2026, 91 actes donnent 92 couples acte-organisme. Chaque couple entièrement daté contribue une fois. Le cas change de catégorie si le délai jusqu’à l’acte est inférieur ou égal au seuil et le délai jusqu’à la publication strictement supérieur. Les deux délais partent du même avis. Une citation ne date pas le premier usage de l’expertise.
 

@@ -1,12 +1,12 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
-  const green = "#006554",
-    ink = "#132f2c",
-    rust = "#ae401f",
-    muted = "#536f68",
-    light = "#c7d7cd",
-    paper = "#f7f8f3";
+  const green = "#161616",
+    ink = "#282828",
+    rust = "#767676",
+    muted = "#676767",
+    light = "#d2d2d2",
+    paper = "#ffffff";
   const git =
     "https://github.com/fraware/frontiere-interet-public/blob/9b3d3aee0a2ffb24b189a672243bc0ffa4b68498/";
   const fmt = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
@@ -268,7 +268,7 @@
         }
         back += path(
           [...coords].map((v) => "M" + v + "h.3").join(""),
-          "#b2c9bc",
+          "#c1c1c1",
           k === "FR" && !z ? 1.5 : 3,
           'stroke-linecap="round"',
         );
@@ -658,7 +658,7 @@
           active = k === chosen;
         svg += path(
           "M164 283 C225 283 203 " + y + " 268 " + y,
-          active ? green : "#9ebfb3",
+          active ? green : "#b5b5b5",
           active ? 3 : 1.6,
         );
         svg +=
@@ -667,7 +667,7 @@
           '><rect x="268" y="' +
           (y - 21) +
           '" width="208" height="42" rx="4" fill="' +
-          (active ? green : "#e2ece5") +
+          (active ? green : "#e8e8e8") +
           '"/>' +
           wrapped(
             name(k).replace(/^Centre de recherche INRIA - /, "INRIA · "),
@@ -923,14 +923,14 @@
         "Acte et publication au-delà",
         "Date d’avis incomplète",
       ];
-      const colors = [green, rust, "#94aaa2", "url(#hatch)"];
+      const colors = [green, rust, "#a3a3a3", "url(#hatch)"];
       const chosen =
         pool.find((x) => x.k === val("ligne")) ||
         pool.find((x) => x.status === 1) ||
         ok[Math.max(0, counts[0] - 1)] ||
         pool[0];
       let svg =
-        '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#688079" stroke-width="2.5"/></pattern></defs>';
+        '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#797979" stroke-width="2.5"/></pattern></defs>';
       for (const [j, label] of [
         "Jusqu’à l’acte",
         "Jusqu’à la publication",
@@ -941,7 +941,7 @@
           txt(12, y, label, 18, ink, "start", 600) +
           '<rect x="223" y="' +
           (y - 20) +
-          '" width="410" height="23" fill="#e1e9e3"/>';
+          '" width="410" height="23" fill="#e6e6e6"/>';
         if (ok.length)
           svg +=
             '<rect x="223" y="' +
@@ -1543,7 +1543,7 @@
           "<g " +
           key("g" + i, groups[i] + " · " + percent(v)) +
           ">" +
-          rect(0, y - 23, 758, 39, i === g ? "#e0eae4" : "transparent") +
+          rect(0, y - 23, 758, 39, i === g ? "#e7e7e7" : "transparent") +
           txt(10, y + 3, groups[i], 17, color, "start", i >= 4 ? 700 : 400);
         if (v.n) svg += rect(202, y - 14, (248 * v.r) / limit, 19, color);
         svg +=
@@ -1872,9 +1872,9 @@
               : a.mode === "passage"
                 ? green
                 : a.mode === "mixte"
-                  ? "#715491"
+                  ? "#464646"
                   : rust
-            : "#cfd8d3";
+            : "#d5d5d5";
           body +=
             "<g " +
             key(a.id, a.id + " · " + a.date + " · " + labels[a.mode]) +
@@ -1896,7 +1896,7 @@
       Object.keys(labels).forEach((m, j) => {
         const cx = [26, 268, 488][j];
         body +=
-          mark(m, cx, 522, [green, "#715491", rust][j]) +
+          mark(m, cx, 522, [green, "#464646", rust][j]) +
           txt(
             cx + 23,
             528,
@@ -1932,7 +1932,7 @@
         title + " · " + count + " sur 45 · " + x.id,
         "Les positions indiquent le rang des fiches, sans échelle de temps. Les formes décrivent la lecture initiale. " +
           (mode === "retrait"
-            ? "Les fiches en orange perdent leur première adresse. Les autres accès doivent être examinés séparément."
+            ? "Les fiches signalées en gris moyen perdent leur première adresse. Les autres accès doivent être examinés séparément."
             : "Le cercle extérieur indique la sélection."),
       );
       const c = x.controle;
@@ -2143,7 +2143,7 @@
           "<g " +
           key("n" + i, s + " · " + totals[i] + " tâches") +
           ">" +
-          rect(x, 10, 177, 106, i === level ? green : "#e5ede6") +
+          rect(x, 10, 177, 106, i === level ? green : "#eaeaea") +
           txt(x + 12, 39, s, 16, i === level ? "white" : c, "start", 700) +
           txt(
             x + 12,
@@ -2167,7 +2167,7 @@
           "<g " +
           key("t" + task.id, task.unite + " · " + task.nom) +
           ">" +
-          rect(6, y - 22, 746, 44, task === t ? "#e0eae4" : "transparent") +
+          rect(6, y - 22, 746, 44, task === t ? "#e7e7e7" : "transparent") +
           txt(16, y - 2, task.nom, 17, task === t ? green : ink, "start", 700) +
           txt(16, y + 16, task.unite, 14, muted) +
           txt(
@@ -2183,7 +2183,7 @@
         raw.get(task.id).forEach((a, j) => {
           const x = 400 + 47 * j,
             active = included(a, level),
-            c = active ? (a.horloge === "fait" ? green : rust) : "#c2d0cb";
+            c = active ? (a.horloge === "fait" ? green : rust) : "#cccccc";
           svg +=
             "<g " +
             key(a.id, a.date + " · " + traces[a.trace] + " · " + a.source) +
@@ -2209,7 +2209,7 @@
         txt(46, 627, "Fait daté", 16) +
         rect(166, 613, 18, 18, rust) +
         txt(193, 627, "Date du document", 16) +
-        circle(405, 622, 9, "#c2d0cb") +
+        circle(405, 622, 9, "#cccccc") +
         txt(421, 627, "Hors calcul", 16) +
         txt(735, 627, "Rang sans échelle de temps", 14, muted, "end");
       $("legend").textContent =
@@ -2413,7 +2413,7 @@
         760,
       );
       c.fillStyle = ink;
-      c.font = "32px Georgia";
+      c.font = "bold 18px Arial";
       c.fillText($("title").textContent, 40, 87, 760);
       c.font = "18px Arial";
       c.fillText(caption, 40, 125, 760);

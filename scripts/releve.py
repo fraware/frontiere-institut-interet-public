@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from re import fullmatch
 
+from scripts.lecture import incorporer_style
 from scripts.panel import PANEL, panel, periode
 from scripts.suivi import decaler
 
@@ -157,7 +158,8 @@ def page(d):
     from itertools import product
     table = {"|".join(xs): comparer(*xs) for xs in product(ISSUES, repeat=4)}
     texte = json.dumps(dict(d, table=table), ensure_ascii=False).replace("<", "\\u003c")
-    return (BASE / "modele.html").read_text(encoding="utf-8").replace("__DATA__", texte)
+    modele = (BASE / "modele.html").read_text(encoding="utf-8")
+    return incorporer_style(modele).replace("__DATA__", texte)
 
 
 def sans_doublons(paires):

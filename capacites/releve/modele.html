@@ -5,351 +5,116 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Qui sait encore faire ? · Frontière</title>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        color: #122f34;
-        background: #f8f6ee;
-        font: 16px/1.55 system-ui;
-      }
-      main,
-      nav {
-        max-width: 1070px;
-        margin: auto;
-        padding: 20px 5%;
-      }
-      nav,
-      .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      nav,
-      section {
-        border-bottom: 1px solid #bac4bb;
-      }
-      section {
-        padding: 42px 0;
-      }
-      a {
-        color: #006457;
-        text-underline-offset: 4px;
-      }
-      small,
-      nav {
-        font-weight: bold;
-        font-size: 13px;
-        letter-spacing: 0.04em;
-      }
-      small {
-        color: #924127;
-      }
-      h1,
-      h2,
-      h3 {
-        font: normal clamp(37px, 5vw, 57px) / 1.07 Georgia;
-        letter-spacing: -0.04em;
-        margin: 19px 0;
-      }
-      h1 {
-        font-size: clamp(54px, 8vw, 95px);
-      }
-      h3 {
-        font-size: 28px;
-      }
-      p {
-        max-width: 70ch;
-      }
-      .lead {
-        font: 23px/1.35 Georgia;
-      }
-      .big {
-        font: clamp(38px, 6vw, 65px) Georgia;
-        letter-spacing: -0.05em;
-      }
-      .grid {
+      .frise { margin: 22px 0; padding: 0; list-style: none }
+      .frise li, #arms label, .resultat {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(9rem, 1fr) 2fr;
+        align-items: baseline;
         gap: 12px;
+        border-top: 1px solid #ddd;
+        padding: 9px 0;
       }
-      .card {
-        padding: 20px;
-        background: #fff;
-        border: 1px solid #d6dcd5;
-      }
-      .dark {
-        background: #123a3a;
-        color: white;
-        padding: 25px;
-        margin: 20px 0;
-      }
-      .dark small {
-        color: #f7ce97;
-      }
-      .grid > * {
-        min-width: 0;
-      }
-      .card p {
-        margin: 5px 0;
-      }
-      .bar {
-        height: 13px;
-        background: #147769;
-        margin: 8px 0;
-      }
-      .muted {
-        color: #486060;
-        font-size: 14px;
-      }
-      label,
-      button,
-      select {
-        font: inherit;
-      }
-      button,
-      select {
-        color: inherit;
+      .frise time { color: #555; font-size: 13px }
+      #arms label { grid-template-columns: 2fr minmax(110px,1fr); align-items: center }
+      button, select {
+        color: #222;
+        padding: 5px 9px;
+        border: 1px solid #aaa;
         background: white;
-        padding: 9px 13px;
-        border: 1px solid #708681;
-        cursor: pointer;
-        border-radius: 4px;
-        max-width: 100%;
       }
-      select {
-        display: block;
-        width: 100%;
-        margin-top: 8px;
-      }
-      label {
-        font-weight: 600;
-      }
-      select {
-        font-weight: 400;
-      }
-      button[aria-pressed="true"] {
-        background: #123a3a;
-        color: white;
-      }
-      button:focus-visible,
-      select:focus-visible,
-      a:focus-visible,
-      input:focus-visible {
-        outline: 3px solid #c96532;
-        outline-offset: 3px;
-      }
-      #presets {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin: 15px 0;
-      }
-      #presets button {
-        font-size: 14px;
-      }
-      [data-result="réussi"] {
-        border-left: 6px solid #147769;
-      }
-      [data-result="échoué"] {
-        border-left: 6px solid #bd582e;
-      }
-      #timeline {
-        position: relative;
-        margin: 35px 0 29px;
-        height: 20px;
-        background: #dedfd6;
-      }
-      #timeline span {
-        position: absolute;
-        height: 20px;
-        left: 0;
-        background: #156f62;
-      }
-      #timeline i {
-        position: absolute;
-        top: -8px;
-        height: 36px;
-        border-left: 3px solid #923c1e;
-      }
-      input {
-        width: 100%;
-        accent-color: #147769;
-      }
-      #cas {
-        columns: 2;
-        column-gap: 24px;
-      }
-      details {
-        break-inside: avoid;
-        border-top: 1px solid #bac4bb;
-        padding: 11px 0;
-      }
-      summary {
-        cursor: pointer;
-        color: #006457;
-      }
-      article {
-        padding: 12px 0;
-      }
-      @media (max-width: 680px) {
-        .grid {
-          grid-template-columns: 1fr;
-        }
-        .card,
-        .dark {
-          padding: 15px;
-        }
-        #cas {
-          columns: 1;
-        }
-        section {
-          padding: 28px 0;
-        }
-        .lead {
-          font-size: 21px;
-        }
+      #presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px }
+      button:hover, select:hover { border-color: #111 }
+      button[aria-pressed=true] { color: white; background: #222; border-color: #222 }
+      .bilan { border-block: 1px solid #777; margin: 12px 0 18px; padding: 14px 0 }
+      .resultat { grid-template-columns: 2fr minmax(110px,1fr); border: 0; padding: 3px 0 }
+      #profil { margin-top: 10px }
+      #jour { display: block; width: 100%; margin: 0; padding: 0 }
+      #timeline { height: 8px; background: #eee; position: relative; margin: 14px 0 }
+      #timeline span { display: block; height: 100%; background: #666 }
+      #timeline i { position: absolute; top: -5px; height: 18px; width: 2px; background: #111 }
+      #cas details a { margin-right: 14px }
+      @media(max-width:480px) {
+        .frise li { grid-template-columns: 1fr; gap: 2px }
+        #presets button { font-size: 12px }
       }
     </style>
+    <link rel="stylesheet" href="lecture.css">
   </head>
   <body>
-    <nav>
-      FRONTIÈRE　/　07<a href="#experience">Simuler la relève</a
-      ><a href="#temps">Dater la perte</a
-      ><a href="#preuves">Examiner les pièces</a>
+    <nav class="sommaire" aria-label="Frontière">
+      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/releve.html" aria-current="page">La relève</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Après la rupture</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">50 trajectoires</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/atlas.html">Atlas</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/recherche-etendue.html">Archives</a>
     </nav>
-    <main>
-      <section>
-        <small>CAPACITÉS PUBLIQUES　·　22 DÉCEMBRE 2026</small>
-        <h1>Qui sait encore faire ?</h1>
-        <p class="lead">
-          Une recrue sait répondre sans appeler son prédécesseur. Mais elle
-          appelle le prestataire. Qu’a réellement transmis le service ?
-        </p>
-        <p>
-          Sur 50 tâches examinées, trois dossiers décrivent une pratique de
-          transmission et un quatrième la recommande. Aucun ne donne le résultat
-          d’une épreuve comparable chez un nouvel arrivant sans son
-          prédécesseur. Le nombre de services dépendants reste inconnu.
-        </p>
-        <div class="grid">
-          <div class="card">
-            <small>EAU DE PARIS　/　FACTURATION</small>
-            <h3>Deux bascules</h3>
-            <div class="bar" style="width: 85.7%"></div>
-            Rive gauche · 18 mois
-            <div class="bar"></div>
-            Rive droite · 21 mois
-            <p class="muted">
-              Depuis la reprise du 1ᵉʳ janvier 2010. Déploiement d’UNIDIS en
-              juillet et octobre 2011.
-            </p>
+    <main class="lecture parcours">
+      <aside aria-label="Dans cette étude">
+        <p>Étude du 22 décembre 2026</p>
+        <a href="#paris">La facture d’eau</a>
+        <a href="#experience">L’épreuve de relève</a>
+        <a href="#temps">La durée d’une perte</a>
+        <a href="#preuves">Les pièces du dossier</a>
+      </aside>
+      <div>
+        <section id="paris">
+          <h1>Qui sait encore faire ?</h1>
+          <p>À Paris, pour envoyer une facture d’eau, il faut au moins deux choses. Il faut connaître la consommation de l’abonné et savoir calculer ce qu’il doit. Quand la ville reprend la distribution de l’eau, ces deux opérations ne suivent pas le même calendrier.</p>
+          <ol class="frise" aria-label="Reprise de la facturation à Paris">
+            <li><time datetime="2010-01-01">1ᵉʳ janvier 2010</time><span>Eau de Paris reprend le pilotage de la distribution. Les anciens délégataires interviennent encore pendant la transition.</span></li>
+            <li><time datetime="2011-07-01">1ᵉʳ juillet 2011</time><span>Dix-huit mois plus tard, la régie met en service son outil de facturation, UNIDIS, sur la rive gauche.</span></li>
+            <li><time datetime="2011-10-01">1ᵉʳ octobre 2011</time><span>La rive droite suit trois mois plus tard. Il s’est écoulé vingt et un mois depuis la reprise.</span></li>
+          </ol>
+          <p>Qui lit les compteurs à distance ? À cette époque, chaque rive a hérité d’un système propriétaire. D’après la chambre régionale des comptes, leur fonctionnement exige encore les systèmes et le personnel des anciens délégataires.</p>
+          <p><strong>La régie peut donc avoir repris la facturation tout en dépendant d’un tiers pour obtenir les relevés.</strong> Le calendrier d’UNIDIS permet de dater une mise en service. Il ne donne pas le jour où l’équipe a pu traiter seule une facture de bout en bout.</p>
+          <p class="source">Voir le <a href="#FAC">calendrier de facturation</a> et les <a href="#TEL">contrôles sur la télérelève</a>. Les deux marchés transitoires, d’un montant total de 33 705 450 €, couvraient quatre domaines. La part consacrée à la formation reste inconnue.</p>
+        </section>
+        <section id="experience">
+          <h2>Comment le vérifier sur une facture contestée ?</h2>
+          <p>Imaginons qu’une recrue doive corriger une facture. Elle sait refaire le calcul sans appeler la personne qui occupait le poste. Pour retrouver le relevé manquant, elle doit toutefois contacter le prestataire. Que se passerait-il si celui-ci était indisponible ?</p>
+          <p><strong>Simulation fictive.</strong> Cet exercice ne décrit aucun essai mené à Paris. La recrue traite quatre lots inédits de difficulté comparable, avec les mêmes droits d’accès et le même délai. Seules les personnes qu’elle peut solliciter changent.</p>
+          <p>Dans le premier scénario, comparez les deux dernières lignes. Changez ensuite le résultat de la dernière en « réussi » et observez ce que vous pouvez en conclure.</p>
+          <small>Scénarios à essayer</small>
+          <div id="presets" role="group" aria-label="Scénarios fictifs"></div>
+          <div id="arms" role="group" aria-label="Résultat selon les appuis disponibles"></div>
+          <div class="bilan" aria-live="polite">
+            <strong>Ce que montrent ces quatre essais</strong>
+            <div class="resultat">Sans prédécesseur, avec le prestataire <b id="one"></b></div>
+            <div class="resultat">Sans aucun des deux <b id="two"></b></div>
+            <p id="profil"></p>
           </div>
-          <div class="card">
-            <small>MÊME RÉGIE　/　TÉLÉRELÈVE</small>
-            <h3>Deux systèmes propriétaires</h3>
-            <p>
-              Sur les deux rives, les équipements hérités exigeaient les
-              systèmes et les personnels des anciens délégataires. Une
-              contrainte technique pouvait subsister malgré la reprise de la
-              facturation.
-            </p>
-            <a href="#TEL">Examiner les deux contrôles</a>
+          <p>Si la recrue échoue même avec les deux appuis, on ignore si leur retrait change quelque chose. Si un accès manque ou si une aide imprévue intervient, choisissez « inconnu ». Pour savoir si le résultat se répète, il faudrait changer l’ordre des essais et réserver des dossiers inédits.</p>
+          <p>Sur les 50 tâches examinées, trois dossiers décrivent une pratique de transmission et un quatrième la recommande. Aucun ne rapporte une telle épreuve chez une recrue sans son prédécesseur. On ignore donc combien de services sauraient se passer de cet appui.</p>
+        </section>
+        <section id="temps">
+          <h2>Quand la compétence manque, combien de temps faut-il pour la retrouver ?</h2>
+          <p>Il arrive qu’une administration signale elle-même la perte. Le 3 avril 2025, la direction de France compétences explique au Sénat que, depuis octobre 2024, elle ne maîtrise plus en interne le langage R pour certaines simulations.</p>
+          <p>Le jour de la perte est inconnu. Selon qu’elle a eu lieu au début ou à la fin d’octobre, peut-on dire que la difficulté dure déjà depuis six mois ? Déplacez le curseur pour essayer les deux hypothèses.</p>
+          <label for="jour">Début supposé le <output id="date" for="jour"></output></label>
+          <input id="jour" type="range" min="1" max="31" value="16">
+          <div aria-live="polite"><strong id="duree"></strong> écoulés au 3 avril 2025
+            <div id="timeline" aria-hidden="true"><span></span><i></i></div>
+            <p id="mois"></p>
           </div>
-        </div>
-        <p class="muted">
-          Les marchés transitoires s’élèvent à 33 705 450 € pour quatre domaines
-          confondus. Cette somme ne permet pas de chiffrer la formation ni le
-          coût de la seule facturation.
-        </p>
-      </section>
-      <section id="experience">
-        <small>01　/　EXPÉRIENCE FICTIVE · AUCUN RÉSULTAT DE TERRAIN</small>
-        <h2>Retirer un appui à la fois</h2>
-        <p>
-          Une recrue traite quatre lots inédits de difficulté comparable. Les
-          accès, le temps et les règles restent identiques. Modifiez chaque
-          résultat ou explorez les scénarios.
-        </p>
-        <div id="presets"></div>
-        <div class="grid" id="arms"></div>
-        <div class="dark" aria-live="polite">
-          <small>LECTURE DU SCÉNARIO</small>
-          <div class="grid">
-            <div>
-              <h3>Sans prédécesseur</h3>
-              <span id="one"></span> · prestataire disponible
-            </div>
-            <div>
-              <h3>Sans les deux</h3>
-              <span id="two"></span> · aucun des deux appuis
-            </div>
-          </div>
-          <p id="profil" class="lead"></p>
-        </div>
-        <p>
-          Le témoin doit réussir. Si une permission manque ou qu’une aide
-          interdite intervient, choisir « inconnu ». Une seule comparaison
-          décrit ces lots. Pour isoler un mécanisme, répéter sur des lots
-          réservés en variant l’ordre.
-        </p>
-      </section>
-      <section id="temps">
-        <small>02　/　FRANCE COMPÉTENCES · AUDITION DU 3 AVRIL 2025</small>
-        <h2>Une difficulté en cours</h2>
-        <p>
-          La direction indique ne plus maîtriser en interne le langage R pour
-          certaines simulations depuis octobre 2024. Le jour exact manque.
-          Déplacez le début supposé pour voir ce que cette incertitude change.
-        </p>
-        <label for="jour"
-          >Hypothèse de début · <output id="date"></output></label
-        ><input id="jour" type="range" min="1" max="31" value="16" />
-        <div class="row">
-          <strong class="big" id="duree"></strong
-          ><span>écoulés à l’audition</span>
-        </div>
-        <div id="timeline" aria-hidden="true"><span></span><i></i></div>
-        <p id="mois"></p>
-        <p>
-          <b>Entre 154 et 184 jours étaient déjà écoulés.</b> Le trait rouille
-          marque six mois calendaires. La déclaration couvre le troisième mois.
-          Seuls les débuts du 1ᵉʳ au 3 octobre placent le sixième mois au plus
-          tard le jour de l’audition. La date de retour au niveau initial reste
-          inconnue.
-        </p>
-        <p class="muted">
-          Les 31 dates ne sont pas supposées équiprobables. Le rapport de
-          juillet reprend le témoignage. Il ne prolonge pas l’observation.
-          <a href="#FCR">Retrouver les pièces</a>
-        </p>
-      </section>
-      <section id="preuves">
-        <small>03　/　REGISTRE DOCUMENTAIRE</small>
-        <h2>Quelle pièce manque ?</h2>
-        <p>
-          Onze lectures ciblées parmi les cinquante tâches. Pour chacune, un
-          fait, sa limite et une épreuve qui permettrait de progresser.
-        </p>
-        <div id="cas"></div>
-        <details>
-          <summary>Retrouver les épreuves proposées pour les 50 tâches</summary>
-          <div id="all"></div>
-        </details>
-      </section>
-      <p>
-        <a
-          href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/releve"
-          >Protocole, calcul et registre local</a
-        >
-        ·
-        <a href="https://frontiere-observatoire-public.onrender.com/suivi.html"
-          >Après la rupture</a
-        >
-      </p>
+          <p>La barre s’arrête au jour de l’audition. Le trait noir marque six mois calendaires. Seuls les débuts du 1ᵉʳ au 3 octobre placent ce trait au plus tard le jour de l’audition. Rien ne dit que les 31 dates soient aussi probables les unes que les autres.</p>
+          <p>La difficulté durait donc depuis <strong>154 à 184 jours</strong> au moment du témoignage. Le rapport de juillet reprend la même audition. Pour dater le retour au niveau initial, il faudrait retrouver une simulation comparable, réussie en interne, et connaître les ressources engagées.</p>
+          <p class="source"><a href="#FCR">Vérifier l’audition et sa reprise dans le rapport</a></p>
+        </section>
+        <section id="preuves">
+          <h2>Que faudrait-il observer dans chaque service ?</h2>
+          <p>Les onze dossiers ci-dessous ont été retenus pour leurs indices de transmission, de perte ou de dépendance envers une personne clé, ainsi que pour le cas de la télérelève à Paris. Pour les 39 autres tâches, l’absence d’un tel indice ne suffit pas à établir l’autonomie.</p>
+          <div id="cas"></div>
+          <details>
+            <summary>Consulter les épreuves proposées pour les 50 tâches</summary>
+            <div id="all"></div>
+          </details>
+        </section>
+        <footer class="suite-lecture">
+          <p>Une autre façon d’approcher la question consiste à suivre le service dans les mois qui suivent un changement d’équipe. <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Lire l’étude sur les suites d’une rupture</a>.</p>
+          <a href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/releve">Protocole, sources et calculs</a>
+        </footer>
+      </div>
     </main>
     <script type="application/json" id="data">
       __DATA__
@@ -365,13 +130,12 @@
       }
       const issues = ["réussi", "échoué", "inconnu"];
       let arms = [
-        "Les deux appuis · témoin",
+        "Prédécesseur et prestataire (témoin)",
         "Prédécesseur seul",
         "Prestataire seul",
         "Aucun des deux",
       ].map((nom, i) => {
         let l = add($("arms"), "label", nom);
-        l.className = "card";
         let s = add(l, "select", "");
         for (let x of issues) add(s, "option", x);
         s.onchange = () => render(-1);
@@ -429,13 +193,16 @@
       for (let [k, r] of Object.entries(d.lectures)) {
         let p = add($("cas"), "details", "");
         p.id = k;
-        add(p, "summary", k + " · " + d.lignes.find((x) => x.cas === k).unite);
+        const ligne = d.lignes.find((x) => x.cas === k);
+        add(p, "summary", ligne.unite + " · " + k);
+        add(p, "b", "Fait documenté");
         add(p, "p", r.constat);
+        add(p, "b", "Limite");
         add(p, "p", r.limite);
         add(p, "b", "Pièce à obtenir");
         add(p, "p", r.preuve);
         for (let id of r.pieces.split(" "))
-          add(p, "a", id + " ↗　").href = d.sources[id];
+          add(p, "a", "Source " + id).href = d.sources[id];
       }
       for (let x of d.lignes) {
         let p = add($("all"), "article", "");

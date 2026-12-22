@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import unicodedata
 
+from scripts.lecture import incorporer_style
 from scripts.mesurer_visas import charger, ecart
 from scripts.ordre_publication import population
 from scripts.atlas_preuves import preuves
@@ -167,7 +168,7 @@ def generer(sortie):
 
 def autonome(sortie):
     """Réunir les scripts locaux et les données vérifiées dans un seul fichier."""
-    page = (SITE / "atlas.html").read_text(encoding="utf-8")
+    page = incorporer_style((SITE / "atlas.html").read_text(encoding="utf-8"))
     for src in re.findall(r'<script src="([^"]+)"></script>', page):
         contenu = (SITE / src).read_text(encoding="utf-8")
         if "</script" in contenu.lower():

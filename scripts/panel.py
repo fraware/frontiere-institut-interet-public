@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from scripts.lecture import incorporer_style
 from scripts.capacites import BASE, COUPE, corpus, date_documentaire
 
 PANEL = BASE / "panel"
@@ -198,7 +199,7 @@ def page(data):
                         separators=(",", ":"), sort_keys=True).replace("<", r"\u003c")
     if modele.count("@@CORPUS@@") != 1:
         raise ValueError("Modèle de publication invalide")
-    return modele.replace("@@CORPUS@@", charge)
+    return incorporer_style(modele).replace("@@CORPUS@@", charge)
 
 
 if __name__ == "__main__":

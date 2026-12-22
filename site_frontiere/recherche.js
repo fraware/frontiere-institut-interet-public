@@ -107,12 +107,17 @@ async function demarrer() {
   const filtre = document.getElementById("filtre-source");
   const suite = document.getElementById("suite-recherche");
   if (!etatDocument || !form || !entree || !filtre || !suite) return;
-  form.addEventListener("submit", event => {
-    event.preventDefault();
+  function rechercher() {
     etat.page = 1;
     afficher();
+    const notices = document.getElementById("notices");
+    if (notices) notices.open = true;
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    rechercher();
   });
-  filtre.addEventListener("change", () => { etat.page = 1; afficher(); });
+  filtre.addEventListener("change", rechercher);
   suite.addEventListener("click", () => {
     etat.page += 1;
     afficher();
@@ -176,6 +181,8 @@ async function demarrer() {
     filtre.disabled = false;
     afficher();
   } catch (erreur) {
+    const notices = document.getElementById("notices");
+    if (notices) notices.open = true;
     etatDocument.textContent =
       "Index documentaire indisponible à ce déploiement. Les archives et leurs manifestes restent accessibles dans GitHub.";
     document.getElementById("etat-recherche").textContent =

@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+from scripts.lecture import incorporer_style
 from scripts.panel import PANEL, COUPE, panel, periode
 
 BASE = PANEL.parent / "suivi"
@@ -132,7 +133,8 @@ def donnees():
 
 def page(data):
     texte = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return (BASE / "modele.html").read_text(encoding="utf-8").replace("__CORPUS__", texte)
+    modele = (BASE / "modele.html").read_text(encoding="utf-8")
+    return incorporer_style(modele).replace("__CORPUS__", texte)
 
 
 def produire():

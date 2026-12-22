@@ -1,0 +1,115 @@
+/* Composition commune aux pages de lecture et aux explorations hors ligne. */
+html {
+  color-scheme: light;
+  font: 14px/1.6 Arial, sans-serif;
+  accent-color: #222;
+  scroll-padding-top: 18px;
+}
+body {
+  margin: 0 auto;
+  background: white;
+  color: #202020;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+*, *::before, *::after { box-sizing: border-box }
+body *, body *::before, body *::after {
+  font-family: Arial, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+body :is(h1,h2,h3,h4,.lead,.intro,#intro,.tag,.titre p,.brand,.wordmark,.big) {
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+body :is(h1,h2,h3,h4) {
+  color: #171717;
+  margin: 0 0 .75rem;
+  font-weight: 700;
+}
+body :is(button,input,select) {
+  font-size: .94rem;
+  border-radius: 0;
+  max-width: 100%;
+  min-height: 34px;
+  cursor: pointer;
+}
+body input:is([type=search],[type=text]) { cursor: text }
+body :is(a,summary) {
+  color: #242424;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #888;
+}
+body a:hover { text-decoration-color: currentColor }
+body :focus-visible { outline: 2px solid #222; outline-offset: 3px }
+body .sommaire {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: min(96%, 1050px);
+  max-width: none;
+  margin: 0 auto 32px;
+  padding: 18px 0 14px;
+  gap: 5px 22px;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  background: white;
+  font-size: 13px;
+  line-height: 1.9;
+}
+body .sommaire a { text-decoration: none; color: #555; padding: 0 }
+body .sommaire a:first-child { margin-right: auto; font-weight: bold; color: #181818 }
+body .sommaire :is(a:hover,[aria-current]) {
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 5px;
+}
+.lecture { width: min(92%, 950px); margin: 0 auto 65px; padding: 0 }
+.parcours {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 665px);
+  gap: 54px;
+  align-items: start;
+}
+.parcours > aside {
+  position: sticky;
+  top: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+}
+.parcours > aside a { display: block; margin: 8px 0; text-decoration: none }
+.parcours > aside a:hover { text-decoration: underline }
+.parcours > aside p { margin: 0 0 18px }
+.lecture section { margin: 0; padding: 25px 0; border: 0; border-top: 1px solid #ccc }
+.lecture section:first-child { padding-top: 0; border-top: 0 }
+.lecture p { margin: 0 0 1em; max-width: 76ch }
+.lecture p:last-child { margin-bottom: 0 }
+.lecture :is(.source,small) { font-size: 13px; color: #565656 }
+.lecture summary { cursor: pointer; padding: .7rem 0 }
+.lecture details { border-top: 1px solid #ddd }
+.lecture details[open] { padding-bottom: 1rem }
+.lecture details[open] summary { font-weight: bold }
+.lecture article { border-top: 1px solid #ddd; padding: 12px 0 }
+.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #aaa }
+@media (max-width: 800px) {
+  body .sommaire { width: 92%; gap: 3px 15px; margin-bottom: 24px }
+  body .sommaire a:first-child { margin-right: 0 }
+  .parcours { display: block }
+  .parcours > aside { position: static; margin-bottom: 24px }
+  .parcours > aside a { display: inline-block; margin: 0 12px 4px 0; text-decoration: underline }
+  .parcours > aside p { margin: 0 0 7px }
+  body :is(input,select) { font-size: 16px }
+}
+@media (max-width: 520px) {
+  body .sommaire { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 4px }
+}
+@media print {
+  .sommaire, .parcours > aside { display: none !important }
+  .parcours { display: block }
+}

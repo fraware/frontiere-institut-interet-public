@@ -48,3 +48,38 @@ test("Relève, scénarios et bornes calendaires hors ligne", async (t) => {
   }
   assert.deepEqual(erreurs, []);
 });
+
+test("Lecture commune sur les six pages, au clavier et sur petit écran", async (t) => {
+  const b = await chromium.launch({ executablePath: process.env.ATLAS_CHROMIUM || undefined });
+  t.after(() => b.close());
+  const p = await b.newPage({ offline: true });
+  for (const nom of ["index", "releve", "suivi", "trajectoires", "atlas", "recherche-etendue"]) {
+    await p.goto(pathToFileURL("site_frontiere/" + nom + ".html").href);
+    assert.equal(await p.locator(".sommaire a").count(), 6);
+    assert.equal(await p.locator('.sommaire [aria-current="page"]').count(), 1);
+    for (const width of [360, 1280]) {
+      await p.setViewportSize({ width, height: 800 });
+      const erreurs = await p.evaluate(() => {
+        const ecarts = [];
+        if (document.documentElement.scrollWidth > innerWidth) ecarts.push("largeur");
+        for (const e of document.querySelectorAll("body *:not(svg *)")) {
+          if (!e.offsetWidth || !e.textContent.trim()) continue;
+          const s = getComputedStyle(e);
+          if (s.fontStyle !== "normal" || !s.fontFamily.startsWith("Arial") ||
+              parseFloat(s.fontSize) > 16) ecarts.push(e.tagName);
+          for (const c of [s.color, s.backgroundColor, s.borderTopColor]) {
+            const rgb = c.match(/\d+/g);
+            if (rgb && new Set(rgb.slice(0, 3)).size > 1) ecarts.push(c);
+          }
+        }
+        return [...new Set(ecarts)];
+      });
+      assert.deepEqual(erreurs, [], nom + " à " + width + " px");
+    }
+    if (nom === "releve") {
+      await p.locator('a[href="#FAC"]').focus();
+      await p.keyboard.press("Enter");
+      await p.waitForSelector("#FAC[open]");
+    }
+  }
+});

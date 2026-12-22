@@ -7,7 +7,7 @@ import { resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 
 const RACINE = resolve("site_frontiere");
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
+const MIME = { ".css": "text/css; charset=utf-8", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
 async function demarrerServeur() {
   const serveur = createServer(async (req, res) => {
     try {
@@ -37,7 +37,9 @@ test("navigateur réel : recherche initiale, filtre BOAMP et recherche étendue"
     await page.waitForFunction(() => !document.querySelector("#expression-recherche").disabled);
     const initial = await page.locator(".resultat").count();
     assert.equal(initial, 12);
+    assert.ok(await page.locator("#resultats-recherche").isHidden());
     await page.locator("#filtre-source").selectOption("boamp");
+    assert.ok(await page.locator("#resultats-recherche").isVisible());
     assert.ok(await page.locator(".resultat").count() > 0);
     await page.locator("#expression-recherche").fill("termeintrouvablez987654");
     await page.locator("#formulaire-recherche button[type=submit]").click();

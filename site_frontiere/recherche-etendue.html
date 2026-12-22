@@ -3,59 +3,62 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recherche étendue · FRONTIÈRE</title>
 <style>
-:root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#18312e;background:#f7f9f8}
+:root{font-family:Arial,sans-serif;color:#2a2a2a;background:#ffffff}
 *{box-sizing:border-box}body{margin:0}.page{max-width:980px;padding:32px 24px 90px;margin:auto}
-a{color:#1e5955;text-underline-offset:3px}h1{font-size:clamp(30px,5vw,50px);font-weight:600;letter-spacing:-.045em}
-.description{color:#526b69;max-width:780px}.note{padding:15px;border-left:3px solid #34746b;background:#eaf1ee;font-size:14px}
-form{background:white;padding:22px;border:1px solid #dce4e1;display:grid;grid-template-columns:minmax(200px,1.6fr) 135px 135px 130px 130px auto;gap:10px;align-items:end}
+a{color:#4a4a4a;text-underline-offset:3px}h1{font-size: 14px;font-weight:600;letter-spacing:-.045em}
+.description{color:#646464;max-width:780px}.note{padding:15px;border-left:3px solid #636363;background:#efefef;font-size:14px}
+form{background:white;padding:22px;border:1px solid #e2e2e2;display:grid;grid-template-columns:minmax(200px,1.6fr) 135px 135px 130px 130px auto;gap:10px;align-items:end}
 label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
-input,select,button{min-height:44px;width:100%;font:inherit;padding:9px;border:1px solid #a6b5b2;border-radius:3px}
-button{background:#245d58;color:white;cursor:pointer;font-weight:600}
-#etat{font-size:14px;color:#566d69;margin-top:20px}article{border-top:1px solid #dce4e1;padding:18px 0}
-article h2{font-size:18px;margin:5px 0}article p{font-size:13px;color:#566d69;margin:5px 0}
-.meta{display:flex;justify-content:space-between;gap:16px;color:#476b66;font-size:12px}
-.perimetre{margin:20px 0 25px;padding:15px 18px;background:#fff;border:1px solid #dce4e1;font-size:14px}
+input,select,button{min-height:44px;width:100%;font:inherit;padding:9px;border:1px solid #b1b1b1;border-radius:3px}
+button{background:#4e4e4e;color:white;cursor:pointer;font-weight:600}
+#etat{font-size:14px;color:#676767;margin-top:20px}article{border-top:1px solid #e2e2e2;padding:18px 0}
+article h2{font-size: 14px;margin:5px 0}article p{font-size:13px;color:#676767;margin:5px 0}
+.meta{display:flex;justify-content:space-between;gap:16px;color:#616161;font-size:12px}
+.perimetre{margin:20px 0 25px;padding:15px 18px;background:#fff;border:1px solid #e2e2e2;font-size:14px}
 .perimetre summary{cursor:pointer;font-weight:650}.perimetre dl{margin:14px 0 0}
-.perimetre dt{font-weight:650;margin-top:12px}.perimetre dd{margin:3px 0 0;color:#526b69}
-.perimetre p{color:#526b69;font-size:13px}
-.identifiant{grid-column:1/-1}.identifiant input{max-width:260px}.identifiant small{display:block;color:#526b69;margin-top:6px}
-.avis-corrobores{background:#fff;border:1px solid #dce4e1;padding:16px 19px;margin:16px 0;font-size:14px}
-.avis-corrobores h2{font-size:17px;margin:0 0 9px}
-.avis-corrobores p{color:#526b69;margin:7px 0}
+.perimetre dt{font-weight:650;margin-top:12px}.perimetre dd{margin:3px 0 0;color:#646464}
+.perimetre p{color:#646464;font-size:13px}
+.identifiant{grid-column:1/-1}.identifiant input{max-width:260px}.identifiant small{display:block;color:#646464;margin-top:6px}
+.avis-corrobores{background:#fff;border:1px solid #e2e2e2;padding:16px 19px;margin:16px 0;font-size:14px}
+.avis-corrobores h2{font-size: 14px;margin:0 0 9px}
+.avis-corrobores p{color:#646464;margin:7px 0}
 .avis-corrobores li{padding:6px 0}
-.chronologie{background:#fff;border:1px solid #dce4e1;padding:18px 20px;margin:16px 0}
-.chronologie h2{font-size:18px;margin:0 0 9px}
-.chronologie p{font-size:13px;color:#526b69;margin:7px 0}
+.chronologie{background:#fff;border:1px solid #e2e2e2;padding:18px 20px;margin:16px 0}
+.chronologie h2{font-size: 14px;margin:0 0 9px}
+.chronologie p{font-size:13px;color:#646464;margin:7px 0}
 .chronologie ol{margin:14px 0 0;padding:0;list-style:none}
-.chronologie li{padding:11px 0 11px 15px;border-top:1px solid #dce4e1;border-left:3px solid #b2c7c1}
+.chronologie li{padding:11px 0 11px 15px;border-top:1px solid #e2e2e2;border-left:3px solid #c1c1c1}
 .chronologie time{font-weight:650;font-variant-numeric:tabular-nums}
-.chronologie .type{font-size:12px;color:#526b69;display:block;margin:4px 0}
+.chronologie .type{font-size:12px;color:#646464;display:block;margin:4px 0}
 .chronologie .titre-evt{display:block;font-size:14px;overflow-wrap:anywhere}
-.qualification{margin:9px 0 4px;padding:9px 12px;background:#eff4f2;border-left:2px solid #52746e;font-size:13px;color:#344f4b}
+.qualification{margin:9px 0 4px;padding:9px 12px;background:#ffffff;border-left:2px solid #6b6b6b;font-size:13px;color:#484848}
 .qualification strong{display:block;margin-bottom:3px}
-.registre-qualifications{margin:18px 0;padding:16px 18px;background:white;border:1px solid #dce4e1;font-size:14px}
+.registre-qualifications{margin:18px 0;padding:16px 18px;background:white;border:1px solid #e2e2e2;font-size:14px}
 .registre-qualifications summary{cursor:pointer;font-weight:650}
 .registre-qualifications dl{margin:12px 0}
 .registre-qualifications dt{font-weight:650;margin-top:10px}
-.registre-qualifications dd{margin:3px 0;color:#526b69}
-.registre-qualifications p{font-size:13px;color:#526b69}
+.registre-qualifications dd{margin:3px 0;color:#646464}
+.registre-qualifications p{font-size:13px;color:#646464}
 
 [hidden]{display:none}@media(max-width:750px){form{grid-template-columns:1fr}}
-</style></head>
-<body><main class="page">
-<p><a href="./">← FRONTIÈRE</a></p>
-<h1>Recherche documentaire étendue</h1>
-<p class="description">Index découpé par source et année. Choisissez une source, une année ou un intervalle de dates : seuls les fichiers correspondant au périmètre sont chargés.</p>
-<p class="note">Sélection limitée aux 5 000 documents les plus récents par source et aux archives présentes dans le dépôt. Une publication BOAMP, une offre d'emploi et une attribution DECP sont des observations distinctes. Aucun suivi en temps réel ni couverture nationale exhaustive.</p>
-<details class="perimetre" id="couverture">
-<summary>Consulter le périmètre exact de l'index</summary>
-<p>Le nombre de documents publiés et les années représentées sont calculés à partir des fichiers du site. Les volumes d'origine utilisent des unités différentes selon les sources et ne constituent pas un dénominateur national.</p>
-<div id="bilan-selection" aria-live="polite">Chargement du bilan de sélection…</div>
-</details>
-<details id="registre-qualification" class="registre-qualifications">
-<summary>Registre des observations et portée des preuves</summary>
-<div id="bilan-qualifications" aria-live="polite">Chargement des qualifications documentaires…</div>
-</details>
+.page{max-width:900px;padding:0 4% 60px}
+.perimetre,.registre-qualifications,form,.avis-corrobores,.chronologie{border:0;border-top:1px solid #ccc;padding:12px 0;margin:0}
+form{padding-block:20px}
+summary{cursor:pointer}
+</style><link rel="stylesheet" href="lecture.css"></head>
+<body>
+  <nav class="sommaire" aria-label="Frontière">
+      <a href="./">Frontière</a>
+      <a href="./releve.html">La relève</a>
+      <a href="./suivi.html">Après la rupture</a>
+      <a href="./trajectoires.html">50 trajectoires</a>
+      <a href="./atlas.html">Atlas</a>
+      <a href="./recherche-etendue.html" aria-current="page">Archives</a>
+    </nav>
+<main class="page">
+<h1>Rechercher un document public</h1>
+<p>Commencez par le nom d’un organisme ou un sujet. Pour suivre un acheteur dans les marchés attribués, saisissez son numéro SIRET. Vous pouvez ensuite préciser les dates et retrouver les pièces d’origine.</p>
+<p>La recherche porte sur les 5 000 documents les plus récents de chaque source dans les archives. Un avis de marché, une offre d’emploi et une attribution correspondent à des étapes différentes. Aucun ne suffit à établir qu’un besoin reste ouvert.</p>
 <form id="recherche" role="search">
 <div class="identifiant"><label for="siret-acheteur">Identifiant SIRET déclaré de l’acheteur (DECP uniquement)</label><input id="siret-acheteur" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="14 chiffres" aria-describedby="siret-precision"><small id="siret-precision">Regroupe les marchés de l’extrait indexé par identifiant exact, sans établir de lien entre projets ni certifier l’identité juridique.</small></div>
 <div><label for="termes">Termes recherchés</label><input id="termes" type="search" maxlength="120" placeholder="Ex. informatique, recherche"></div>
@@ -65,6 +68,16 @@ article h2{font-size:18px;margin:5px 0}article p{font-size:13px;color:#566d69;ma
 <div><label for="date-fin">Publié avant</label><input id="date-fin" type="date" aria-label="Date de publication maximale"></div>
 <div><button id="lancer" type="submit" disabled>Rechercher</button></div>
 </form>
+<details class="perimetre" id="couverture">
+<summary>Consulter le périmètre exact de l'index</summary>
+<p>Le nombre de documents publiés et les années représentées sont calculés à partir des fichiers du site. Les volumes d'origine utilisent des unités différentes selon les sources et ne constituent pas un dénominateur national.</p>
+<div id="bilan-selection" aria-live="polite">Chargement du bilan de sélection…</div>
+</details>
+<details id="registre-qualification" class="registre-qualifications">
+<summary>Registre des observations et portée des preuves</summary>
+<div id="bilan-qualifications" aria-live="polite">Chargement des qualifications documentaires…</div>
+</details>
+
 <p id="etat" role="status">Chargement du catalogue documentaire…</p>
 <p id="etat-institution" class="description" role="status" aria-live="polite" hidden></p>
 <section id="avis-boamp-corrobores" class="avis-corrobores" aria-label="Observations BOAMP corroborées" aria-live="polite" hidden></section>
