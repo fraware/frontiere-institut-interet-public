@@ -1984,6 +1984,9 @@
             (c.url ? link(c.url, c.repere) : esc(c.repere)) +
             "</p>"
           : "") +
+        (x.id === "S018-E04"
+          ? '<p><a href="#vue=capacites&obs=ARO01">Le rapport d’activité 2024 précise le rôle du Lab IA →</a></p>'
+          : "") +
         "<h3>Quelle pièce changerait la conclusion ?</h3><p>" +
         esc(names[x.dossier][1]) +
         "</p><h3>Même première adresse · " +
@@ -2030,11 +2033,270 @@
         : select($("entry").value);
     draw(initial);
   }
+  function capacityView({ taches, sources, observations }) {
+    const tasks = Object.values(taches),
+      raw = series(observations, "tache");
+    const docs =
+      "https://github.com/fraware/frontiere-interet-public/tree/main/capacites";
+    const levels = [
+      "Toutes les dates",
+      "Faits datés",
+      "Faits avec objet",
+      "Exécutions datées",
+    ];
+    const traces = {
+      delegation: "Prestation confiée",
+      formation: "Formation",
+      deploiement: "Déploiement",
+      execution: "Exécution",
+      obstacle: "Obstacle",
+      reprise: "Rappel historique",
+      decision: "Décision",
+      declaration: "Déclaration",
+      constat: "Constat",
+      production: "Production",
+      diffusion: "Diffusion",
+      sans_objet: "Sans objet",
+      essai: "Essai",
+    };
+    header(
+      "Qui peut reprendre la tâche ?",
+      "06   /   Capacités publiques · 2008 – 2026",
+      "Deux dates dans un dossier ne suffisent pas à établir deux usages. Resserrez le critère, retirez une source, puis ouvrez une tâche pour examiner ce qui reste à éprouver.",
+      "<p>Neuf tâches choisies pour comparer des situations différentes. Les points suivent le registre et leur espacement ne mesure pas une durée. Une date de fait situe l’événement, même décrit ultérieurement. Une date de document situe la pièce lorsqu’on ne date pas séparément le fait. Une année ou un mois garde sa précision originale.</p><p>Une tâche est retenue à partir de deux libellés de dates distincts. Le troisième filtre écarte les exercices sans objet. Le dernier garde les seules exécutions dont le fait est daté. Un retrait écarte toutes les lignes citant la pièce, même en complément. Il ne prouve pas qu’elles seraient impossibles à documenter autrement.</p><p>Les quatre épreuves prévues portent sur le travail courant, un incident, la relève puis le maintien. Aucune série complète d’épreuves n’est disponible. Un point gris marque une exclusion du calcul. Sur les trois tâches avec exécutions répétées du corpus complet, deux ont des pièces principales distinctes. Dans les deux cas, elles viennent du même organisme.</p>" +
+        link(docs, "Corpus et protocole") +
+        " · " +
+        link(docs + "/observations.csv", "Observations"),
+    );
+    const first =
+      observations.find((o) => o.id === val("obs")) || observations[0];
+    $("tools").innerHTML =
+      opt(
+        "task",
+        "Tâche",
+        tasks.map((t) => [t.id, t.nom]),
+        first.tache,
+        true,
+      ) +
+      opt(
+        "rule",
+        "Deux dates au minimum",
+        levels.map((s, i) => [i, s]),
+        val("niveau", "1"),
+      ) +
+      opt(
+        "omit",
+        "Retirer une pièce",
+        [
+          ["", "Conserver les 20 pièces"],
+          ...Object.values(sources).map((s) => [
+            s.id,
+            s.id + " · " + s.producteur,
+          ]),
+        ],
+        val("sans"),
+        true,
+      );
+    function draw(obs) {
+      const t = taches[obs.tache],
+        cut = $("omit").value,
+        level = +$("rule").value;
+      $("task").value = t.id;
+      state({ obs: obs.id, sans: cut, niveau: level });
+      const included = (o, i) =>
+        !(cut && (o.source === cut || o.complement === cut)) &&
+        (!i || o.horloge === "fait") &&
+        (i < 2 || o.trace !== "sans_objet") &&
+        (i < 3 || o.trace === "execution");
+      const count = (task, i) =>
+        new Set(
+          raw
+            .get(task.id)
+            .filter((o) => included(o, i))
+            .map((o) => o.date),
+        ).size;
+      const totals = levels.map(
+        (_, i) => tasks.filter((task) => count(task, i) >= 2).length,
+      );
+      const rect = (x, y, w, h, c) =>
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        h +
+        '" rx="5" fill="' +
+        c +
+        '"/>';
+      let svg = "";
+      levels.forEach((s, i) => {
+        const x = 9 + i * 188,
+          c = i === level ? green : ink;
+        svg +=
+          "<g " +
+          key("n" + i, s + " · " + totals[i] + " tâches") +
+          ">" +
+          rect(x, 10, 177, 106, i === level ? green : "#e5ede6") +
+          txt(x + 12, 39, s, 16, i === level ? "white" : c, "start", 700) +
+          txt(
+            x + 12,
+            91,
+            totals[i] + " / 9",
+            36,
+            i === level ? "white" : c,
+            "start",
+            700,
+          ) +
+          "</g>";
+      });
+      svg +=
+        txt(17, 154, "Tâche", 16, muted) +
+        txt(387, 154, "Observations", 16, muted) +
+        txt(737, 154, "Dates retenues", 16, muted, "end");
+      tasks.forEach((task, i) => {
+        const y = 188 + 48 * i,
+          n = count(task, level);
+        svg +=
+          "<g " +
+          key("t" + task.id, task.unite + " · " + task.nom) +
+          ">" +
+          rect(6, y - 22, 746, 44, task === t ? "#e0eae4" : "transparent") +
+          txt(16, y - 2, task.nom, 17, task === t ? green : ink, "start", 700) +
+          txt(16, y + 16, task.unite, 14, muted) +
+          txt(
+            735,
+            y + 6,
+            n + " / " + new Set(raw.get(task.id).map((a) => a.date)).size,
+            18,
+            n >= 2 ? green : muted,
+            "end",
+            700,
+          ) +
+          "</g>";
+        raw.get(task.id).forEach((a, j) => {
+          const x = 400 + 47 * j,
+            active = included(a, level),
+            c = active ? (a.horloge === "fait" ? green : rust) : "#c2d0cb";
+          svg +=
+            "<g " +
+            key(a.id, a.date + " · " + traces[a.trace] + " · " + a.source) +
+            ">" +
+            circle(x, y, 21, "transparent") +
+            (a.horloge === "fait"
+              ? circle(x, y, 11, c)
+              : rect(x - 10, y - 10, 20, 20, c)) +
+            (a === obs
+              ? circle(
+                  x,
+                  y,
+                  17,
+                  "none",
+                  'stroke="' + ink + '" stroke-width="2"',
+                )
+              : "") +
+            "</g>";
+        });
+      });
+      svg +=
+        circle(28, 622, 9, green) +
+        txt(46, 627, "Fait daté", 16) +
+        rect(166, 613, 18, 18, rust) +
+        txt(193, 627, "Date du document", 16) +
+        circle(405, 622, 9, "#c2d0cb") +
+        txt(421, 627, "Hors calcul", 16) +
+        txt(735, 627, "Rang sans échelle de temps", 14, muted, "end");
+      $("legend").textContent =
+        totals[level] +
+        " tâches sur 9 avec deux dates au moins · " +
+        (cut ? "Retrait de " + cut : "Toutes les pièces");
+      chart(
+        svg,
+        652,
+        levels[level] +
+          " · " +
+          (cut ? "Sans " + cut : "Toutes les pièces") +
+          " · " +
+          t.unite +
+          " · " +
+          obs.id,
+        "Les points sont ordonnés par fiche. Le dénominateur compte les dates distinctes du dossier initial. Aucune des neuf tâches n’a fait l’objet des quatre épreuves d’autonomie de Frontière.",
+      );
+      const pieces = [obs.source, obs.complement]
+        .filter(Boolean)
+        .map((k) => {
+          const s = sources[k];
+          return (
+            "<p>" +
+            link(s.url, k + " · " + s.producteur + " · " + s.titre) +
+            (cut === k ? " <strong>Retirée</strong>" : "") +
+            "</p>"
+          );
+        })
+        .join("");
+      $("detail").innerHTML =
+        '<div class="eyebrow">' +
+        esc(t.unite) +
+        "</div><h2>" +
+        esc(t.nom) +
+        "</h2><p>" +
+        esc(t.perimetre) +
+        '</p><div class="list">' +
+        raw
+          .get(t.id)
+          .map((o) =>
+            item(
+              o.id,
+              o.date + " · " + traces[o.trace],
+              included(o, level) ? o.source : "hors calcul",
+              o === obs,
+            ),
+          )
+          .join("") +
+        '</div><div class="callout"><strong>' +
+        obs.id +
+        " · " +
+        (obs.horloge === "fait" ? "Fait daté" : "Date du document") +
+        "</strong><p>" +
+        esc(obs.fait) +
+        "</p>" +
+        pieces +
+        "<small>" +
+        esc(obs.repere) +
+        '</small></div><p class="rust">' +
+        esc(t.limite) +
+        "</p><h3>Épreuve proposée · à réaliser</h3><p>" +
+        esc(t.epreuve) +
+        ".</p><p><strong>Appui à retirer</strong> · " +
+        esc(t.appui) +
+        "</p><p><strong>Réussite</strong> · " +
+        esc(t.critere) +
+        ".</p>";
+      select = (k) => {
+        if (k.startsWith("n")) {
+          $("rule").value = k.slice(1);
+          return draw(obs);
+        }
+        if (k.startsWith("t")) return draw(raw.get(k.slice(1))[0]);
+        draw(observations.find((o) => o.id === k) || obs);
+      };
+      $("tools").oninput = (e) =>
+        draw(e.target.id === "task" ? raw.get(e.target.value)[0] : obs);
+    }
+    draw(first);
+  }
   async function go(id, fromHash = false) {
     const n = ++stamp;
-    view = ["carte", "liens", "achats", "delais", "temps", "preuves"].includes(
-      id,
-    )
+    view = [
+      "carte",
+      "liens",
+      "achats",
+      "delais",
+      "temps",
+      "preuves",
+      "capacites",
+    ].includes(id)
       ? id
       : "carte";
     params = fromHash
@@ -2061,6 +2323,7 @@
       if (n !== stamp) return;
       if (view === "carte") mapView(data);
       else if (view === "delais") delayView(data);
+      else if (view === "capacites") capacityView(data);
       else if (view === "preuves") evidenceView(data);
       else if (view === "temps") timeView(data);
       else graphView(data, view === "achats");
@@ -2153,17 +2416,19 @@
       c.fillStyle = muted;
       c.font = "16px Arial";
       c.fillText(
-        view === "preuves"
-          ? "Frontière · 20 déc. 2026 · Lecture documentaire, relecture indépendante en attente."
-          : view === "carte"
-            ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
-            : view === "delais"
-              ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
-              : view === "temps"
-                ? "DILA · 16 nov. – 13 déc. 2026 · Paires liées, comparaison exploratoire."
-                : view === "achats"
-                  ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
-                  : "DILA · Octobre 2026 · Rattachements administratifs directs.",
+        view === "capacites"
+          ? "Frontière · 22 déc. 2026 · Couverture documentaire, autonomie non testée."
+          : view === "preuves"
+            ? "Frontière · 20 déc. 2026 · Lecture documentaire, relecture indépendante en attente."
+            : view === "carte"
+              ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
+              : view === "delais"
+                ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
+                : view === "temps"
+                  ? "DILA · 16 nov. – 13 déc. 2026 · Paires liées, comparaison exploratoire."
+                  : view === "achats"
+                    ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
+                    : "DILA · Octobre 2026 · Rattachements administratifs directs.",
         40,
         h + 190,
         760,

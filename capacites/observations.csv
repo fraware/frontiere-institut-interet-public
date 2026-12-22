@@ -1,0 +1,32 @@
+id;tache;date;horloge;trace;source;complement;repere;fait
+FAC01;FAC;2010-01-01;fait;delegation;P01;;§ 3.1.1.1, p. 21 et note 14;À la reprise de la distribution, les marchés transitoires confient la facturation pour le compte de la régie aux prestataires.
+FAC02;FAC;2011-03;fait;formation;P02;;p. 43, calendrier UNIDIS;La formation des utilisateurs d’UNIDIS débute. Le calendrier indique plus de 400 utilisateurs pour l’ensemble du système.
+FAC03;FAC;2011-07-01;fait;deploiement;P02;P01;p. 43, calendrier et note UNIDIS. P01 § 3.1.1.2;Le système qui comprend la facturation entre en service rive gauche.
+FAC04;FAC;2011-10-01;fait;deploiement;P02;P01;p. 43, calendrier. P01 § 3.1.1.2;La rive droite bascule à son tour. La chambre situe la fin des marchés transitoires en octobre.
+FAC05;FAC;2013-12;document;execution;P03;;p. 19, paragraphe sur la facturation;L’inspection décrit une facturation par la régie à raison de quatre factures annuelles par abonné.
+TEL01;TEL;2010-01-01;fait;obstacle;P04;P01;§ 4.1.2, p. 24. P01 § 3.1.2;À la reprise, les matériels en place exigent les systèmes et personnels des anciens délégataires pour être utilisés.
+TEL02;TEL;2011;fait;delegation;P01;;§ 3.1.2, p. 22 et 23;Deux marchés de trois ans confient notamment la supervision et la transmission des données à des sociétés extérieures.
+TEL03;TEL;2017;document;reprise;P04;;§ 4.1.2, p. 24;La chambre décrit les contraintes de changement de fournisseur liées aux incompatibilités historiques. Elle ne date pas leur disparition.
+PAY01;PAY;2008-06;fait;decision;P04;;§ 4.1.3, p. 24;La décision d’acquérir un système adapté à la comptabilité publique est prise.
+PAY02;PAY;2011;fait;execution;P01;;§ 3.3, délai moyen et note 23;La chambre rapporte un délai moyen de paiement de 160 jours.
+PAY03;PAY;2012;fait;execution;P01;;§ 3.3, encours et retards 2011 et 2012;Les retards de paiement persistent en 2012.
+PAY04;PAY;2014-06;fait;execution;P01;P04;Réponse de la régie, § 3.3. P04 § 4.1.3;La régie indique 24 jours de délai moyen pour 2014 à fin juin. Le contrôle ultérieur constate une amélioration depuis 2014.
+FON01;FON;2021-11-12;document;decision;P05;;Avis conforme, p. 2, recette et réversibilité;La DINUM demande une réception interne et constate que les conditions du retour sur Nubo restent à préciser.
+FON02;FON;2022;fait;execution;P06;;Rubriques fonctionnement et résultats de l’expérimentation;Pour la campagne fiscale 2022, la DGFiP décrit la vérification humaine avant relance et plus de 20 000 piscines confirmées dans les neuf départements pilotes.
+FON03;FON;2022;document;declaration;P06;;Présentation et annexe sur les prestataires;La DGFiP déclare maîtriser les modèles et en détenir les droits.
+FON04;FON;2023;fait;execution;P07;;Piscines non déclarées, dispositif de contrôle généralisé;La DGFiP signale la généralisation du dispositif et la validation de chaque détection par un agent.
+FON05;FON;2024-10;document;constat;P08;;Table des systèmes recensés, ligne Foncier Innovant;La Cour classe le système parmi ceux déployés et exploités. Cette classification ne teste pas le travail sans assistance.
+OCS01;OCS;2024-09;document;constat;P11;;Rubrique OCS GE, prédictions CoSIA et croisements;L’IGN décrit la chaîne qui combine prédiction, données de référence et traitements géomatiques pour les premiers départements produits.
+OCS02;OCS;2025-10;fait;production;P13;;Passage sur la réalisation complète, début octobre 2025;L’IGN situe l’achèvement de la couverture nationale pour deux millésimes au début du mois.
+OCS03;OCS;2026-07-09;document;production;P12;;Premières publications et remontée d’anomalies;L’IGN annonce la disponibilité du troisième millésime pour 28 départements et 52 boucles de consolidation terminées.
+INE01;INE;2024-11;fait;execution;P10;P09;Rubrique Le modèle de micro-simulation Ines. P09 Sources;Le millésime de législation 2023 sert au bilan publié en novembre 2024.
+INE02;INE;2025-02-14;document;diffusion;P10;;Parution et rubrique modèle;La DREES annonce la mise à disposition du code de cette version.
+INE03;INE;2025;fait;sans_objet;P09;;Sources, dernier exercice d’évaluation;L’Insee explique l’absence de cet exercice en 2025 par l’absence de réforme 2024 entrant dans son périmètre.
+INE04;INE;2026-12-09;document;execution;P09;;Sources et méthodes, millésime 2025;L’Insee publie une nouvelle évaluation à partir du millésime de législation 2025.
+ESP01;ESP;2024-12;fait;execution;P14;P17;Espresso et Chido dans le rapport 2024. P17 date du cyclone;Météo-France rapporte l’utilisation d’Espresso à Mayotte pendant Chido. Le mois situe l’événement météorologique.
+ESP02;ESP;2025-01;fait;execution;P16;P18;Rubrique Espresso. P18 épisode du 11 au 13 janvier;Météo-France rapporte une utilisation lors de Dikeledi. L’heure de production de l’estimation reste inconnue.
+ARO01;ARO;2024;fait;essai;P14;P15;Rapport 2024, p. 37, modèle régional. P15 essai sur une situation de 2023;Le CNRM et le Lab IA développent un démonstrateur à partir de données Arome. Le cas météorologique rejoué ne date pas une utilisation en service.
+ARO02;ARO;2026-07-29;document;reprise;P16;;Paragraphe En 2024 sur la prévision à fine échelle;La page mise à jour en 2026 revient sur le démonstrateur de 2024 à 2,5 km. Elle ne fournit pas un deuxième essai daté.
+FCR01;FCR;2024-10;fait;obstacle;P19;P20;Audition de Stéphane Lardy, langage R. P20 précise l’année;Le dirigeant situe rétrospectivement en octobre la perte de maîtrise interne du langage R pour les simulations.
+FCR02;FCR;2025-04-03;document;declaration;P19;;Audition de Stéphane Lardy, comptabilités analytiques;Le directeur décrit une difficulté persistante et la rareté des profils recherchés.
+FCR03;FCR;2025-07-01;document;reprise;P20;;Passage sur les simulations de France compétences et renvoi à l’audition;Le rapport reprend le témoignage. La situation au jour de sa publication demeure inconnue.

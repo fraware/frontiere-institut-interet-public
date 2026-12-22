@@ -8,6 +8,8 @@ Chaque document figure dans une rubrique principale. Les versions antérieures d
 
 ## Recherche
 
+- [Qui peut reprendre la tâche ? Corpus longitudinal des capacités publiques](../capacites/README.md) · [Protocole de terrain](../capacites/PROTOCOLE.md)
+
 Quels obstacles retardent la contribution scientifique ?
 
 ### Questions et hypothèses

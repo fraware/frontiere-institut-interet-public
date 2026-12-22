@@ -360,6 +360,11 @@
         }
       }
       @media (max-width: 500px) {
+        nav {
+          display: grid;
+          width: 100%;
+          grid-template-columns: repeat(3, 1fr);
+        }
         nav button {
           padding: 9px 7px;
           font-size: 13px;
@@ -412,6 +417,7 @@
         ><button data-go="delais"><span>03</span>Délais</button
         ><button data-go="temps"><span>04</span>Temps</button>
         <button data-go="preuves"><span>05</span>Preuves</button>
+        <button data-go="capacites"><span>06</span>Capacités</button>
       </nav>
       <a
         class="small"
@@ -473,6 +479,7 @@
     <script src="atlas/delais.js"></script>
     <script src="atlas/temps.js"></script>
     <script src="atlas/preuves.js"></script>
+    <script src="atlas/capacites.js"></script>
     <script src="atlas.js"></script>
   </body>
 </html>

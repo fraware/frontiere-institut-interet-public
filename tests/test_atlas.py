@@ -52,7 +52,7 @@ def test_autonome(tmp_path):
     atlas.autonome(fichier)
     page = fichier.read_text(encoding="utf-8")
     assert "<script src" not in page
-    assert page.count("window.atlasData.") == 6
+    assert page.count("window.atlasData.") == 7
 
 
 def test_ordres():
@@ -108,3 +108,7 @@ def test_preuves():
     non_confirmes = [x for x in rows if all(p["acces"] == "acces_non_confirme" for p in x["pieces"])]
     assert len(non_confirmes) == 7
     assert [x["id"] for x in non_confirmes if not x["controle"]] == ["S038-E10"]
+
+
+def test_corpus_capacites():
+    assert lecture("capacites") == atlas.corpus()

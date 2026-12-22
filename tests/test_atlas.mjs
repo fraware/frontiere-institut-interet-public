@@ -132,8 +132,43 @@ test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
     p.click("#review"),
   ]);
   assert.match(await readFile(await note.path(), "utf8"), /S011-E01/);
+  await p.click('nav [data-go="capacites"]');
+  await p.waitForSelector("#task");
+  for (const [level, count] of [9, 6, 5, 3].entries()) {
+    await p.selectOption("#rule", String(level));
+    assert.ok(
+      (await p.innerText("#legend")).startsWith(count + " tâches sur 9"),
+    );
+  }
+  const observationIds = await p
+    .locator("#chart [data-key]")
+    .evaluateAll((nodes) =>
+      nodes
+        .map((n) => n.dataset.key)
+        .filter((k) => /^[A-Z]{3}[0-9]{2}$/.test(k)),
+    );
+  assert.equal(new Set(observationIds).size, 31);
+  for (const id of observationIds) {
+    await p.dispatchEvent('#chart [data-key="' + id + '"]', "click");
+    assert.ok((await p.innerText("#detail")).includes(id));
+  }
+  await p.selectOption("#rule", "1");
+  await p.selectOption("#task", "TEL");
+  await p.selectOption("#omit", "P01");
+  await p.reload();
+  await p.waitForSelector("#task");
+  assert.match(await p.innerText("#legend"), /3 tâches sur 9.*P01/);
+  assert.match(await p.innerText("#detail"), /TEL01/);
   await p.setViewportSize({ width: 390, height: 844 });
-  for (const v of ["carte", "achats", "liens", "delais", "temps", "preuves"]) {
+  for (const v of [
+    "carte",
+    "achats",
+    "liens",
+    "delais",
+    "temps",
+    "preuves",
+    "capacites",
+  ]) {
     await p.evaluate((v) => (location.hash = "vue=" + v), v);
     await p.waitForSelector(
       {
@@ -143,6 +178,7 @@ test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
         delais: "#org",
         temps: "#distance",
         preuves: "#entry",
+        capacites: "#task",
       }[v],
     );
     await p.waitForFunction(
