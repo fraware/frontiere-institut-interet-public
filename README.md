@@ -6,6 +6,12 @@ Frontière est un projet de recherche de l’Institut pour l’intérêt public.
 
 [Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas interactif](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
+## Une hausse qui devient une baisse
+
+[![Quand chaque acte initial compte autant, le taux d’inversion baisse de 3,4 points au lieu de monter de 5,4 points sur les mêmes paires.](atlas/poids.png)](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps&mode=poids)
+
+À deux puis trois jours d’écart entre les actes, le sens de la comparaison change selon le poids que l’on donne à chacun des 1 004 actes initiaux communs. [Refaire le calcul](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps&mode=poids) · [Comparer les semaines](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps) · [Lire l’analyse et les prédictions pour janvier 2027](atlas/TEMPS.md)
+
 ## Peut-on se fier à l’ordre des publications ?
 
 [![Deux arrêtés à un jour d’écart paraissent dans l’ordre inverse, à 23 jours d’intervalle.](figures/paire.svg)](figures/README.md#01)
@@ -18,7 +24,7 @@ Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes d
 
 À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
 
-[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-2/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 

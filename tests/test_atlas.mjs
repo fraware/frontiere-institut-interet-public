@@ -65,11 +65,53 @@ test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
   await p.selectOption("#which", "premier");
   await p.selectOption("#org", "CRE");
   assert.match(await p.innerText("#detail"), /Aucun résultat/);
+  await p.click('nav [data-go="temps"]');
+  await p.waitForSelector("#nature");
+  assert.equal(await p.innerText(".num"), "32,3 %");
+  const reference = (await readFile("atlas/ordres.csv", "utf8"))
+    .trim()
+    .split("\n");
+  for (const nature of ["TOUS", "ARRETE", "DECRET"]) {
+    await p.selectOption("#nature", nature);
+    const [file] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#dataCSV"),
+    ]);
+    const actual = (await readFile(await file.path(), "utf8"))
+      .trim()
+      .split("\n");
+    assert.deepEqual(
+      actual,
+      reference.filter((v, i) => !i || v.startsWith(nature + ",")),
+    );
+  }
+  await p.selectOption("#nature", "TOUS");
+  await p.selectOption("#ties", "oui");
+  assert.equal(await p.innerText(".num"), "27,8 %");
+  await p.click('#chart [data-key="g5"]');
+  assert.equal(await p.innerText(".num"), "36,9 %");
+  await p.click('[data-go="poids"]');
+  await p.waitForSelector("#retraits");
+  await p.reload();
+  await p.waitForSelector("#retraits");
+  assert.match(await p.innerText("#detail"), /24 baisses sur 24/);
+  assert.equal(await p.innerText(".num"), "-3,4 pts");
+  await p.click('#chart [data-key="p2"]');
+  assert.equal(
+    await p.locator("#retraits button[aria-pressed=true]").count(),
+    1,
+  );
   await p.setViewportSize({ width: 390, height: 844 });
-  for (const v of ["carte", "achats", "liens", "delais"]) {
+  for (const v of ["carte", "achats", "liens", "delais", "temps"]) {
     await p.evaluate((v) => (location.hash = "vue=" + v), v);
     await p.waitForSelector(
-      { carte: "#field", achats: "#role", liens: "#role", delais: "#org" }[v],
+      {
+        carte: "#field",
+        achats: "#role",
+        liens: "#role",
+        delais: "#org",
+        temps: "#distance",
+      }[v],
     );
     await p.waitForFunction(
       (v) =>

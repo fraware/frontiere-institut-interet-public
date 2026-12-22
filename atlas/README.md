@@ -1,6 +1,6 @@
 # Atlas de l’action publique
 
-[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22)
+[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-2/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-2)
 
 Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
 
@@ -35,9 +35,13 @@ Le [protocole](../donnees/jorf/PROTOCOLE.md) retient 30 jours. Sur les **64 coup
 
 Pour les 28 couples incomplets, une date inconnue peut remonter arbitrairement loin et ne peut dépasser l’acte. Le dernier avis ne peut précéder la dernière date connue, le premier ne peut suivre la première. On ajoute le décalage de publication observé. Les bornes comptent les cas nécessairement puis possiblement dans le délai, sur tous les couples sélectionnés. Les [visas extraits](../donnees/jorf/citations.csv) restent à relire indépendamment. [Lire l’étude et ses limites](../docs/DELAIS_AVIS_JORF.md).
 
+## 04 · Les mêmes paires peuvent-elles donner deux réponses opposées ?
+
+[Comparer les semaines](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps) puis [changer les poids](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps&mode=poids). L’exploration porte sur les 1 536 actes, avec ou sans avis. [Analyse, critères de réfutation et réplication](TEMPS.md) · [294 lignes de résultats](ordres.csv) · [Première édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22)
+
 ## Reproduire et contrôler
 
-Depuis la racine du dépôt, avec Python 3.11 ou 3.12, la première commande reconstruit les quatre jeux de données dans un dossier séparé. Le test compare les données distribuées après décompression aux calculs sur les registres. La dernière commande assemble la version distribuée.
+Depuis la racine du dépôt, avec Python 3.11 ou 3.12, la première commande reconstruit les cinq jeux de données dans un dossier séparé. Le test compare les données distribuées après décompression aux calculs sur les registres. La dernière commande assemble la version distribuée.
 
 ```sh
 python -m scripts.atlas --sortie /tmp/frontiere-atlas

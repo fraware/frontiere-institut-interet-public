@@ -1176,12 +1176,548 @@
     draw();
   }
 
+  // Chaque paire appartient à un seul groupe hebdomadaire ou à l'ensemble
+  // interhebdomadaire. Le calcul Python de référence parcourt les paires autrement.
+  function timeView(source) {
+    header(
+      "Quand l’ordre des actes s’inverse",
+      "04   /   Journal officiel · 16 novembre au 13 décembre 2026",
+      "Deux actes sont pris à un jour d’intervalle. Lequel paraît en premier ? Comparez chaque semaine aux quatre semaines réunies, puis changez l’écart entre les dates des actes.",
+      "<p>Les quatre semaines vont du lundi au dimanche. Une paire entre dans une semaine si les deux textes y paraissent. En réunissant les semaines, on ajoute les paires dont les publications tombent dans deux semaines différentes. Une inversion signifie que l’acte le plus ancien paraît après le plus récent.</p><p>Le numérateur compte les inversions. Le dénominateur inclut ou exclut les parutions simultanées. Les actes datés du même jour sont toujours exclus. Chaque filtre de nature s’applique aux deux actes. Le calcul global inclut les paires mixtes. Les taux sont pondérés par les effectifs de paires.</p><p>Un acte peut intervenir dans plusieurs paires. Ces observations liées portent sur quatre semaines de parution. Les résultats décrivent cette fenêtre et ne mesurent ni un effet causal ni une tendance annuelle. Les hypothèses ont été formulées après observation.</p>" +
+        link(git + "donnees/jorf/textes.csv", "Textes") +
+        " · " +
+        link(git + "donnees/jorf/sommaires.csv", "Sommaires") +
+        " · " +
+        link(
+          "https://github.com/fraware/frontiere-interet-public/tree/main/atlas/TEMPS.md",
+          "Protocole de réplication",
+        ),
+    );
+    // Pour chaque acte initial, dénombrer ses partenaires aux deux écarts.
+    // Les actes sans partenaire à l'un des écarts sortent du support commun.
+    function compare(rows) {
+      const byDay = series(rows, "day");
+      const all = [0, 0],
+        rev = [0, 0],
+        matched = [0, 0],
+        inverted = [0, 0],
+        weighted = [0, 0];
+      let n = 0;
+      for (const a of rows) {
+        const counts = [2, 3].map((delta, i) => {
+          let size = 0,
+            r = 0;
+          for (const b of byDay.get(a.day + delta) || []) {
+            if (a.p === b.p) continue;
+            size++;
+            if (a.p > b.p) r++;
+          }
+          all[i] += size;
+          rev[i] += r;
+          return [size, r];
+        });
+        if (counts.some(([size]) => !size)) continue;
+        n++;
+        counts.forEach(([size, r], i) => {
+          matched[i] += size;
+          inverted[i] += r;
+          weighted[i] += r / size;
+        });
+      }
+      const ratio = (numer, denom) =>
+        numer.map((x, i) => (denom[i] ? (100 * x) / denom[i] : null));
+      return {
+        n,
+        all,
+        rev,
+        matched,
+        inverted,
+        rates: [
+          ratio(rev, all),
+          ratio(inverted, matched),
+          ratio(weighted, [n, n]),
+        ],
+      };
+    }
+    function paired() {
+      const rows = source.map(([, d, p]) => ({
+        day: Date.parse(d) / 86400000,
+        p,
+      }));
+      const full = compare(rows);
+      const issues = [...new Set(rows.map((r) => r.p))].sort().map((p) => {
+        const { rates, n } = compare(rows.filter((r) => r.p !== p));
+        return { p, n, diff: rates[2][1] - rates[2][0] };
+      });
+      const falls = issues.filter((x) => x.diff < 0).length;
+      const change = ([a, b]) => (b > a ? "+" : "") + fmt(b - a) + " pts";
+      $("title").textContent = "Une hausse qui devient une baisse";
+      document.title = $("title").textContent + " · Frontière";
+      $("intro").textContent =
+        "Un acte peut être comparé à plusieurs dizaines d’autres. Doit-il peser autant de fois ? Suivez les mêmes actes à deux puis trois jours d’écart et changez la manière de les compter.";
+      $("legend").textContent =
+        "Part des paires publiées dans l’ordre inverse · Tous les actes · Parutions simultanées exclues";
+      const names = [
+        "Toutes les paires",
+        "Mêmes actes de départ",
+        "Même poids par acte",
+      ];
+      const notes = [
+        "Une voix par paire",
+        "Une voix par paire",
+        fmt(full.n) + " actes de départ",
+      ];
+      const X = (x) => 243 + 13 * x;
+      let svg =
+        txt(10, 25, "Qui compte ?", 18, ink, "start", 700) +
+        txt(744, 25, "Variation", 17, ink, "end", 700);
+      for (const a of [0, 10, 20, 30]) {
+        svg +=
+          txt(X(a), 25, a + " %", 15, muted, "middle") +
+          path("M" + X(a) + " 44v273", light);
+      }
+      full.rates.forEach(([a, b], i) => {
+        const y = 95 + i * 95,
+          c = b > a ? rust : green;
+        svg +=
+          txt(10, y - 4, names[i], 17, ink, "start", 700) +
+          txt(10, y + 20, notes[i], 15, muted);
+        svg +=
+          path("M" + X(a) + " " + y + " H" + X(b), c, 4) +
+          circle(X(a), y, 8, paper, 'stroke="' + c + '" stroke-width="3"') +
+          circle(X(b), y, 9, c);
+        svg +=
+          txt(X(a), y - 19, "2 j · " + fmt(a) + " %", 16, ink, "middle", 600) +
+          txt(X(b), y + 30, "3 j · " + fmt(b) + " %", 16, c, "middle", 600) +
+          txt(746, y + 6, change([a, b]), 18, c, "end", 700);
+      });
+      svg +=
+        path("M10 348H750", light) +
+        txt(
+          10,
+          386,
+          "La baisse dépend-elle d’un seul numéro ?",
+          21,
+          ink,
+          "start",
+          700,
+        );
+      svg += txt(
+        10,
+        415,
+        "Variation à poids égal par acte après retrait de chaque date de parution",
+        16,
+        muted,
+      );
+      const scale = 22,
+        base = 459;
+      for (const y of [0, -2, -4, -6]) {
+        svg +=
+          txt(84, base - scale * y + 5, y + " pts", 15, muted, "end") +
+          path("M96 " + (base - scale * y) + "H750", light);
+      }
+      issues.forEach(({ diff, p }, i) => {
+        const x = 110 + 27 * i;
+        svg +=
+          "<g " +
+          key("p" + i, p + " · " + fmt(diff) + " points") +
+          ">" +
+          path("M" + x + " " + base + "v" + -scale * diff, green, 16) +
+          '<rect x="' +
+          (x - 12) +
+          '" y="445" width="24" height="152" fill="transparent"/></g>';
+        if (i % 6 === 0 || i === issues.length - 1)
+          svg += txt(
+            x,
+            616,
+            p.slice(8) + "/" + p.slice(5, 7),
+            14,
+            ink,
+            "middle",
+          );
+      });
+      chart(
+        svg,
+        637,
+        "De 2 à 3 jours d’écart · Parutions simultanées exclues · Tous les actes",
+        "Le cercle vide représente 2 jours et le plein 3 jours. Chaque barre retire un numéro entier du Journal officiel, puis reconstitue les groupes. Les variations sont calculées avant arrondi.",
+      );
+      $("detail").innerHTML =
+        '<div class="eyebrow">Même poids par acte initial</div><div class="num">' +
+        change(full.rates[2]) +
+        "</div><p>Le sens de la comparaison dépend du poids accordé à chaque acte.</p><h3>1 · Compter toutes les paires</h3><p>" +
+        [0, 1]
+          .map(
+            (i) =>
+              2 +
+              i +
+              " j · " +
+              fmt(full.rev[i]) +
+              " inversions sur " +
+              fmt(full.all[i]),
+          )
+          .join("<br>") +
+        "</p><h3>2 · Garder les mêmes actes initiaux</h3><p>" +
+        fmt(full.n) +
+        " actes ont des partenaires aux deux écarts. La hausse persiste.</p><p>" +
+        [0, 1]
+          .map(
+            (i) =>
+              2 +
+              i +
+              " j · " +
+              fmt(full.inverted[i]) +
+              " sur " +
+              fmt(full.matched[i]),
+          )
+          .join("<br>") +
+        '</p><h3>3 · Donner une voix à chacun</h3><p>Pour chaque acte initial, calculez la part de ses partenaires publiés avant lui. Faites ensuite la moyenne de ces parts.</p><div class="callout"><strong>' +
+        falls +
+        " baisses sur " +
+        issues.length +
+        ' retraits</strong><p>Ce contrôle mesure la sensibilité à chaque date. Les groupes se recouvrent.</p></div><details id="retraits"><summary>Examiner les retraits</summary><div class="list">' +
+        issues
+          .map(({ p, n, diff }, i) =>
+            item("p" + i, p + " · " + fmt(n) + " actes", fmt(diff) + " pts"),
+          )
+          .join("") +
+        "</div></details>";
+      select = (k) => {
+        const b = $("detail").querySelector('[data-key="' + k + '"]');
+        if (!b) return;
+        $("retraits").open = true;
+        $("retraits")
+          .querySelectorAll("button")
+          .forEach((el) => el.setAttribute("aria-pressed", el === b));
+        b.scrollIntoView({ block: "nearest" });
+      };
+    }
+    const mode = val("mode") === "poids" ? "poids" : "semaines";
+    const tabs =
+      '<button data-go="temps" aria-pressed="' +
+      (mode === "semaines") +
+      '">Comparer les semaines</button><button data-go="poids" aria-pressed="' +
+      (mode === "poids") +
+      '">2 ou 3 jours · Changer les poids</button>';
+    if (mode === "poids") {
+      $("tools").innerHTML = tabs;
+      paired();
+      return;
+    }
+    const groups = [
+      "16 – 22 nov.",
+      "23 – 29 nov.",
+      "30 nov. – 6 déc.",
+      "7 – 13 déc.",
+      "Même semaine",
+      "Semaines distinctes",
+      "Ensemble",
+    ];
+    const gaps = Array.from({ length: 14 }, (_, i) => i + 1);
+    $("tools").innerHTML =
+      opt(
+        "nature",
+        "Nature des deux actes",
+        [
+          ["TOUS", "Tous les actes"],
+          ["ARRETE", "Deux arrêtés"],
+          ["DECRET", "Deux décrets"],
+        ],
+        val("nature", "TOUS"),
+        true,
+      ) +
+      opt(
+        "ties",
+        "Parutions simultanées",
+        [
+          ["non", "Exclues"],
+          ["oui", "Incluses"],
+        ],
+        val("egal", "non"),
+      ) +
+      opt(
+        "distance",
+        "Écart entre les actes",
+        gaps.map((i) => [i, i + " jour" + (i > 1 ? "s" : "")]),
+        val("j", "1"),
+      ) +
+      opt(
+        "group",
+        "Paires à examiner",
+        groups.map((v, i) => [i, v]),
+        val("g", "6"),
+        true,
+      );
+    $("tools").insertAdjacentHTML(
+      "afterbegin",
+      '<div class="actions" style="width:100%">' + tabs + "</div>",
+    );
+    function compute(nature) {
+      const rows = source
+        .filter((x) => nature === "TOUS" || x[3] === nature)
+        .map(([id, d, p, k, w]) => ({
+          id,
+          d,
+          p,
+          k,
+          w,
+          day: Date.parse(d) / 86400000,
+        }));
+      const dates = series(rows, "day");
+      return gaps.map((delta) => {
+        const stats = groups.map(() => ({
+          rev: 0,
+          same: 0,
+          ok: 0,
+          witness: null,
+        }));
+        for (const a of rows)
+          for (const b of dates.get(a.day + delta) || []) {
+            const kind = a.p > b.p ? "rev" : a.p === b.p ? "same" : "ok";
+            for (const i of a.w === b.w ? [a.w, 4, 6] : [5, 6]) {
+              const s = stats[i];
+              s[kind]++;
+              if (kind === "rev" && !s.witness) s.witness = [a, b];
+            }
+          }
+        return stats;
+      });
+    }
+    let previous, table;
+    function draw() {
+      const nature = $("nature").value,
+        egal = $("ties").value,
+        j = +$("distance").value,
+        g = +$("group").value;
+      state({ nature, egal, j, g });
+      if (previous !== nature) {
+        table = compute(nature);
+        previous = nature;
+      }
+      for (const line of table)
+        for (const s of line) {
+          s.n = s.rev + s.ok + (egal === "oui" ? s.same : 0);
+          s.r = s.n ? s.rev / s.n : null;
+        }
+      const percent = (s) => (s.r === null ? "—" : fmt(100 * s.r) + " %");
+      const line = table[j - 1],
+        s = line[g],
+        total = line[6];
+      const label =
+        $("nature").selectedOptions[0].text +
+        " · " +
+        j +
+        " j d’écart · parutions simultanées " +
+        $("ties").value.replace("non", "exclues").replace("oui", "incluses");
+      $("legend").textContent =
+        "Part des paires publiées en ordre inverse · Cliquez sur une ligne ou sur un écart.";
+      const rect = (x, y, w, h, c) =>
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        h +
+        '" rx="3" fill="' +
+        c +
+        '"/>';
+      let svg =
+        txt(10, 26, "Parution", 17, ink, "start", 700) +
+        txt(744, 26, "Inversions / paires", 16, muted, "end");
+      const limit = Math.max(
+        0.5,
+        Math.ceil(Math.max(...line.map((a) => a.r || 0)) * 10) / 10,
+      );
+      for (const u of [0, 0.5, 1]) {
+        const x = 202 + u * 248;
+        svg +=
+          txt(x, 26, fmt(100 * limit * u) + " %", 14, muted, "middle") +
+          path("M" + x + " 36v336", light);
+      }
+      line.forEach((v, i) => {
+        const y = 65 + i * 43 + (i >= 4 ? 20 : 0) + (i === 6 ? 12 : 0);
+        const color = i === 5 ? rust : i === 6 ? ink : green;
+        svg +=
+          "<g " +
+          key("g" + i, groups[i] + " · " + percent(v)) +
+          ">" +
+          rect(0, y - 23, 758, 39, i === g ? "#e0eae4" : "transparent") +
+          txt(10, y + 3, groups[i], 17, color, "start", i >= 4 ? 700 : 400);
+        if (v.n) svg += rect(202, y - 14, (248 * v.r) / limit, 19, color);
+        svg +=
+          txt(545, y + 3, percent(v), 19, color, "end", 700) +
+          txt(744, y + 3, fmt(v.rev) + " / " + fmt(v.n), 17, ink, "end") +
+          "</g>";
+      });
+      const seriesG = table.map((t) => t[g]);
+      const peak = Math.max(
+        0.4,
+        Math.ceil(10 * Math.max(...seriesG.map((a) => a.r || 0))) / 10,
+      );
+      svg +=
+        txt(
+          10,
+          414,
+          "L’écart entre les actes change-t-il le résultat ?",
+          20,
+          ink,
+          "start",
+          700,
+        ) + txt(744, 414, groups[g], 17, green, "end", 700);
+      for (const f of [0, 0.5, 1]) {
+        const y = 596 - 132 * f;
+        svg +=
+          path("M74 " + y + " H750", light) +
+          txt(65, y + 5, fmt(100 * f * peak) + " %", 14, muted, "end");
+      }
+      seriesG.forEach((v, i) => {
+        const x = 98 + i * 48,
+          h = (132 * v.r) / peak,
+          c = i === j - 1 ? rust : green;
+        svg +=
+          "<g " +
+          key("j" + (i + 1), i + 1 + " j · " + percent(v)) +
+          ">" +
+          rect(x - 22, 431, 44, 199, "transparent") +
+          (v.n
+            ? rect(x - 15, 596 - h, 30, h, c) +
+              txt(x, 587 - h, fmt(v.r * 100), 14, c, "middle", 600)
+            : txt(x, 580, "—", 15, muted, "middle")) +
+          txt(x, 619, i + 1 + " j", 15, c, "middle", 700) +
+          "</g>";
+      });
+      chart(
+        svg,
+        637,
+        label + " · " + groups[g] + " · " + percent(s),
+        "Les quatre premières lignes regroupent les paires parues dans une même semaine. Leur somme donne « Même semaine ». La ligne suivante ajoute les paires qui franchissent une frontière entre semaines. Un tiret indique un dénominateur nul.",
+      );
+      const cmp = (a, b) => a.rev * b.n - b.rev * a.n;
+      const weeks = line.slice(0, 4);
+      const above =
+        weeks.every((w) => w.n) && total.n
+          ? weeks.every((w) => cmp(total, w) > 0)
+          : null;
+      const rises = gaps
+        .slice(1)
+        .filter(
+          (d) =>
+            seriesG[d - 1].n &&
+            seriesG[d - 2].n &&
+            cmp(seriesG[d - 1], seriesG[d - 2]) > 0,
+        );
+      const pair = s.witness;
+      $("detail").innerHTML =
+        '<div class="eyebrow">' +
+        groups[g] +
+        " · " +
+        j +
+        ' j d’écart</div><div class="num">' +
+        percent(s) +
+        "</div><p>" +
+        fmt(s.rev) +
+        " inversions · " +
+        fmt(s.ok) +
+        " ordres conservés<br>" +
+        fmt(s.same) +
+        ' parutions simultanées</p><h3>Le taux global dépasse-t-il celui de chacune des quatre semaines ?</h3><div class="callout">' +
+        (above === null
+          ? "Comparaison incomplète."
+          : (above ? "Oui. " : "Non. ") +
+            percent(total) +
+            " sur quatre semaines, avec un maximum hebdomadaire de " +
+            percent(weeks.reduce((a, b) => (cmp(a, b) > 0 ? a : b))) +
+            ".") +
+        "</div><h3>Le taux décroît-il toujours avec l’écart ?</h3><p>" +
+        (rises.length
+          ? "Non. Sélectionnez une hausse pour l’examiner."
+          : seriesG.some((v) => !v.n)
+            ? "Comparaison incomplète."
+            : "Aucune hausse entre 1 et 14 jours.") +
+        "</p>" +
+        rises
+          .map((d) =>
+            item(
+              "j" + d,
+              d - 1 + " → " + d + " j",
+              percent(seriesG[d - 2]) + " → " + percent(seriesG[d - 1]),
+              d === j,
+            ),
+          )
+          .join("") +
+        (pair
+          ? "<h3>Une paire inversée</h3>" +
+            pair
+              .map(
+                (x) =>
+                  '<div class="callout"><strong>' +
+                  (x.k === "DECRET" ? "Décret" : "Arrêté") +
+                  " du " +
+                  x.d +
+                  "</strong><br>Parution le " +
+                  x.p +
+                  "<br>" +
+                  link("https://www.legifrance.gouv.fr/jorf/id/" + x.id, x.id) +
+                  "</div>",
+              )
+              .join("")
+          : "<h3>Aucune inversion dans ce groupe</h3>") +
+        '<button id="dataCSV">Télécharger les effectifs · CSV ↓</button><p><small>Analyse exploratoire · Hypothèses à répliquer.</small></p>';
+      $("dataCSV").onclick = () => {
+        const csv =
+          [
+            "nature,ecart_jours,publication,inverse,conserve,simultane",
+            ...table.flatMap((t, i) =>
+              t.map((v, k) =>
+                [
+                  nature,
+                  i + 1,
+                  [
+                    "S1",
+                    "S2",
+                    "S3",
+                    "S4",
+                    "même semaine",
+                    "semaines distinctes",
+                    "ensemble",
+                  ][k],
+                  v.rev,
+                  v.ok,
+                  v.same,
+                ].join(","),
+              ),
+            ),
+          ].join("\n") + "\n";
+        const a = document.createElement("a");
+        a.download = "Frontiere-ordres-" + nature + ".csv";
+        a.href = URL.createObjectURL(
+          new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+    }
+    select = (k) => {
+      $(k[0] === "g" ? "group" : "distance").value = k.slice(1);
+      draw();
+    };
+    $("tools").oninput = draw;
+    draw();
+  }
   async function go(id, fromHash = false) {
     const n = ++stamp;
-    view = ["carte", "liens", "achats", "delais"].includes(id) ? id : "carte";
+    view = ["carte", "liens", "achats", "delais", "temps"].includes(id)
+      ? id
+      : "carte";
     params = fromHash
       ? new URLSearchParams(location.hash.slice(1))
       : new URLSearchParams();
+    if (id === "poids") {
+      view = "temps";
+      params.set("mode", "poids");
+    }
     state({ vue: view });
     document
       .querySelectorAll("nav button")
@@ -1199,6 +1735,7 @@
       if (n !== stamp) return;
       if (view === "carte") mapView(data);
       else if (view === "delais") delayView(data);
+      else if (view === "temps") timeView(data);
       else graphView(data, view === "achats");
     } catch (err) {
       $("message").textContent =
@@ -1293,9 +1830,11 @@
           ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
           : view === "delais"
             ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
-            : view === "achats"
-              ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
-              : "DILA · Octobre 2026 · Rattachements administratifs directs.",
+            : view === "temps"
+              ? "DILA · 16 nov. – 13 déc. 2026 · Paires liées, comparaison exploratoire."
+              : view === "achats"
+                ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
+                : "DILA · Octobre 2026 · Rattachements administratifs directs.",
         40,
         h + 190,
         760,

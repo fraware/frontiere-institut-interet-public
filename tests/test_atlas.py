@@ -52,4 +52,35 @@ def test_autonome(tmp_path):
     atlas.autonome(fichier)
     page = fichier.read_text(encoding="utf-8")
     assert "<script src" not in page
-    assert page.count("window.atlasData.") == 4
+    assert page.count("window.atlasData.") == 5
+
+
+def test_ordres():
+    import csv
+    from scripts.ordre_publication import mesures, population, comparaison, replication
+    actes = population()
+    assert len(actes) == 1536
+    assert lecture("temps") == actes
+    calcul = list(mesures(actes))
+    with (atlas.ROOT / "atlas/ordres.csv").open(encoding="utf-8") as flux:
+        rows = list(csv.reader(flux))[1:]
+    assert rows == [list(map(str, r)) for r in calcul]
+    for i in range(0, len(rows), 7):
+        groupe = calcul[i:i + 7]
+        for k in (3, 4, 5):
+            assert sum(r[k] for r in groupe[:4]) == groupe[4][k]
+            assert groupe[4][k] + groupe[5][k] == groupe[6][k]
+        assert groupe[5][5] == 0
+    assert calcul[6][3:] == (18334, 38466, 9149)
+    n, paires, poids = comparaison(actes)
+    assert n == 1004 and paires[1] > paires[0] and poids[1] < poids[0]
+    from fractions import Fraction
+    assert paires == (Fraction(9311, 41939), Fraction(12216, 44202))
+    dates = {x[2] for x in actes}
+    assert len(dates) == 24
+    for jour in dates:
+        _, _, taux = comparaison([x for x in actes if x[2] != jour])
+        assert taux[0] > taux[1]
+    assert replication(actes, calcul) == (True, True)
+    assert replication([], list(mesures([]))) == (None, None)
+    assert comparaison([]) == (0, (), ())
