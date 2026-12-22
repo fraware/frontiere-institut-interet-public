@@ -13,6 +13,7 @@ DOCUMENTS = [
     RACINE / "SECURITE.md",
     *(RACINE / "docs").glob("*.md"),
     *(RACINE / "evaluation").glob("*.md"),
+    *(RACINE / "capacites").glob("*.md"),
     *(RACINE / ".github").glob("*.md"),
 ]
 
@@ -51,7 +52,7 @@ def test_repertoire_couvre_chaque_document_une_fois():
     texte = index.read_text(encoding="utf-8")
     titres = re.findall(r"^## (.+)$", texte, re.MULTILINE)
     assert titres == ["Recherche", "Méthodes", "Résultats", "Données", "Logiciel", "Reproduction"]
-    attendus = {p for p in DOCUMENTS if p.parent.name in {"docs", "evaluation"}}
+    attendus = {p for p in DOCUMENTS if p.parent.name in {"docs", "evaluation", "capacites"}}
     attendus -= {index, RACINE / "docs/README.md"}
     liens = re.findall(r"^- \[.*?\]\(([^)]+\.md)\)$", texte, re.MULTILINE)
     chemins = [(index.parent / lien).resolve() for lien in liens]

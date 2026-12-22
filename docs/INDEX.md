@@ -8,7 +8,7 @@ Chaque document figure dans une rubrique principale. Les versions antérieures d
 
 ## Recherche
 
-- [Qui peut reprendre la tâche ? Corpus longitudinal des capacités publiques](../capacites/README.md) · [Protocole de terrain](../capacites/PROTOCOLE.md)
+- [Qui peut reprendre la tâche ? Corpus longitudinal des capacités publiques](../capacites/README.md)
 
 Quels obstacles retardent la contribution scientifique ?
 
@@ -58,6 +58,8 @@ Quels obstacles retardent la contribution scientifique ?
 - [Revue initiale des dix publications repérées — 14 octobre 2026](REVUE_INITIALE_DIX_SIGNAUX_2026_10_14.md)
 
 ## Méthodes
+
+- [Éprouver la relève · Protocole de terrain](../capacites/PROTOCOLE.md)
 
 Comment mettre une hypothèse à l’épreuve ?
 
