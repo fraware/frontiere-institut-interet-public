@@ -1,0 +1,40 @@
+cas;episode;horloge;date;types;faits;autres;recherche;nature;lien;complement_apres
+URB;URB02;jalon;2017-12-31;arret;;;avant;document;autre;False
+BAN;BAN02;fait;2016;arret,echec;;;après;trace;interne;True
+PLA;PLA02;fait;2020;arret;;;sans date;document;autre;False
+SIU;SIU03;fait;2025;arret;;;chevauchement;trace;interne;False
+PEP;PEP02;fait;2021;transfert;;;après;document;autre;False
+DEV;DEV02;fait;2024-02-09;arret;;;avant;document;interne;False
+CLA;CLA02;fait;2024-02-09;arret;;CLA03;après;document;doublon;False
+REN;REN03;jalon;2023-06-07;arret;;;avant;trace;interne;False
+VAP;VAP03;fait;2025-03;arret;;;après;trace;interne;False
+AVR;AVR02;jalon;2022-11-29;transfert;;AVR03;après;fait;autre;False
+AVR;AVR03;jalon;2023-01-01;arret;;;après;fait;autre;False
+LEX;LEX02;jalon;2020-01-03;transfert;LEX03;;chevauchement;fait;autre;False
+MAN;MAN02;fait;2024-03-01;transfert;;;sans date;document;interne;False
+PAC;PAC02;fait;2025-09;arret;;PAC03;sans date;document;autre;False
+PAC;PAC03;jalon;2026-04-01;transfert;;;sans date;document;autre;False
+COB;COB02;fait;2019;arret;;;après;trace;interne;False
+COM;COM04;jalon;2022-06-01;arret;;;avant;document;autre;False
+API;API02;fait;2024-03;transfert;;API03;sans date;document;autre;False
+API;API03;jalon;2024-04-01;arret;;;sans date;document;autre;False
+DOS;DOS02;fait;2019;arret,echec;;;avant;fait;interne;False
+PRO;PRO02;jalon;2024-05;arret;;;sans date;document;connexe;False
+TRA;TRA02;fait;2021-03-05;transfert;;;après;trace;interne;False
+MPE;MPE03;fait;2016-01-01;retour;;;après;fait;registre;False
+MAS;MAS03;fait;2023-01-01;retour;;;après;fait;autre;False
+MUS;MUS01;fait;2020;retour;MUS02,MUS03;;sans date;document;autre;False
+NIC;NIC02;fait;2014;retour;NIC03;;après;fait;autre;False
+GRE;GRE02;fait;2014-01-01;transfert;;;sans date;document;autre;False
+LYO;LYO01;fait;2023-01-01;retour;LYO02;;après;fait;registre;True
+SCR;SCR04;fait;2021;arret,echec;SCR05;SCR06;après;document;interne;False
+LOU;LOU02;fait;2012;echec;LOU03;;après;document;autre;False
+LOU;LOU03;fait;2021-02-08;arret,transfert;;;après;document;autre;False
+ONP;ONP02;fait;2014-03-10;arret,echec;;;après;fait;connexe;False
+CAS;CAS02;fait;2013;echec;;;après;fait;autre;False
+SRH;SRH02;fait;2018-07;arret;;;après;document;autre;False
+PNJ;PNJ02;fait;2016;echec;PNJ03,PNJ04;;après;document;interne;False
+SOC;SOC03;document;2024-06-24;perte;;;après;fait;connexe;False
+EPR;EPR03;document;2020-07;perte;;;après;fait;autre;False
+PAY;PAY03;fait;2012;echec;PAY04;;après;fait;interne;False
+FCR;FCR01;fait;2024-10;perte;;FCR02,FCR03;après;document;connexe;False

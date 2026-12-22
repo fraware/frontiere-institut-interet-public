@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Après la rupture · Frontière</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f8f6ef;
+        color: #142e31;
+        font: 16px/1.55 system-ui;
+      }
+      main,
+      nav {
+        max-width: 1080px;
+        margin: auto;
+        padding: 20px 5%;
+      }
+      nav,
+      section {
+        border-bottom: 1px solid #aebcb5;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      a {
+        color: #00635d;
+        text-underline-offset: 4px;
+      }
+      h1,
+      h2,
+      h3 {
+        font: normal clamp(36px, 6vw, 65px) / 1.07 Georgia;
+        letter-spacing: -0.04em;
+        margin: 20px 0;
+      }
+      h1 {
+        font-size: clamp(47px, 9vw, 95px);
+      }
+      h3 {
+        font-size: 30px;
+      }
+      section {
+        padding: 38px 0;
+      }
+      p {
+        max-width: 72ch;
+      }
+      .intro {
+        font: 23px/1.38 Georgia;
+      }
+      small,
+      label,
+      nav {
+        font-size: 14px;
+      }
+      b,
+      small {
+        font-weight: 650;
+      }
+      small {
+        color: #8f4028;
+      }
+      select,
+      button {
+        padding: 10px;
+        font: inherit;
+        border: 1px solid #8a9e97;
+        border-radius: 4px;
+        background: white;
+        color: inherit;
+        max-width: 100%;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #134744;
+        color: white;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .chart {
+        display: flex;
+        align-items: end;
+        gap: 5%;
+        height: 220px;
+        border-bottom: 1px solid;
+        justify-content: center;
+      }
+      .chart div {
+        width: 14%;
+        background: #11665f;
+        color: white;
+        text-align: center;
+        padding: 5px;
+        font-weight: bold;
+      }
+      .chart div:first-child {
+        background: #695f51;
+      }
+      .ticks {
+        display: flex;
+        justify-content: center;
+        gap: 5%;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .ticks span {
+        width: 14%;
+        text-align: center;
+      }
+      .band {
+        background: #e2ece4;
+        padding: 18px;
+        margin: 18px 0;
+      }
+      .band p {
+        margin: 4px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid #c5cdc6;
+        padding: 10px 4px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 0;
+        color: #00635d;
+      }
+      #cases {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+        gap: 5px;
+        margin: 16px 0;
+      }
+      #cases button {
+        padding: 6px;
+        font-size: 14px;
+      }
+      .item {
+        border-left: 3px solid #749d93;
+        padding-left: 16px;
+        margin: 18px 0;
+      }
+      .item p {
+        margin: 4px 0;
+      }
+      article {
+        scroll-margin: 20px;
+        overflow-wrap: anywhere;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b65330;
+        outline-offset: 2px;
+      }
+      @media (max-width: 720px) {
+        .cols {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        table {
+          font-size: 13px;
+        }
+        th,
+        td {
+          padding: 8px 2px;
+        }
+        section {
+          padding: 26px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b>FRONTIÈRE　/　06</b><a href="#eau">Comparer</a
+      ><a href="#temps">Mesurer</a><a href="#dossiers">50 dossiers</a>
+    </nav>
+    <main>
+      <section>
+        <small>CAPACITÉS PUBLIQUES　·　22 DÉCEMBRE 2026</small>
+        <h1>Après la rupture</h1>
+        <p class="intro">
+          Le projet s’arrête. Le code circule encore. Qui saurait demain rendre
+          le même service, dans les délais, sans rappeler l’équipe de départ ?
+        </p>
+        <p>
+          Nous avons recherché la suite de 39 épisodes dans 50 trajectoires.
+          Aucun dossier ne permet encore de chiffrer la perte d’autonomie sur
+          les quatre échéances. Trois enquêtes montrent ce qu’on peut déjà
+          mesurer.
+        </p>
+      </section>
+      <section id="eau">
+        <small>01　/　EAU POTABLE</small>
+        <h2>Le témoin change aussi.</h2>
+        <p>
+          Bordeaux et Lyon reprennent l’eau en régie en janvier 2023. Toulouse
+          conserve la délégation. Comparons la part de prélèvements conformes,
+          en points de pourcentage.
+        </p>
+        <label
+          >Régie
+          <select id="ville">
+            <option value="BOR">Bordeaux</option>
+            <option value="LYO">Lyon</option>
+          </select></label
+        >
+        <label
+          >Critère
+          <select id="crit">
+            <option value="chimie">Physico-chimique</option>
+            <option value="micro">Microbiologique</option>
+          </select></label
+        >
+        <div id="water" aria-live="polite"></div>
+        <p>
+          Dernière colonne = variation annuelle locale moins variation annuelle
+          toulousaine. En 2024, Toulouse passe de 26 à 37 communes. On conserve
+          les taux bruts et on suspend le calcul. Un nombre stable de communes
+          ne garantit pas une population constante.
+        </p>
+        <details>
+          <summary>
+            Consulter les 17 relevés annuels de l’observatoire de l’eau
+          </summary>
+          <div id="brut"></div>
+        </details>
+      </section>
+      <section id="temps">
+        <small>02　/　DONNÉES DE MOBILITÉ</small>
+        <h2>Le code continue de changer.</h2>
+        <div class="cols">
+          <div>
+            <div class="chart" id="bars"></div>
+            <div class="ticks">
+              <span>Avant</span><span>3 mois</span><span>6 mois</span
+              ><span>12 mois</span><span>24 mois</span>
+            </div>
+          </div>
+          <div>
+            <h3>Jours avec révision sur 28</h3>
+            <p>
+              Autour du transfert du 5 mars 2021, l’historique public montre une
+              activité à chaque échéance. Une seule journée peut contenir
+              plusieurs modifications.
+            </p>
+            <p>
+              Cette activité peut venir de prestataires. Elle ne dit pas qui
+              sait corriger un flux de transport défectueux.
+              <a href="#TRA">Voir la preuve et l’épreuve proposée</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <small>03　/　EAU DE PARIS</small>
+        <h2>Le retard précède la réforme.</h2>
+        <p>
+          Le délai moyen de paiement passe de 17 à 25 jours entre 2019 et 2021.
+          En 2022, la régie crée un service facturier et déplace la validation
+          vers les directions métiers.
+        </p>
+        <div id="delais"></div>
+        <p>
+          Le délai reste à 32 jours au premier semestre 2025. Une moyenne
+          semestrielle ne prolonge pas à l’identique la série annuelle.
+          <a href="#PAY">Lire le contrôle</a>.
+        </p>
+      </section>
+      <section id="dossiers">
+        <small>04　/　REGISTRE DES PREUVES</small>
+        <h2>Suivre une tâche</h2>
+        <label
+          >Afficher
+          <select id="choix">
+            <option value="tous">les 50 trajectoires</option>
+            <option value="manque">la seconde origine à trouver</option>
+            <option value="suite">les faits ultérieurs repérés</option>
+            <option value="perte">les pertes signalées</option>
+          </select></label
+        >
+        <p id="n"></p>
+        <div id="cases"></div>
+        <article id="fiche"></article>
+      </section>
+      <p>
+        <a
+          href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/suivi"
+          >Méthode, sources et données</a
+        >
+        · Institut pour l’intérêt public
+      </p>
+    </main>
+    <script type="application/json" id="base">
+      __CORPUS__
+    </script>
+    <script>
+      const $ = (s) => document.getElementById(s),
+        d = JSON.parse($("base").textContent),
+        t = d.taches;
+      function el(p, tag, s, cls) {
+        let a = document.createElement(tag);
+        a.textContent = s ?? "";
+        if (cls) a.className = cls;
+        p.append(a);
+        return a;
+      }
+      function table(p, labels, rows) {
+        const tab = el(p, "table");
+        for (let [i, line] of [labels, ...rows].entries()) {
+          let tr = el(tab, "tr");
+          for (let x of line) {
+            let td = el(tr, i ? "td" : "th");
+            if (Array.isArray(x)) el(td, "a", x[0]).href = x[1];
+            else td.textContent = x;
+          }
+        }
+      }
+      function fmt(v) {
+        return v === null || v === "" ? "—" : String(v).replace(".", ",");
+      }
+      function water() {
+        let p = $("water"),
+          v = $("ville").value,
+          c = $("crit").value,
+          ville = $("ville").selectedOptions[0].textContent;
+        p.replaceChildren();
+        let val = (k, y) =>
+          fmt(d.eau.find((r) => r.cas === k && +r.annee === y)[c]);
+        let a = d.ecarts
+          .filter((r) => r[0] === v)
+          .map((r) => r[c === "micro" ? 2 : 3]);
+        table(
+          p,
+          ["Année", ville + " %", "Toulouse %", "Écart (pt)"],
+          [2021, 2022, 2023, 2024].map((y, i) => [
+            y,
+            val(v, y),
+            val("TLS", y),
+            i ? fmt(a[i - 1]) : "—",
+          ]),
+        );
+        el(
+          p,
+          "p",
+          "Avant la reprise, l’écart de variations vaut " +
+            fmt(a[0]) +
+            " point. L’année de reprise, il vaut " +
+            fmt(a[1]) +
+            " point. Ces trajectoires ne permettent pas d’isoler l’effet de la régie.",
+          "band",
+        );
+      }
+      $("ville").onchange = $("crit").onchange = water;
+      water();
+      table(
+        $("brut"),
+        ["Fiche", "Mode", "Communes", "Micro %", "Chimie %"],
+        d.eau.map((r) => [
+          [r.cas + " " + r.annee, r.url],
+          r.mode,
+          r.communes,
+          fmt(r.micro),
+          fmt(r.chimie),
+        ]),
+      );
+      for (let n of d.jours)
+        el($("bars"), "div", n).style.height = (n / 28) * 100 + "%";
+      table(
+        $("delais"),
+        [2019, 2020, 2021, 2022, 2023, 2024],
+        [["17 j", "22 j", "25 j", "36 j", "31 j", "32 j"]],
+      );
+      function afficher(k, scroll) {
+        let a = t[k],
+          p = $("fiche");
+        p.replaceChildren();
+        for (let b of $("cases").children)
+          b.setAttribute("aria-pressed", b.textContent === k);
+        if (!a) return;
+        el(p, "small", k + " · " + a.unite);
+        el(p, "h3", a.nom);
+        el(
+          p,
+          "b",
+          a.pluralite
+            ? "Plusieurs origines institutionnelles repérées · indépendance à vérifier"
+            : "Seconde origine institutionnelle à établir",
+        );
+        for (let r of [a.suite, ...a.plus].filter(Boolean)) {
+          let x = el(p, "div", "", "band");
+          el(
+            x,
+            "small",
+            (r.date || "Sans date exploitable") +
+              " · " +
+              r.nature +
+              " · " +
+              (r.lien || "complément"),
+          );
+          el(x, "p", r.lecture);
+          el(x, "a", r.origine + " · " + r.repere).href = r.url;
+        }
+        for (let e of d.episodes.filter((e) => e.cas === k)) {
+          el(
+            p,
+            "p",
+            e.episode +
+              " · " +
+              e.date +
+              " (" +
+              e.horloge +
+              ") · " +
+              e.types +
+              ". Position de la pièce principale par rapport à cet épisode — " +
+              e.recherche +
+              ". Faits ultérieurs du panel initial — " +
+              (e.faits || "aucun repéré") +
+              ".",
+          );
+        }
+        el(p, "h3", "Ce qui reste à éprouver");
+        el(p, "p", a.epreuve);
+        el(
+          p,
+          "p",
+          "Repère retenu — " +
+            (a.ancre || "aucun") +
+            ". Une case sans épreuve ne signifie pas un échec.",
+        );
+        table(
+          p,
+          ["Mois", "Date ou intervalle", "Autonomie"],
+          a.grille.map((g) => [
+            g.mois,
+            g.debut === g.fin ? g.debut || "—" : g.debut + " au " + g.fin,
+            g.statut,
+          ]),
+        );
+        el(p, "h3", "Chronologie initiale");
+        for (let o of [...a.observations].sort((a, b) =>
+          a.debut.localeCompare(b.debut),
+        )) {
+          let x = el(p, "div", "", "item");
+          el(x, "b", o.id + " · " + o.date + " · " + o.horloge);
+          el(x, "p", o.fait);
+          for (let id of [o.source, o.complement].filter(Boolean)) {
+            el(x, "a", id + " · " + d.sources[id].producteur).href =
+              d.sources[id].url;
+            el(x, "br");
+          }
+          el(x, "span", o.repere);
+        }
+        el(p, "p", a.limite);
+        if (scroll) p.scrollIntoView();
+      }
+      function liste(k, scroll) {
+        let v = $("choix").value,
+          ids = Object.keys(t)
+            .sort()
+            .filter(
+              (i) =>
+                v === "tous" ||
+                (v === "manque" && !t[i].pluralite) ||
+                d.episodes.some(
+                  (e) =>
+                    e.cas === i &&
+                    ((v === "perte" && e.types.includes("perte")) ||
+                      (v === "suite" &&
+                        (e.faits ||
+                          (e.recherche === "après" && e.nature === "fait") ||
+                          e.complement_apres))),
+                ),
+            );
+        $("cases").replaceChildren();
+        $("n").textContent =
+          ids.length +
+          " dossiers · Les faits postérieurs peuvent concerner une tâche voisine.";
+        for (let id of ids) {
+          let b = el($("cases"), "button", id);
+          b.title = t[id].unite;
+          b.onclick = () => {
+            history.replaceState(null, "", "#" + id);
+            afficher(id, true);
+          };
+        }
+        afficher(ids.includes(k) ? k : ids[0], scroll);
+      }
+      $("choix").onchange = () => {
+        history.replaceState(null, "", "#dossiers");
+        liste(null, false);
+      };
+      function init() {
+        let k = location.hash.slice(1);
+        if (Object.hasOwn(t, k)) {
+          $("choix").value = "tous";
+          liste(k, true);
+        } else liste("SCR", false);
+      }
+      window.onhashchange = init;
+      init();
+    </script>
+  </body>
+</html>

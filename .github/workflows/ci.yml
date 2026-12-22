@@ -394,7 +394,7 @@ jobs:
       - name: Vérifier l’atlas autonome sans accès réseau
         run: |
           python3 -m scripts.atlas --autonome "$RUNNER_TEMP/atlas.html"
-          ATLAS_HTML="$RUNNER_TEMP/atlas.html" node --test tests/test_atlas.mjs tests/test_panel.mjs
+          ATLAS_HTML="$RUNNER_TEMP/atlas.html" node --test tests/test_atlas.mjs tests/test_panel.mjs tests/test_suivi.mjs
 
   conteneur:
     name: Conteneur
@@ -544,6 +544,9 @@ jobs:
           python3 -m scripts.atlas --autonome "$RUNNER_TEMP/Frontiere_Atlas_interactif.html"
           python3 -m scripts.panel --html "$RUNNER_TEMP/Frontiere_Trajectoires.html"
           cmp site_frontiere/trajectoires.html "$RUNNER_TEMP/Frontiere_Trajectoires.html"
+          python3 -m scripts.suivi
+          git diff --exit-code -- capacites/suivi site_frontiere/suivi.html
+          cp site_frontiere/suivi.html "$RUNNER_TEMP/Frontiere_Suivi.html"
       - name: Contrôler le fichier distribué avant publication
         env:
           GH_TOKEN: ${{ github.token }}
@@ -557,19 +560,21 @@ jobs:
           cd "$RUNNER_TEMP"
           fichier=Frontiere_Atlas_interactif.html
           panel=Frontiere_Trajectoires.html
-          sha256sum "$fichier" "$panel" > SHA256SUMS.txt
+          suivi=Frontiere_Suivi.html
+          sha256sum "$fichier" "$panel" "$suivi" > SHA256SUMS.txt
           test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
           if ! gh release view "$tag" --json targetCommitish > cible.json; then
             test -z "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
-            gh release create "$tag" "$fichier" "$panel" SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
+            gh release create "$tag" "$fichier" "$panel" "$suivi" SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
               --title "Atlas de l’action publique · $date" \
-              --notes "Téléchargez **$fichier** et ouvrez-le dans un navigateur récent. Le second fichier **$panel** permet de parcourir les 50 trajectoires. Les deux fichiers fonctionnent hors ligne. Une connexion permet de consulter les sources externes. [Guide, données et limites](https://github.com/$GH_REPO/tree/$GITHUB_SHA/atlas)."
+              --notes "Téléchargez **$fichier** et ouvrez-le dans un navigateur récent. Le second fichier **$panel** permet de parcourir les 50 trajectoires. Le suivi **$suivi** présente les comparaisons et les échéances. Les trois fichiers fonctionnent hors ligne. Une connexion permet de consulter les sources externes. [Guide, données et limites](https://github.com/$GH_REPO/tree/$GITHUB_SHA/atlas)."
           else
             jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' cible.json
           fi
           gh release download "$tag" --dir controle
           cmp "$fichier" "controle/$fichier"
           cmp "$panel" "controle/$panel"
+          cmp "$suivi" "controle/$suivi"
           cmp SHA256SUMS.txt controle/SHA256SUMS.txt
           if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
             gh release edit "$tag" --draft=false --latest=false

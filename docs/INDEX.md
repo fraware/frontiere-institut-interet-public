@@ -8,6 +8,7 @@ Chaque document figure dans une rubrique principale. Les versions antérieures d
 
 ## Recherche
 
+- [Après la rupture · Comparaisons et mesure de la dépréciation](../capacites/suivi/README.md)
 - [Que reste-t-il quand l’équipe change ? Cinquante trajectoires et quatre mécanismes](../capacites/panel/README.md)
 
 - [Qui peut reprendre la tâche ? Corpus longitudinal des capacités publiques](../capacites/README.md)
