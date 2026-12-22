@@ -1,6 +1,6 @@
 # Atlas de l’action publique
 
-[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-2/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-2)
+[Télécharger le fichier autonome](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-3/Frontiere_Atlas_interactif.html) · [Édition de décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-3)
 
 Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
 
@@ -39,9 +39,13 @@ Pour les 28 couples incomplets, une date inconnue peut remonter arbitrairement l
 
 [Comparer les semaines](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps) puis [changer les poids](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps&mode=poids). L’exploration porte sur les 1 536 actes, avec ou sans avis. [Analyse, critères de réfutation et réplication](TEMPS.md) · [294 lignes de résultats](ordres.csv) · [Première édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22)
 
+## 05 · Que prouve chaque document ?
+
+[Examiner les dossiers](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves) · [Simuler le retrait du rapport sur la DGA](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S011-E03&filtre=retrait) · [Guide de vérification](VERIFIER.md) · [Deuxième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-2)
+
 ## Reproduire et contrôler
 
-Depuis la racine du dépôt, avec Python 3.11 ou 3.12, la première commande reconstruit les cinq jeux de données dans un dossier séparé. Le test compare les données distribuées après décompression aux calculs sur les registres. La dernière commande assemble la version distribuée.
+Depuis la racine du dépôt, avec Python 3.11 ou 3.12, la première commande reconstruit les six jeux de données dans un dossier séparé. Le test compare les données distribuées après décompression aux calculs sur les registres. La dernière commande assemble la version distribuée.
 
 ```sh
 python -m scripts.atlas --sortie /tmp/frontiere-atlas

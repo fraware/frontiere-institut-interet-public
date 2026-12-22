@@ -101,8 +101,39 @@ test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
     await p.locator("#retraits button[aria-pressed=true]").count(),
     1,
   );
+  await p.click('nav [data-go="preuves"]');
+  await p.waitForSelector("#entry");
+  const ids = await p
+    .locator("#chart [data-key]")
+    .evaluateAll((nodes) => nodes.map((el) => el.dataset.key));
+  assert.equal(new Set(ids).size, 45);
+  for (const id of ids) {
+    await p.locator('#chart [data-key="' + id + '"]').dispatchEvent("click");
+    assert.equal(await p.inputValue("#entry"), id);
+    assert.ok((await p.innerText("#detail")).includes(id));
+    assert.match(
+      await p.locator("#detail a").first().getAttribute("href"),
+      /^https:/,
+    );
+  }
+  await p.selectOption("#filterProof", "fragile");
+  assert.match(await p.innerText("#legend"), /6 sur 45/);
+  await p.selectOption("#filterProof", "partage");
+  assert.match(await p.innerText("#legend"), /26 sur 45/);
+  await p.selectOption("#caseId", "S011");
+  await p.selectOption("#filterProof", "retrait");
+  assert.match(await p.innerText("#legend"), /4 sur 45/);
+  await p.reload();
+  await p.waitForSelector("#entry");
+  assert.equal(await p.inputValue("#filterProof"), "retrait");
+  assert.equal(await p.inputValue("#entry"), "S011-E01");
+  const [note] = await Promise.all([
+    p.waitForEvent("download"),
+    p.click("#review"),
+  ]);
+  assert.match(await readFile(await note.path(), "utf8"), /S011-E01/);
   await p.setViewportSize({ width: 390, height: 844 });
-  for (const v of ["carte", "achats", "liens", "delais", "temps"]) {
+  for (const v of ["carte", "achats", "liens", "delais", "temps", "preuves"]) {
     await p.evaluate((v) => (location.hash = "vue=" + v), v);
     await p.waitForSelector(
       {
@@ -111,6 +142,7 @@ test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
         liens: "#role",
         delais: "#org",
         temps: "#distance",
+        preuves: "#entry",
       }[v],
     );
     await p.waitForFunction(

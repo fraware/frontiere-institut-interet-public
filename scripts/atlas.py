@@ -1,4 +1,4 @@
-"""Construire les trois explorations, hors réseau, à partir des registres du dépôt."""
+"""Construire les explorations, hors réseau, à partir des registres du dépôt."""
 import argparse
 import base64
 from collections import Counter, defaultdict
@@ -11,6 +11,7 @@ import unicodedata
 
 from scripts.mesurer_visas import charger, ecart
 from scripts.ordre_publication import population
+from scripts.atlas_preuves import preuves
 
 ROOT = Path(__file__).resolve().parents[1]
 INST = ROOT / "institutionnel"
@@ -153,7 +154,7 @@ def delais():
 
 def generer(sortie):
     sortie.mkdir(parents=True, exist_ok=True)
-    for nom, calcul in [("carte", carte), ("liens", hierarchie), ("achats", contrats), ("delais", delais), ("temps", population)]:
+    for nom, calcul in [("carte", carte), ("liens", hierarchie), ("achats", contrats), ("delais", delais), ("temps", population), ("preuves", preuves)]:
         brut = json.dumps(calcul(), ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
         # Fixer l'octet du système hôte pour rendre la compression portable.
         compresse = bytearray(gzip.compress(brut, compresslevel=9, mtime=0))

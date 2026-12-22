@@ -559,7 +559,7 @@ jobs:
             test -z "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
             gh release create "$tag" "$fichier" SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
               --title "Atlas de l’action publique · $date" \
-              --notes "Téléchargez **$fichier** et ouvrez-le dans un navigateur récent. Les quatre explorations fonctionnent hors ligne. [Guide, données et limites](https://github.com/$GH_REPO/tree/$GITHUB_SHA/atlas)."
+              --notes "Téléchargez **$fichier** et ouvrez-le dans un navigateur récent. Les cinq explorations fonctionnent hors ligne. Une connexion permet de consulter les sources externes. [Guide, données et limites](https://github.com/$GH_REPO/tree/$GITHUB_SHA/atlas)."
           else
             jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' cible.json
           fi

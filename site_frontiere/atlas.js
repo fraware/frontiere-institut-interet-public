@@ -1706,9 +1706,335 @@
     $("tools").oninput = draw;
     draw();
   }
+  function evidenceView(rows) {
+    const labels = {
+      passage: "Passage",
+      mixte: "Accès mixte",
+      extrait: "Extrait indexé",
+    };
+    const names = {
+      S001: [
+        "France compétences · langage R",
+        "Une simulation utilisée par le service, avec sa date et son auteur, permettrait de distinguer appui extérieur et reprise interne.",
+      ],
+      S011: [
+        "DGA · concours",
+        "Un dossier de concours reliant besoin, affectation et premier travail utilisé permettrait de vérifier la durée annoncée.",
+      ],
+      S016: [
+        "IGN · intelligence artificielle",
+        "Un relevé par mission des recrutements et du temps consacré à l’IA permettrait de comparer les objectifs aux moyens réellement déployés.",
+      ],
+      S018: [
+        "Météo-France · prévision",
+        "Un journal de production indiquerait quand les prévisionnistes ont commencé à utiliser les sorties du modèle.",
+      ],
+      S024: [
+        "Saint-Brieuc · conseil scientifique",
+        "Une saisine accompagnée de la réponse et de la décision permettrait d’évaluer ce que les avis directs ont remplacé.",
+      ],
+      S038: [
+        "Mayotte · eau",
+        "Un livrable technique daté et repris par le service permettrait de passer de la prise de fonctions à une première contribution observée.",
+      ],
+      S042: [
+        "ASNR · expertise nucléaire",
+        "Une ventilation des entrées, sorties et affectations par spécialité permettrait de suivre la capacité disponible.",
+      ],
+      S049: [
+        "Outre-mer · climat",
+        "Une décision locale citant les projections permettrait de dater un usage par une collectivité.",
+      ],
+      S027: [
+        "PFAS · fertilisants",
+        "Comparer les versions de la circulaire avant et après la remise du rapport aiderait à identifier les recommandations reprises.",
+      ],
+      S050: [
+        "Météo-France · calcul intensif",
+        "Un essai sur une charge identique puis un relevé de production permettraient de vérifier le gain attendu et son usage.",
+      ],
+    };
+    header(
+      "Que prouve chaque document ?",
+      "05   /   Mobilisation des compétences · 10 dossiers",
+      "Choisissez une fiche. Retrouvez la pièce, le passage à examiner et ce qui manque pour dater un usage. Essayez ensuite de retirer une adresse citée par plusieurs fiches.",
+      "<p>Les 45 fiches reprennent les chronologies corrigées. Les formes indiquent le mode de lecture au 20 décembre 2026. Le relevé d’accès du 22 décembre porte sur les adresses historiques, hors nouveaux liens. Il indique si le document a pu être consulté, sans garantir sa disponibilité actuelle ni valider son contenu. Les huit contrôles complémentaires du 22 décembre sont signalés séparément. La relecture humaine indépendante reste à conduire.</p><p>Une adresse commune signale un document réutilisé. Plusieurs adresses peuvent reprendre le même témoignage. Le retrait simule la perte de la première adresse de la fiche, sans retirer les autres accès ni juger la validité du fait. Les dates peuvent désigner une prévision, un témoignage rétrospectif ou une publication.</p>" +
+        link(
+          "https://github.com/fraware/frontiere-interet-public/blob/00e68d59b600ca82522a8c497e01c3edcadab62e/docs/CHRONOLOGIES.md",
+          "Chronologies et rectifications",
+        ) +
+        " · " +
+        link(
+          git + "evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md",
+          "Protocole indépendant",
+        ),
+    );
+    const groups = series(rows, "dossier");
+    const initial = rows.find((x) => x.id === val("ev")) || rows[0];
+    const main = (x) => x.pieces[0].url;
+    const sourceGroups = series(
+      rows.map((x) => ({ ...x, url: main(x) })),
+      "url",
+    );
+    $("tools").innerHTML =
+      opt(
+        "caseId",
+        "Dossier",
+        [...groups.keys()].map((k) => [k, names[k][0]]),
+        initial.dossier,
+        true,
+      ) +
+      '<label>Fiche<select id="entry"></select></label>' +
+      opt(
+        "filterProof",
+        "Mettre en évidence",
+        [
+          ["tous", "Toutes les fiches"],
+          ["fragile", "Extraits et accès mixtes"],
+          ["lacune", "Aucun accès historique confirmé"],
+          ["partage", "Première adresse réutilisée"],
+          ["retrait", "Retirer l’adresse sélectionnée"],
+        ],
+        val("filtre", "tous"),
+        true,
+      );
+    function draw(x) {
+      const mode = $("filterProof").value;
+      state({ ev: x.id, filtre: mode });
+      $("caseId").value = x.dossier;
+      $("entry").innerHTML = groups
+        .get(x.dossier)
+        .map(
+          (a) =>
+            '<option value="' +
+            esc(a.id) +
+            '" ' +
+            (a.id === x.id ? "selected" : "") +
+            ">" +
+            esc(a.id + " · " + a.date) +
+            "</option>",
+        )
+        .join("");
+      const related = sourceGroups.get(main(x));
+      const hit = (a) =>
+        mode === "tous" ||
+        (mode === "lacune"
+          ? a.pieces.every((p) => p.acces === "acces_non_confirme")
+          : mode === "fragile"
+            ? a.mode !== "passage"
+            : mode === "partage"
+              ? sourceGroups.get(main(a)).length > 1
+              : main(a) === main(x));
+      const count = rows.filter(hit).length;
+      const title = $("filterProof").selectedOptions[0].text;
+      $("legend").textContent =
+        title + " · " + count + " sur " + rows.length + " fiches";
+      let body =
+        txt(12, 28, "Dossiers", 16, muted) +
+        txt(358, 28, "Fiches dans l’ordre du registre", 16, muted);
+      const mark = (kind, cx, cy, color) =>
+        kind === "passage"
+          ? circle(cx, cy, 12, color)
+          : kind === "mixte"
+            ? '<rect x="' +
+              (cx - 10) +
+              '" y="' +
+              (cy - 10) +
+              '" width="20" height="20" fill="' +
+              color +
+              '"/>'
+            : '<path d="M' +
+              cx +
+              " " +
+              (cy - 14) +
+              'l14 14 -14 14 -14 -14Z" fill="' +
+              color +
+              '"/>';
+      let i = 0;
+      for (const [k, items] of groups) {
+        const y = 61 + i++ * 44;
+        body +=
+          path("M12 " + (y + 22) + "H748", light) +
+          txt(
+            12,
+            y + 5,
+            names[k][0],
+            17,
+            k === x.dossier ? green : ink,
+            "start",
+            k === x.dossier ? 700 : 400,
+          );
+        items.forEach((a, j) => {
+          const cx = 373 + 49 * j;
+          const c = hit(a)
+            ? mode === "retrait"
+              ? rust
+              : a.mode === "passage"
+                ? green
+                : a.mode === "mixte"
+                  ? "#715491"
+                  : rust
+            : "#cfd8d3";
+          body +=
+            "<g " +
+            key(a.id, a.id + " · " + a.date + " · " + labels[a.mode]) +
+            ">" +
+            circle(cx, y, 21, "transparent") +
+            mark(a.mode, cx, y, c) +
+            (x === a
+              ? circle(
+                  cx,
+                  y,
+                  18,
+                  "none",
+                  'stroke="' + ink + '" stroke-width="2"',
+                )
+              : "") +
+            "</g>";
+        });
+      }
+      Object.keys(labels).forEach((m, j) => {
+        const cx = [26, 268, 488][j];
+        body +=
+          mark(m, cx, 522, [green, "#715491", rust][j]) +
+          txt(
+            cx + 23,
+            528,
+            labels[m] + " · " + rows.filter((a) => a.mode === m).length,
+            16,
+          );
+      });
+      body +=
+        txt(
+          12,
+          577,
+          x.id + "   /   " + x.date + "   ·   " + names[x.dossier][0],
+          18,
+          ink,
+          "start",
+          700,
+        ) +
+        txt(
+          12,
+          610,
+          "Première adresse commune à " +
+            related.length +
+            " fiche" +
+            (related.length > 1 ? "s" : "") +
+            "   ·   " +
+            new URL(main(x)).hostname,
+          16,
+          muted,
+        );
+      chart(
+        body,
+        635,
+        title + " · " + count + " sur 45 · " + x.id,
+        "Les positions indiquent le rang des fiches, sans échelle de temps. Les formes décrivent la lecture initiale. " +
+          (mode === "retrait"
+            ? "Les fiches en orange perdent leur première adresse. Les autres accès doivent être examinés séparément."
+            : "Le cercle extérieur indique la sélection."),
+      );
+      const c = x.controle;
+      const claim = x.id === "S018-E04" ? c.constat : x.fait;
+      $("detail").innerHTML =
+        '<div class="eyebrow">' +
+        esc(
+          x.id +
+            " · " +
+            labels[x.mode] +
+            (x.rectifie ? " · Rectification" : ""),
+        ) +
+        "</div><h2>" +
+        esc(names[x.dossier][0]) +
+        "</h2><p><strong>" +
+        esc(x.date) +
+        "</strong> · " +
+        esc(claim) +
+        "</p><h3>Vérifier la pièce</h3>" +
+        x.pieces
+          .map(
+            (p, j) =>
+              '<div class="callout">' +
+              link(p.url, p.localisation) +
+              "<br><small>22 déc. · " +
+              {
+                consultable: "Document consultable",
+                document_retrouve: "Document retrouvé par recherche",
+                acces_non_confirme: "Accès non confirmé",
+              }[p.acces] +
+              "</small>" +
+              (p.point_precis_etaye
+                ? "<p>" + esc(p.point_precis_etaye) + "</p>"
+                : "") +
+              (j === 0 && mode === "retrait"
+                ? "<small>Adresse retirée dans la simulation</small>"
+                : "") +
+              "</div>",
+          )
+          .join("") +
+        "<h3>Lecture du 20 décembre</h3><p>" +
+        esc(x.observation) +
+        '</p><p class="rust">' +
+        esc(x.limite) +
+        "</p>" +
+        (c
+          ? "<h3>Contrôle du 22 décembre</h3><p>" +
+            (claim === c.constat ? "" : esc(c.constat) + " ") +
+            (c.url ? link(c.url, c.repere) : esc(c.repere)) +
+            "</p>"
+          : "") +
+        "<h3>Quelle pièce changerait la conclusion ?</h3><p>" +
+        esc(names[x.dossier][1]) +
+        "</p><h3>Même première adresse · " +
+        related.length +
+        "</h3>" +
+        related
+          .map((a) =>
+            item(a.id, a.id + " · " + a.date, labels[a.mode], a.id === x.id),
+          )
+          .join("") +
+        '<p><small>Sélection raisonnée · Relecture humaine indépendante en attente.</small></p><button id="review">Préparer une objection ↓</button>';
+      $("review").onclick = () => {
+        const lines = [
+          "Frontière · Examen public · 22 décembre 2026",
+          x.id + " · " + x.date,
+          claim,
+          ...x.pieces.map((p) => p.localisation + "\n" + p.url),
+          c?.url || "",
+          x.limite,
+          "",
+          "Point contesté",
+          "",
+          "Pièce et localisation précise",
+          "",
+          "Proposition de correction",
+          "",
+          "Conséquence sur la conclusion",
+          "",
+          "Note locale · Aucune transmission automatique. Ce formulaire ne vaut pas relecture indépendante.",
+        ];
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }),
+        );
+        a.download = "Frontiere-" + x.id + ".txt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+    }
+    select = (id) => draw(rows.find((x) => x.id === id) || initial);
+    $("tools").oninput = (e) =>
+      e.target.id === "caseId"
+        ? draw(groups.get(e.target.value)[0])
+        : select($("entry").value);
+    draw(initial);
+  }
   async function go(id, fromHash = false) {
     const n = ++stamp;
-    view = ["carte", "liens", "achats", "delais", "temps"].includes(id)
+    view = ["carte", "liens", "achats", "delais", "temps", "preuves"].includes(
+      id,
+    )
       ? id
       : "carte";
     params = fromHash
@@ -1735,6 +2061,7 @@
       if (n !== stamp) return;
       if (view === "carte") mapView(data);
       else if (view === "delais") delayView(data);
+      else if (view === "preuves") evidenceView(data);
       else if (view === "temps") timeView(data);
       else graphView(data, view === "achats");
     } catch (err) {
@@ -1826,15 +2153,17 @@
       c.fillStyle = muted;
       c.font = "16px Arial";
       c.fillText(
-        view === "carte"
-          ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
-          : view === "delais"
-            ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
-            : view === "temps"
-              ? "DILA · 16 nov. – 13 déc. 2026 · Paires liées, comparaison exploratoire."
-              : view === "achats"
-                ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
-                : "DILA · Octobre 2026 · Rattachements administratifs directs.",
+        view === "preuves"
+          ? "Frontière · 20 déc. 2026 · Lecture documentaire, relecture indépendante en attente."
+          : view === "carte"
+            ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
+            : view === "delais"
+              ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
+              : view === "temps"
+                ? "DILA · 16 nov. – 13 déc. 2026 · Paires liées, comparaison exploratoire."
+                : view === "achats"
+                  ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
+                  : "DILA · Octobre 2026 · Rattachements administratifs directs.",
         40,
         h + 190,
         760,

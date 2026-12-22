@@ -6,6 +6,14 @@ Frontière est un projet de recherche de l’Institut pour l’intérêt public.
 
 [Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas interactif](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
+## Quand une compétence devient-elle utilisable ?
+
+En avril 2025, France compétences signale au Sénat la perte d’une compétence en analyse de données. Le rapport de juillet reprend cette audition. Les 89 jours écoulés entre les deux documents ajoutent-ils 89 jours de difficulté constatée ? Pour le savoir, il faut retrouver l’origine des deux affirmations.
+
+[Examiner le témoignage](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E02) · [Lire sa reprise](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S001-E03) · [Vérifier les 45 fiches](atlas/VERIFIER.md)
+
+Les dix dossiers ont été choisis pour étudier des problèmes de mesure. Chaque fiche indique la pièce, la limite de lecture et une observation qui pourrait changer la conclusion. La relecture humaine indépendante reste à conduire.
+
 ## Une hausse qui devient une baisse
 
 [![Quand chaque acte initial compte autant, le taux d’inversion baisse de 3,4 points au lieu de monter de 5,4 points sur les mêmes paires.](atlas/poids.png)](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=temps&mode=poids)
@@ -24,7 +32,7 @@ Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes d
 
 À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
 
-[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-2/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-3/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 

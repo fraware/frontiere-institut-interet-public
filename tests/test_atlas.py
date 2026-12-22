@@ -52,7 +52,7 @@ def test_autonome(tmp_path):
     atlas.autonome(fichier)
     page = fichier.read_text(encoding="utf-8")
     assert "<script src" not in page
-    assert page.count("window.atlasData.") == 5
+    assert page.count("window.atlasData.") == 6
 
 
 def test_ordres():
@@ -84,3 +84,27 @@ def test_ordres():
     assert replication(actes, calcul) == (True, True)
     assert replication([], list(mesures([]))) == (None, None)
     assert comparaison([]) == (0, (), ())
+
+
+def test_preuves():
+    from collections import Counter
+    from scripts.atlas_preuves import preuves
+    rows = lecture("preuves")
+    assert rows == preuves()
+    assert len({x["id"] for x in rows}) == len(rows) == 45
+    assert len({x["dossier"] for x in rows}) == 10
+    assert Counter(x["mode"] for x in rows) == {"passage": 39, "extrait": 4, "mixte": 2}
+    urls = Counter(x["pieces"][0]["url"] for x in rows)
+    assert len(urls) == 27 and sum(v for v in urls.values() if v > 1) == 26
+    assert len({p["url"] for x in rows for p in x["pieces"]}) == 35
+    assert {x["id"] for x in rows if x["rectifie"]} == {"S001-E02", "S016-E01"}
+    assert {x["id"] for x in rows if x["controle"] and x["mode"] == "extrait"} == {"S016-E01", "S018-E04", "S042-E08"}
+    guide = (atlas.ROOT / "docs/CHRONOLOGIES.md").read_text(encoding="utf-8")
+    for x in rows:
+        fiche = guide.split("### " + x["id"] + " · ")[1].split("### ")[0]
+        assert all(x[k] in fiche for k in ("date", "fait", "observation", "limite"))
+        assert all(p["url"] in fiche for p in x["pieces"])
+    assert sum(bool(a["controle"]) for a in rows) == 8
+    non_confirmes = [x for x in rows if all(p["acces"] == "acces_non_confirme" for p in x["pieces"])]
+    assert len(non_confirmes) == 7
+    assert [x["id"] for x in non_confirmes if not x["controle"]] == ["S038-E10"]
