@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Que reste-t-il quand l’équipe change ? · Frontière</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #123331;
+      --vert: #006956;
+      --roux: #993914;
+      --gris: #46635e;
+      --ligne: #ccd8d1;
+      --papier: #f9f8f2;
+    }
+    body {
+      margin: 0 auto;
+      padding: 0 4vw 50px;
+      max-width: 1540px;
+      color: var(--ink);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    .titre,
+    .ligne {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid;
+    }
+    a {
+      color: var(--vert);
+      text-underline-offset: 3px;
+    }
+    header b,
+    small,
+    label {
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--vert);
+    }
+    header b {
+      font-size: 17px;
+    }
+    nav {
+      font-size: 13px;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(35px, 4.35vw, 73px) / 1.07 Georgia,
+        serif;
+      letter-spacing: -0.043em;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: clamp(28px, 2.4vw, 40px);
+    }
+    .titre {
+      align-items: end;
+      margin: 30px 0 23px;
+    }
+    p {
+      margin: 7px 0;
+    }
+    .titre p {
+      max-width: 400px;
+      color: var(--gris);
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid var(--ligne);
+      border-radius: 4px;
+      padding: 9px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    summary:hover {
+      background: #edf4ed;
+    }
+    :focus-visible {
+      outline: 3px solid #bb632d;
+      outline-offset: 1px;
+    }
+    #seuils,
+    form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    #seuils button {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--papier);
+      border: 0;
+    }
+    #seuils button[aria-pressed="true"] {
+      color: white;
+      background: var(--vert);
+    }
+    #seuils strong {
+      font: 36px Georgia;
+      display: block;
+      margin: 0 0 4px;
+    }
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(25, 1fr);
+      gap: 3px;
+      margin-top: 12px;
+    }
+    .grille i {
+      height: 6px;
+      background: currentColor;
+      opacity: 0.16;
+    }
+    .grille .actif {
+      opacity: 0.94;
+    }
+    form {
+      margin: 20px 0 12px;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      align-items: end;
+    }
+    select,
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      font: 14px/1.5 system-ui;
+    }
+    #raz,
+    #copie {
+      font-size: 14px;
+    }
+    .ligne {
+      font-size: 13px;
+      color: var(--gris);
+      border-top: 1px solid var(--ligne);
+      padding: 10px 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    #liste {
+      max-height: 76vh;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .rang {
+      width: 100%;
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) repeat(4, 10%);
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #e6ebe7;
+      border-radius: 0;
+      padding: 9px 5px;
+    }
+    .rang[aria-pressed="true"] {
+      background: #e0eee8;
+      box-shadow: inset 4px 0 var(--vert);
+    }
+    .rang span {
+      padding-left: 9px;
+      overflow-wrap: anywhere;
+    }
+    .rang b {
+      font-size: 14px;
+      display: block;
+    }
+    .rang em {
+      font: 12px system-ui;
+      color: var(--gris);
+      display: block;
+    }
+    .rang i {
+      font-style: normal;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1;
+      color: #91aaa2;
+    }
+    .rang .marque {
+      color: var(--vert);
+    }
+    .entete {
+      background: white;
+      position: sticky;
+      top: 0;
+      font-size: 12px;
+      color: var(--gris);
+      border-bottom: 1px solid;
+      z-index: 1;
+    }
+    .entete i {
+      font-size: 11px;
+      color: inherit;
+    }
+    .lecture {
+      color: #465f57;
+      padding-left: 10px;
+      border-left: 2px solid #9db9ad;
+    }
+    article {
+      background: var(--papier);
+      padding: 20px 24px;
+      border-top: 3px solid var(--vert);
+      overflow-wrap: anywhere;
+    }
+    article .ligne {
+      padding: 0;
+      border: 0;
+    }
+    #fiche {
+      font-size: 14px;
+    }
+    #fiche section {
+      padding: 13px 0;
+      border-top: 1px solid var(--ligne);
+    }
+    #fiche section:first-of-type {
+      margin-top: 17px;
+    }
+    #fiche section div {
+      font-size: 12px;
+      color: var(--gris);
+    }
+    #fiche section b {
+      font-variant-numeric: tabular-nums;
+    }
+    #fiche section a {
+      display: block;
+      margin-top: 5px;
+    }
+    #fiche aside {
+      padding: 12px 0;
+      color: var(--roux);
+      border-top: 1px solid var(--ligne);
+    }
+    #fiche footer {
+      background: #e3eee6;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    summary {
+      padding: 10px 0;
+      color: var(--vert);
+    }
+    details {
+      font-size: 14px;
+      color: var(--gris);
+    }
+    #info {
+      font-size: 12px;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #liste {
+        max-height: 40vh;
+      }
+      #seuils,
+      form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .titre p {
+        max-width: none;
+      }
+      .rang {
+        grid-template-columns: minmax(0, 1fr) repeat(4, 11%);
+      }
+      .entete i {
+        font-size: 10px;
+      }
+      article {
+        padding: 16px;
+      }
+      .titre {
+        margin: 20px 0 12px;
+      }
+      #seuils button {
+        padding: 10px;
+        font-size: 12px;
+      }
+      #seuils strong {
+        font-size: 26px;
+      }
+      .grille {
+        gap: 2px;
+      }
+      .grille i {
+        height: 4px;
+      }
+      select,
+      input {
+        font-size: 16px;
+      }
+      nav {
+        gap: 8px;
+      }
+    }
+    @media print {
+      body {
+        padding: 0;
+      }
+      form,
+      nav,
+      button,
+      #liste,
+      .ligne,
+      #seuils {
+        display: none;
+      }
+      main {
+        display: block;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <header>
+    <b>Frontière</b>
+    <nav>
+      <a
+        href="https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites"
+        >Neuf cas initiaux</a
+      ><a
+        href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/panel"
+        >Étude et données ↗</a
+      >
+    </nav>
+  </header>
+  <div class="titre">
+    <div>
+      <small>Capacités publiques · 2000 – 2026</small>
+      <h1>Que reste-t-il quand<br />l’équipe change ?</h1>
+    </div>
+    <p>
+      50 trajectoires, 145 observations et 70 pièces. Resserrez les critères de
+      preuve, puis ouvrez un dossier. Les seuils mesurent la couverture des
+      sources. L’autonomie reste à éprouver.
+    </p>
+  </div>
+  <div id="seuils" aria-label="Seuil de preuve"></div>
+  <details>
+    <summary>Comment lire les quatre seuils et les indices ?</summary>
+    <p>
+      Chaque carré représente une trajectoire dans un décompte sur 50. Le
+      premier seuil accepte deux périodes disjointes, y compris les dates des
+      documents et les jalons de projet. Le deuxième exige deux faits datés. Les
+      suivants exigent, pour la même paire, deux pièces principales puis deux
+      producteurs différents. Deux producteurs peuvent relayer le même récit.
+    </p>
+    <p>
+      Un point vert signale un indice explicite, favorable ou défavorable. Un
+      tiret indique une absence de codage. Les colonnes décrivent la
+      transmission, la documentation, les infrastructures et les personnes clés.
+      Une passation prévue peut rester sans suite. Les catégories se recoupent.
+    </p>
+    <p>
+      La sélection raisonnée comprend aussi des projets abandonnés avant mise en
+      service. Les neuf tâches initiales conservent leur protocole distinct. Les
+      autres épreuves sont des propositions.
+    </p>
+  </details>
+  <form id="filtres">
+    <label>Épisode<select id="episode"></select></label>
+    <label>Indice à examiner<select id="indice"></select></label>
+    <label
+      >Chercher<input type="search" placeholder="Sarthe, régie, P44…" id="q"
+    /></label>
+    <button id="raz" type="button">Tout rétablir</button>
+  </form>
+  <div class="ligne">
+    <b id="nombre" role="status"></b
+    ><span>● Indice cité &nbsp; · &nbsp; – Non renseigné</span>
+  </div>
+  <main>
+    <div id="liste" tabindex="0" aria-label="Liste des trajectoires">
+      <div class="rang entete">
+        <span>Opération suivie</span><i title="Transmission">Relève</i
+        ><i title="Documentation">Doc.</i><i title="Infrastructure">Outils</i
+        ><i title="Personnes clés">Pers.</i>
+      </div>
+      <div id="lignes"></div>
+    </div>
+    <article id="dossier">
+      <div class="ligne">
+        <small id="nom"></small><button id="copie">Copier le lien</button>
+      </div>
+      <div id="info" role="status"></div>
+      <div id="fiche" aria-live="polite"></div>
+    </article>
+  </main>
+  <script type="application/json" id="corpus">
+    {"episodes":{"arret":"Arrêt","echec":"Échec ou incident","perte":"Perte de savoir","retour":"Reprise en régie","transfert":"Transfert ou substitution"},"indices":{"documentation":"Documentation","infrastructure":"Infrastructure","personne":"Personnes clés","transmission":"Transmission"},"natures":{"alerte":"Risque signalé","intention":"Intention","obstacle":"Obstacle rapporté","pratique":"Pratique rapportée"},"niveaux":{"faits":["AVI","BOR","CAL","CAS","COM","DEV","EPR","ESP","FAC","FON","GRE","INE","LEX","LOU","LYO","MAN","MAS","MPE","MUS","NIC","ONP","PAS","PAY","PEP","PLA","PNJ","SCR","SIU","SOC","SRH","TEL","TRA","URV","VAP"],"pieces":["ESP","FAC","FON","INE","LOU","MAN","ONP","PAY","PLA","PNJ","SCR","TEL","TRA"],"producteurs":["FAC","INE","LOU","MAN","ONP","PNJ","SCR","TRA"],"toutes":["API","ARO","AVI","AVR","BAN","BOR","CAL","CAS","CLA","COB","COM","DEV","DIT","DOS","EPR","ESP","FAC","FCR","FON","GRE","INE","LEX","LOU","LYO","MAN","MAS","MPE","MUS","NIC","OCS","ONP","PAC","PAS","PAY","PEP","PLA","PNJ","PRO","RAD","REN","SAR","SCR","SIU","SOC","SRH","TEL","TRA","URB","URV","VAP"]},"sources":{"P01":{"date_repere":"2014","id":"P01","producteur":"CRC Île-de-France","titre":"Eau de Paris, exercices 2009 et suivants","type":"controle","url":"https://www.ccomptes.fr/sites/default/files/EzPublish/Rapport-d-observations-d--finitives-et-sa-r--ponse_7.pdf"},"P02":{"date_repere":"","id":"P02","producteur":"Eau de Paris","titre":"L’eau à Paris, retour vers le public","type":"operateur","url":"https://www.eaudeparis.fr/sites/default/files/2022-05/LivreRemunicipalisation.pdf"},"P03":{"date_repere":"2013-12","id":"P03","producteur":"Inspection générale de Paris","titre":"Audit du train de vie d’Eau de Paris","type":"controle","url":"https://cdn.paris.fr/paris/2022/06/15/7f18483d9217a3cfb67d99be0658fd92.pdf"},"P04":{"date_repere":"2017","id":"P04","producteur":"CRC Île-de-France","titre":"Eau de Paris, exercices 2010 et suivants","type":"controle","url":"https://www.ccomptes.fr/sites/default/files/2017-09/IDR2017-41.pdf"},"P05":{"date_repere":"2021-11-12","id":"P05","producteur":"DINUM","titre":"Avis conforme sur Foncier innovant","type":"controle","url":"https://archive.numerique.gouv.fr/uploads/Foncier_innovant_art.3.PDF"},"P06":{"date_repere":"2022","id":"P06","producteur":"DGFiP","titre":"Dossier Foncier innovant","type":"operateur","url":"https://www.impots.gouv.fr/sites/default/files/media/2_actu/home/2022/dp_foncier_innovant.pdf"},"P07":{"date_repere":"","id":"P07","producteur":"DGFiP","titre":"Rapport d’activité 2023","type":"operateur","url":"https://www.economie.gouv.fr/files/files/directions_services/dgfip/Rapport/2023/ra_2023.pdf?v=1749632495"},"P08":{"date_repere":"2024-10","id":"P08","producteur":"Cour des comptes","titre":"L’intelligence artificielle dans les politiques publiques, exemple du MEF","type":"controle","url":"https://www.ccomptes.fr/sites/default/files/2024-10/20241022-S2024-1165-L-intelligence-artificielle-dans-les-poltiques-publiques-exemple-du-MEF.pdf"},"P09":{"date_repere":"2026-12-09","id":"P09","producteur":"Insee","titre":"Insee Analyses 129, mesures sociofiscales de 2025","type":"operateur","url":"https://www.insee.fr/fr/statistiques/9186060"},"P10":{"date_repere":"2025-02-14","id":"P10","producteur":"DREES","titre":"Diffusion du millésime Ines 2023","type":"operateur","url":"https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/250214_simuler-la-legislation-socio-fiscale-modele-ines"},"P11":{"date_repere":"2024-09","id":"P11","producteur":"IGN","titre":"Grâce à l’IA, l’IGN vigie du territoire","type":"operateur","url":"https://www.ign.fr/files/default/2024-09/Info-presse-IA-IGN.pdf"},"P12":{"date_repere":"2026-07-09","id":"P12","producteur":"IGN","titre":"Premières données du troisième millésime OCS GE, mise à jour","type":"operateur","url":"https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2026-07-ocsge/"},"P13":{"date_repere":"","id":"P13","producteur":"IGN","titre":"OCS GE, référentiel français de l’occupation du sol","type":"operateur","url":"https://www.ign.fr/institut/occupation-du-sol-francais"},"P14":{"date_repere":"","id":"P14","producteur":"Météo-France","titre":"Rapport d’activité 2024","type":"operateur","url":"https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/rapport-annuel-2024-meteo-france_0.pdf"},"P15":{"date_repere":"2024-09-24","id":"P15","producteur":"CNRM","titre":"Vers un modèle de prévision régional basé sur l’intelligence artificielle ?","type":"operateur","url":"https://cnrm.sedoo.fr/la-new-du-moment/"},"P16":{"date_repere":"2026-07-29","id":"P16","producteur":"Météo-France","titre":"Intelligence artificielle et météo, mise à jour","type":"operateur","url":"https://meteofrance.com/actualites/intelligence-artificielle-et-meteo-ou-en-est-on"},"P17":{"date_repere":"","id":"P17","producteur":"Météo-France","titre":"Le cyclone Chido a frappé Mayotte le 14 décembre 2024","type":"calendrier","url":"https://meteofrance.com/actualites/le-cyclone-chido-a-frappe-mayotte-le-14-decembre-2024"},"P18":{"date_repere":"","id":"P18","producteur":"Météo-France Mayotte","titre":"La tempête tropicale Dikeledi à Mayotte","type":"calendrier","url":"https://meteofrance.yt/fr/actualites/la-tempete-tropicale-dikeledi-mayotte"},"P19":{"date_repere":"2025-04-03","id":"P19","producteur":"Sénat","titre":"Audition de France compétences, intervention de Stéphane Lardy","type":"audition","url":"https://www.senat.fr/rap/r24-807-2/r24-807-2_mono.html"},"P20":{"date_repere":"2025-07-01","id":"P20","producteur":"Sénat","titre":"Agencification, rapport 807, tome I","type":"reprise","url":"https://www.senat.fr/rap/r24-807-1/r24-807-121.html"},"P21":{"id":"P21","producteur":"beta.gouv.fr","titre":"Urbaclic","url":"https://beta.gouv.fr/startups/urbaclic.html"},"P22":{"id":"P22","producteur":"beta.gouv.fr","titre":"Fiches de banc","url":"https://beta.gouv.fr/startups/fiches-de-banc.html"},"P23":{"id":"P23","producteur":"beta.gouv.fr","titre":"Plante & Moi","url":"https://www.beta.gouv.fr/startups/plante-et-moi.html"},"P24":{"id":"P24","producteur":"beta.gouv.fr","titre":"Sirius","url":"https://www.beta.gouv.fr/startups/sirius.html"},"P25":{"id":"P25","producteur":"beta.gouv.fr","titre":"Peps","url":"https://beta.gouv.fr/startups/peps.html"},"P26":{"id":"P26","producteur":"beta.gouv.fr","titre":"Devoirs Faits la Communauté","url":"https://www.beta.gouv.fr/startups/devoirs-faits-communaute.html"},"P27":{"id":"P27","producteur":"beta.gouv.fr","titre":"Classe à 12","url":"https://www.beta.gouv.fr/startups/classe-a-12.html"},"P28":{"id":"P28","producteur":"beta.gouv.fr","titre":"La Bonne Rénov'","url":"https://beta.gouv.fr/startups/la.bonne.renov.html"},"P29":{"id":"P29","producteur":"beta.gouv.fr","titre":"VApp","url":"https://www.beta.gouv.fr/startups/vapp.html"},"P30":{"id":"P30","producteur":"beta.gouv.fr","titre":"Avril","url":"https://www.beta.gouv.fr/startups/avril.html"},"P31":{"id":"P31","producteur":"beta.gouv.fr","titre":"LexImpact","url":"https://www.beta.gouv.fr/startups/leximpact.html"},"P32":{"id":"P32","producteur":"beta.gouv.fr","titre":"MANO","url":"https://www.beta.gouv.fr/startups/mano.html"},"P33":{"id":"P33","producteur":"beta.gouv.fr","titre":"Pacoupa","url":"https://www.beta.gouv.fr/startups/pacoupa.html"},"P34":{"id":"P34","producteur":"beta.gouv.fr","titre":"Cobot","url":"https://www.beta.gouv.fr/startups/cobot.html"},"P35":{"id":"P35","producteur":"beta.gouv.fr","titre":"CoMobi","url":"https://beta.gouv.fr/startups/comobi.html"},"P36":{"id":"P36","producteur":"beta.gouv.fr","titre":"API Apprentissage","url":"https://beta.gouv.fr/startups/api.apprentissage.html"},"P37":{"id":"P37","producteur":"beta.gouv.fr","titre":"DossierSCO","url":"https://beta.gouv.fr/startups/dossiersco.html"},"P38":{"id":"P38","producteur":"beta.gouv.fr","titre":"Promotion de Profil accélérée","url":"https://www.beta.gouv.fr/startups/promotion-de-profil-acceleree.html"},"P39":{"id":"P39","producteur":"beta.gouv.fr","titre":"transport.data.gouv.fr","url":"https://beta.gouv.fr/startups/transport.html"},"P40":{"id":"P40","producteur":"beta.gouv.fr","titre":"Recommandations-collaboratives","url":"https://www.beta.gouv.fr/startups/recommandations-collaboratives.html"},"P41":{"id":"P41","producteur":"Assemblée nationale","titre":"À propos | LexImpact - Assemblée nationale","url":"https://leximpact.an.fr/a-propos"},"P42":{"id":"P42","producteur":"SESAN","titre":"Mano - Sesan - Service numérique de santé","url":"https://www.sesan.fr/services/mano"},"P43":{"id":"P43","producteur":"Cerema","titre":"Recyclage foncier : UrbanVitaliz accompagne les collectivités vers les acteurs et outils adaptés à leur projet | Cerema","url":"https://www.cerema.fr/fr/actualites/recyclage-foncier-urbanvitaliz-accompagne-collectivites"},"P44":{"id":"P44","producteur":"Régie des eaux de Montpellier","titre":"Les 10 ans de la Régie des eaux","url":"https://regiedeseaux.montpellier3m.fr/medias/pdf/Fichiers-Regie-des-Eaux-Montpellier.pdf"},"P45":{"id":"P45","producteur":"Montpellier Méditerranée Métropole","titre":"Eau potable | Montpellier, Métropole et Ville","url":"https://www.montpellier.fr/actions/competences/cycles-de-leau/eau-potable"},"P46":{"id":"P46","producteur":"Métropole Nice Côte d’Azur","titre":"Régie Eau d'Azur - Métropole Nice Côte d'Azur","url":"https://www.nicecotedazur.org/services/eau/regie-eau-dazur/"},"P47":{"id":"P47","producteur":"CRC Auvergne-Rhône-Alpes","titre":"Régie des eaux de Grenoble","url":"https://www.ccomptes.fr/fr/publications/regie-des-eaux-de-grenoble-isere-1"},"P48":{"id":"P48","producteur":"Régie de L’Eau Bordeaux Métropole","titre":"Notre organisation ⋅ Régie de L'Eau Bordeaux Métropole","url":"https://leaubordeauxmetropole.fr/la-regie/qui-sommes-nous/notre-organisation-0"},"P49":{"id":"P49","producteur":"Bordeaux Métropole","titre":"Gestion de l'eau et de l'assainissement | Bordeaux Métropole","url":"https://www.bordeaux-metropole.fr/metropole/linstitution-territoire/que-fait-bordeaux-metropole/missions-competences/gestion-leau"},"P50":{"id":"P50","producteur":"Eau du Grand Lyon","titre":"L’histoire de l’eau à Lyon - Eau du Grand Lyon","url":"https://www.eaudugrandlyon.com/mon-service-public/histoire-eau-lyon/"},"P51":{"id":"P51","producteur":"Cour des comptes","titre":"La conduite des grands projets numériques de l’État","url":"https://www.ccomptes.fr/fr/documents/53354"},"P52":{"id":"P52","producteur":"Cour des comptes","titre":"Le programme Scribe | Cour des comptes","url":"https://www.ccomptes.fr/fr/publications/le-programme-scribe"},"P53":{"id":"P53","producteur":"Sénat","titre":"Projet de loi de finances pour 2017, rapport budgétaire · précédent de l’ONP","url":"https://www.senat.fr/rap/l16-140-316/l16-140-3161.pdf"},"P54":{"id":"P54","producteur":"Ministère des Armées","titre":"Actu Défense du 11 février 2021","url":"https://archives.defense.gouv.fr/content/download/606360/10187252/Synth%C3%A8se%20de%20l%27actualit%C3%A9%20hebdomadaire%20du%20minist%C3%A8re%20des%20Arm%C3%A9es%20du%2011-fevrier-2021.pdf"},"P55":{"id":"P55","producteur":"CRC Pays de la Loire","titre":"Département de la Sarthe, volet organique","url":"https://www.ccomptes.fr/fr/documents/70367"},"P56":{"id":"P56","producteur":"CRC Pays de la Loire","titre":"Département de la Sarthe | Cour des comptes","url":"https://www.ccomptes.fr/fr/publications/departement-de-la-sarthe"},"P57":{"id":"P57","producteur":"Cour des comptes","titre":"La filière EPR","url":"https://www.ccomptes.fr/system/files/2020-08/20200709-rapport-filiere-EPR.pdf"},"P58":{"id":"P58","producteur":"Sénat","titre":"Météo-France, rapport 840","url":"https://www.senat.fr/rap/r20-840/r20-840_mono.html"},"P59":{"id":"P59","producteur":"Météo-France","titre":"Météo-France renouvelle ses supercalculateurs pour continuer à améliorer la fiabilité des prévisions | Météo-France","url":"https://meteofrance.fr/actualite/presse/meteo-france-renouvelle-ses-supercalculateurs"},"P60":{"id":"P60","producteur":"DITP","titre":"L'organisation de la DITP évolue | DITP","url":"https://www.modernisation.gouv.fr/actualites/lorganisation-de-la-ditp-evolue"},"P61":{"id":"P61","producteur":"DITP","titre":"L’État renforce ses compétences en créant son agence de conseil interne | DITP","url":"https://www.modernisation.gouv.fr/presse/letat-renforce-ses-competences-en-creant-son-agence-de-conseil-interne"},"P62":{"id":"P62","producteur":"GART","titre":"Passation de transport.data.gouv.fr","url":"https://www.gart.org/evenement/transport-data-gouv-fr-celebre-sa-passation-a-la-fabrique-numerique-du-ministere-de-la-transition-ecologique/"},"P63":{"id":"P63","producteur":"Gouvernement de la Nouvelle-Calédonie","titre":"Lancement des travaux pour le radar de Nouméa","url":"https://gouv.nc/actualites/22-04-2026/lancement-des-travaux-pour-la-construction-du-radar-meteorologique-de-noumea"},"P64":{"id":"P64","producteur":"Gouvernement de la Nouvelle-Calédonie","titre":"Renouvellement des radars météo","url":"https://gouv.nc/sites/default/files/atoms/files/2022.11.28_ip_renouvellement_des_radars_meteo.pdf"},"P65":{"id":"P65","producteur":"beta.gouv.fr","titre":"Ça pousse à Amiens grâce à Plante & Moi","url":"https://blog.beta.gouv.fr/dinsic/2018/08/04/amiens-plante-et-moi/"},"P66":{"id":"P66","producteur":"Éduscol · Primàbord","titre":"Classe à 12, le site des classes dédoublées","url":"https://primabord.eduscol.education.fr/classe-a-12-le-site-des-classes-dedoublees"},"P67":{"id":"P67","producteur":"Équipe DossierSCO","titre":"Essai de retour vers SIECLE, version du 21 août 2019","url":"https://github.com/betagouv/dossiersco/blob/49f0b7f7c55a30e9e110a970b1f239253b8a9ac5/doc/import_prive/tests_de_retour_siecle.md"},"P68":{"id":"P68","producteur":"Ministère de l’Intérieur","titre":"Réponse à la question écrite 5172, 27 mai 2025","url":"https://questions.assemblee-nationale.fr/q17/17-5172QE.htm"},"P69":{"id":"P69","producteur":"Ministère de l’Intérieur","titre":"Réponse à la question écrite 5168, 4 novembre 2025","url":"https://questions.assemblee-nationale.fr/q17/17-5168QE.htm"},"P70":{"id":"P70","producteur":"Sénat","titre":"Frais de justice, rapport 3, 2025-2026","url":"https://www.senat.fr/rap/r25-003/r25-003_mono.html"}},"taches":{"API":{"epreuve":"Tester si une équipe réceptrice peut corriger une donnée et documenter la modification sans les auteurs.","id":"API","initial":false,"limite":"Le statut arrêté concerne le projet autonome. L’accessibilité de l’interface est déclarée.","nom":"Fournir les données de l’apprentissage","observations":[{"complement":"","date":"2023-09","debut":"2023-09-01","episodes":[],"fait":"Début du chantier. L’organisation d’une documentation technique et métier fait partie des points à résoudre.","fin":"2023-09-30","horloge":"jalon","id":"API01","indices":["documentation"],"lecture":"Deux niveaux de documentation sont envisagés. Aucun test de lecture autonome n’est rapporté ici.","nature":"intention","repere":"Phase 1 et En quelques dates","source":"P36"},{"complement":"","date":"2024-03","debut":"2024-03-01","episodes":["transfert"],"fait":"Le produit rejoint les activités de La bonne alternance et du Tableau de bord de l’apprentissage.","fin":"2024-03-31","horloge":"fait","id":"API02","indices":[],"repere":"Présentation, fin du pilotage autonome","source":"P36"},{"complement":"","date":"2024-04-01","debut":"2024-04-01","episodes":["arret"],"fait":"Le registre clôt la trajectoire autonome tout en signalant que le produit reste accessible.","fin":"2024-04-01","horloge":"jalon","id":"API03","indices":[],"repere":"En quelques dates","source":"P36"}],"unite":"API Apprentissage"},"ARO":{"appui":"Concepteurs du démonstrateur","critere":"Seuils de qualité et de délai convenus avant essai, anomalie détectée avant diffusion","epreuve":"Faire tourner une version figée sur une période inédite et diagnostiquer une sortie aberrante","id":"ARO","initial":true,"limite":"Le développement et les essais ne valent pas intégration aux prévisions opérationnelles.","nom":"Prévoir à fine échelle","observations":[{"complement":"P15","date":"2024","debut":"2024-01-01","episodes":[],"fait":"Le CNRM et le Lab IA développent un démonstrateur à partir de données Arome. Le cas météorologique rejoué ne date pas une utilisation en service.","fin":"2024-12-31","horloge":"fait","id":"ARO01","indices":[],"repere":"Rapport 2024, p. 37, modèle régional. P15 essai sur une situation de 2023","source":"P14","tache":"ARO","trace":"essai"},{"complement":"","date":"2026-07-29","debut":"2026-07-29","episodes":[],"fait":"La page mise à jour en 2026 revient sur le démonstrateur de 2024 à 2,5 km. Elle ne fournit pas un deuxième essai daté.","fin":"2026-07-29","horloge":"document","id":"ARO02","indices":[],"repere":"Paragraphe En 2024 sur la prévision à fine échelle","source":"P16","tache":"ARO","trace":"reprise"}],"perimetre":"Produire une prévision régionale exploitable avec Arome IA","unite":"Météo-France · CNRM"},"AVI":{"epreuve":"Vérifier sur données historiques la conformité d’une production reprise par une autre équipe habilitée.","id":"AVI","initial":false,"limite":"La conformité réglementaire ne mesure pas la capacité à remplacer un agent.","nom":"Assurer les prestations météorologiques aéronautiques","observations":[{"complement":"","date":"2006","debut":"2006-01-01","episodes":[],"fait":"Première certification de l’établissement pour cette activité.","fin":"2006-12-31","horloge":"fait","id":"AVI01","indices":[],"repere":"Prestataire de navigation aérienne, ciel unique européen","source":"P58"},{"complement":"","date":"2016","debut":"2016-01-01","episodes":[],"fait":"Renouvellement de la certification.","fin":"2016-12-31","horloge":"fait","id":"AVI02","indices":[],"repere":"Même passage, renouvellement","source":"P58"},{"complement":"","date":"2020-09-25","debut":"2020-09-25","episodes":[],"fait":"L’autorité atteste la conformité aux nouvelles exigences.","fin":"2020-09-25","horloge":"fait","id":"AVI03","indices":[],"repere":"Ciel unique, attestation de la DSAC","source":"P58"}],"unite":"Météo-France · Aviation"},"AVR":{"epreuve":"Comparer des parcours complets avant et après intégration à France VAE.","id":"AVR","initial":false,"limite":"La fermeture de la fiche d’origine ne permet pas de dater la fin de la fonction.","nom":"Orienter vers la validation des acquis","observations":[{"complement":"","date":"2017-05-01","debut":"2017-05-01","episodes":[],"fait":"Début de construction.","fin":"2017-05-01","horloge":"jalon","id":"AVR01","indices":[],"repere":"En quelques dates","source":"P30"},{"complement":"","date":"2022-11-29","debut":"2022-11-29","episodes":["transfert"],"fait":"Transfert enregistré. La notice rattache le produit à la trajectoire de France VAE.","fin":"2022-11-29","horloge":"jalon","id":"AVR02","indices":[],"repere":"En quelques dates","source":"P30"},{"complement":"","date":"2023-01-01","debut":"2023-01-01","episodes":["arret"],"fait":"Le statut devient arrêté malgré la continuité fonctionnelle revendiquée ailleurs dans la notice.","fin":"2023-01-01","horloge":"jalon","id":"AVR03","indices":[],"repere":"En quelques dates et présentation","source":"P30"}],"unite":"Avril · France VAE"},"BAN":{"epreuve":"Vérifier sur une nouvelle séance si une équipe peut produire des fiches ordonnées à partir du dépôt publié.","id":"BAN","initial":false,"limite":"La rubrique de suivi indique janvier 2016, le récit septembre 2016. Le mois de fin reste litigieux.","nom":"Préparer les réponses aux amendements","observations":[{"complement":"","date":"2015-01-12","debut":"2015-01-12","episodes":[],"fait":"Début inscrit de la construction.","fin":"2015-01-12","horloge":"jalon","id":"BAN01","indices":[],"repere":"En quelques dates","source":"P22"},{"complement":"","date":"2016","debut":"2016-01-01","episodes":["arret","echec"],"fait":"Fin du projet après des essais sans adoption durable. Le code reste ouvert, sans preuve de reprise.","fin":"2016-12-31","horloge":"fait","id":"BAN02","indices":[],"repere":"Abandon et En quelques dates","source":"P22"}],"unite":"Fiches de banc"},"BOR":{"epreuve":"Suivre un dossier d’abonné avant et après élargissement et documenter les interventions extérieures.","id":"BOR","initial":false,"limite":"Le périmètre de la régie change en 2026. La continuité de la distribution ne prouve pas l’intégration de toutes les fonctions.","nom":"Assurer la distribution d’eau potable","observations":[{"complement":"","date":"2020","debut":"2020-01-01","episodes":[],"fait":"Création de la régie par délibération métropolitaine.","fin":"2020-12-31","horloge":"fait","id":"BOR01","indices":[],"repere":"Notre organisation, introduction","source":"P48"},{"complement":"","date":"2023-01","debut":"2023-01-01","episodes":[],"fait":"La régie assure notamment la production et la distribution d’eau potable.","fin":"2023-01-31","horloge":"fait","id":"BOR02","indices":[],"repere":"La Régie, période de janvier 2023 à décembre 2025","source":"P48"},{"complement":"P49","date":"2026-01-01","debut":"2026-01-01","episodes":[],"fait":"L’opérateur regroupe le petit cycle de l’eau. La métropole mentionne la reprise d’équipements.","fin":"2026-01-01","horloge":"fait","id":"BOR03","indices":["infrastructure"],"lecture":"La récupération des équipements est décrite, le transfert des savoirs de maintenance reste à établir.","nature":"pratique","repere":"P48 élargissement et P49 missions et patrimoine","source":"P48"}],"unite":"Bordeaux · Régie de l’eau"},"CAL":{"epreuve":"Sur un calcul public de référence, tester la reproductibilité par des agents absents de la migration initiale.","id":"CAL","initial":false,"limite":"La puissance installée ne mesure pas la capacité à changer de fournisseur.","nom":"Renouveler les moyens de calcul","observations":[{"complement":"","date":"2019","debut":"2019-01-01","episodes":[],"fait":"Début d’un financement dédié selon le rapport du Sénat.","fin":"2019-12-31","horloge":"fait","id":"CAL01","indices":[],"repere":"Dotation dédiée aux supercalculateurs","source":"P58"},{"complement":"","date":"2021-02","debut":"2021-02-01","episodes":[],"fait":"L’établissement achève le renouvellement des deux supercalculateurs.","fin":"2021-02-28","horloge":"fait","id":"CAL02","indices":["infrastructure"],"lecture":"Le renouvellement du matériel a abouti.","nature":"pratique","repere":"Calcul 2020, renouvellement","source":"P58"},{"complement":"","date":"2025-01-21","debut":"2025-01-21","episodes":[],"fait":"L’opérateur annonce une nouvelle procédure de renouvellement. Ce document ne constate pas une livraison.","fin":"2025-01-21","horloge":"document","id":"CAL03","indices":[],"repere":"Annonce du nouvel appel d’offres","source":"P59"}],"unite":"Météo-France · Calcul intensif"},"CAS":{"epreuve":"Faire reconstruire à une équipe indépendante une exigence métier et ses arbitrages successifs.","id":"CAS","initial":false,"limite":"Sept directeurs successifs entre 2001 et 2014 ne prouvent pas à eux seuls une perte de compétence.","nom":"Unifier la gestion de la chaîne pénale","observations":[{"complement":"","date":"2001","debut":"2001-01-01","episodes":[],"fait":"Décision de remplacer plusieurs applications pénales.","fin":"2001-12-31","horloge":"fait","id":"CAS01","indices":[],"repere":"Les échecs des projets, Cassiopée","source":"P51"},{"complement":"","date":"2013","debut":"2013-01-01","episodes":["echec"],"fait":"Le déploiement ne satisfait pas les attentes. La Cour relève l’omission de besoins des juges d’instruction dans le cahier des charges.","fin":"2013-12-31","horloge":"fait","id":"CAS02","indices":["documentation"],"lecture":"Un besoin métier est absent du cahier des charges.","nature":"obstacle","repere":"Cassiopée, déploiement et cahier des charges","source":"P51"}],"unite":"Justice · Cassiopée"},"CLA":{"epreuve":"Demander à un nouvel enseignant de retrouver et adapter une séquence avec les ressources conservées.","id":"CLA","initial":false,"limite":"Même jour de coupure que Devoirs Faits. Ces événements peuvent dépendre d’une décision commune.","nom":"Accompagner les enseignants en classe dédoublée","observations":[{"complement":"","date":"2018-06-01","debut":"2018-06-01","episodes":[],"fait":"Date indiquée pour l’accélération, sans durée de phase déductible.","fin":"2018-06-01","horloge":"jalon","id":"CLA01","indices":[],"repere":"En quelques dates","source":"P27"},{"complement":"","date":"2024-02-09","debut":"2024-02-09","episodes":["arret"],"fait":"Le ministère coupe le service après extinction de son usage selon la fiche.","fin":"2024-02-09","horloge":"fait","id":"CLA02","indices":[],"repere":"Passage sur la maintenance","source":"P27"},{"complement":"","date":"2026-04-01","debut":"2026-04-01","episodes":[],"fait":"Après la fermeture, une page pédagogique décrit encore la communauté au présent. Son actualisation ne prouve aucune reprise.","fin":"2026-04-01","horloge":"document","id":"CLA03","indices":[],"repere":"Date d’actualisation et présentation","source":"P66"}],"unite":"Classe à 12"},"COB":{"epreuve":"Sans les auteurs, retrouver les pièces, installer une copie et obtenir des annotations vérifiables.","id":"COB","initial":false,"limite":"La publication annoncée ne garantit ni dépôt complet ni réemploi.","nom":"Faire qualifier des images par des volontaires","observations":[{"complement":"","date":"2018-03-01","debut":"2018-03-01","episodes":[],"fait":"Entrée en construction.","fin":"2018-03-01","horloge":"jalon","id":"COB01","indices":[],"repere":"En quelques dates","source":"P34"},{"complement":"","date":"2019","debut":"2019-01-01","episodes":["arret"],"fait":"L’équipe arrête les travaux faute de perspective d’impact et décide de rendre accessibles le code et la documentation.","fin":"2019-12-31","horloge":"fait","id":"COB02","indices":["documentation"],"lecture":"La publication est décidée. La réutilisation par une autre équipe reste à montrer.","nature":"intention","repere":"Fin des travaux, paragraphes sur l’été 2019","source":"P34"}],"unite":"Cobot"},"COM":{"epreuve":"Reconstituer séparément les trajets réalisés dans le Lot après le changement et les moyens d’animation maintenus.","id":"COM","initial":false,"limite":"Le redémarrage dans un autre département ne mesure pas la continuité dans le Lot.","nom":"Animer un covoiturage solidaire","observations":[{"complement":"","date":"2019-03","debut":"2019-03-01","episodes":[],"fait":"Lancement du service local de covoiturage.","fin":"2019-03-31","horloge":"fait","id":"COM01","indices":[],"repere":"Première expérimentation dans le Lot","source":"P35"},{"complement":"","date":"2020","debut":"2020-01-01","episodes":[],"fait":"La préfecture ne peut maintenir la personne chargée du déploiement et ne trouve pas de repreneur malgré l’usage. La fermeture est envisagée.","fin":"2020-12-31","horloge":"fait","id":"COM02","indices":["personne"],"lecture":"La fonction d’animation perd son titulaire sans repreneur identifié.","nature":"obstacle","repere":"Fin de la première phase","source":"P35"},{"complement":"","date":"2021-02-22","debut":"2021-02-22","episodes":[],"fait":"Une instance fonctionne dans le Tarn. Le lieu de l’expérience change.","fin":"2021-02-22","horloge":"fait","id":"COM03","indices":[],"repere":"Seconde phase, Tarn","source":"P35"},{"complement":"","date":"2022-06-01","debut":"2022-06-01","episodes":["arret"],"fait":"Le registre classe CoMobi comme arrêté. La date ne décrit pas séparément chaque instance.","fin":"2022-06-01","horloge":"jalon","id":"COM04","indices":[],"repere":"En quelques dates","source":"P35"}],"unite":"Lotocar · CoMobi"},"DEV":{"epreuve":"Rechercher dans les canaux successeurs une pratique transmise entre deux établissements après la fermeture.","id":"DEV","initial":false,"limite":"Le maintien technique ne garantit pas la persistance des échanges.","nom":"Partager les pratiques d’aide aux devoirs","observations":[{"complement":"","date":"2021-02","debut":"2021-02-01","episodes":[],"fait":"L’équipe commence à étudier les besoins des intervenants.","fin":"2021-02-28","horloge":"fait","id":"DEV01","indices":[],"repere":"Investigation de février à avril","source":"P26"},{"complement":"","date":"2024-02-09","debut":"2024-02-09","episodes":["arret"],"fait":"La coupure intervient après une mise en maintenance au ministère et un usage déclaré nul.","fin":"2024-02-09","horloge":"fait","id":"DEV02","indices":[],"repere":"Retour sur l’arrêt, passage sur la maintenance","source":"P26"}],"unite":"Devoirs Faits la Communauté"},"DIT":{"epreuve":"Faire reprendre une mission par une autre équipe interne et documenter les achats complémentaires.","id":"DIT","initial":false,"limite":"Les postes autorisés et les agents mobilisés sont des grandeurs différentes. Rien ne chiffre ici la substitution au conseil privé.","nom":"Conduire une mission de transformation","observations":[{"complement":"","date":"2023-01-23","debut":"2023-01-23","episodes":[],"fait":"La direction signale 25 équivalents temps plein supplémentaires dans les lois de finances 2022 et 2023.","fin":"2023-01-23","horloge":"document","id":"DIT01","indices":[],"repere":"Organisation, consultants internes","source":"P60"},{"complement":"","date":"2024-03-26","debut":"2024-03-26","episodes":[],"fait":"Le ministère inaugure les locaux et annonce 53 agents mobilisés, distincts de la cible de fin d’année.","fin":"2024-03-26","horloge":"fait","id":"DIT02","indices":[],"repere":"Inauguration de l’Agence de conseil interne","source":"P61"}],"unite":"DITP · Conseil interne"},"DOS":{"epreuve":"Mesurer sur dossiers fictifs la reprise sans double saisie dans le système de gestion du collège.","id":"DOS","initial":false,"limite":"L’échec de la généralisation n’établit pas l’absence de solution de remplacement.","nom":"Inscrire un élève au collège","observations":[{"complement":"","date":"2017-11-30","debut":"2017-11-30","episodes":[],"fait":"Début de construction indiqué par la fiche.","fin":"2017-11-30","horloge":"jalon","id":"DOS01","indices":[],"repere":"En quelques dates","source":"P37"},{"complement":"","date":"2019","debut":"2019-01-01","episodes":["arret","echec"],"fait":"Le registre donne septembre et le récit octobre. L’intégration au système existant et la généralisation posent problème. Les services mettent fin à l’expérimentation.","fin":"2019-12-31","horloge":"fait","id":"DOS02","indices":["infrastructure"],"lecture":"L’intégration à grande échelle est mise en cause.","nature":"obstacle","repere":"Bilan de l’expérimentation et En quelques dates","source":"P37"},{"complement":"","date":"2019-08-20","debut":"2019-08-20","episodes":[],"fait":"Un test de retour vers SIECLE est consigné comme réussi. La portée du test reste locale.","fin":"2019-08-20","horloge":"fait","id":"DOS03","indices":["documentation","infrastructure"],"lecture":"Une vérification locale a laissé une trace technique. Elle ne couvre pas le changement d’échelle.","nature":"pratique","repere":"Compte rendu du 20 août conservé dans la révision du 21","source":"P67"}],"unite":"DossierSCO"},"EPR":{"epreuve":"Comparer la transmission des décisions qualité entre deux cohortes de chefs de projet à partir de dossiers clos.","id":"EPR","initial":false,"limite":"Le diagnostic porte sur la filière industrielle. Il ne permet pas de désigner une administration ou une personne défaillante.","nom":"Conduire un nouveau grand chantier","observations":[{"complement":"","date":"2007","debut":"2007-01-01","episodes":[],"fait":"Le chantier commence après la décision de 2004.","fin":"2007-12-31","horloge":"fait","id":"EPR01","indices":[],"repere":"Calendrier de construction de Flamanville 3","source":"P57"},{"complement":"","date":"2019-12","debut":"2019-12-01","episodes":[],"fait":"EDF annonce un plan de restauration des compétences et de la culture qualité.","fin":"2019-12-31","horloge":"fait","id":"EPR02","indices":[],"repere":"Synthèse, plan d’actions EDF","source":"P57"},{"complement":"","date":"2020-07","debut":"2020-07-01","episodes":["perte"],"fait":"La Cour rapporte le diagnostic tardif d’érosion de compétences dans la filière. La maintenance et les grands chantiers ne mobilisent que partiellement les mêmes savoirs.","fin":"2020-07-31","horloge":"document","id":"EPR03","indices":[],"repere":"Synthèse et section sur la prise de conscience tardive","source":"P57"}],"unite":"EDF et filière · Flamanville"},"ESP":{"appui":"Concepteurs du modèle Espresso","critere":"Produire à temps une estimation qualifiée et signaler la lacune selon la consigne métier","epreuve":"Rejouer une situation réservée comportant une lacune de données satellite","id":"ESP","initial":true,"limite":"Deux utilisations peuvent mobiliser les mêmes spécialistes. La relève reste à tester.","nom":"Estimer les pluies à Mayotte","observations":[{"complement":"P17","date":"2024-12","debut":"2024-12-01","episodes":[],"fait":"Météo-France rapporte l’utilisation d’Espresso à Mayotte pendant Chido. Le mois situe l’événement météorologique.","fin":"2024-12-31","horloge":"fait","id":"ESP01","indices":[],"repere":"Espresso et Chido dans le rapport 2024. P17 date du cyclone","source":"P14","tache":"ESP","trace":"execution"},{"complement":"P18","date":"2025-01","debut":"2025-01-01","episodes":[],"fait":"Météo-France rapporte une utilisation lors de Dikeledi. L’heure de production de l’estimation reste inconnue.","fin":"2025-01-31","horloge":"fait","id":"ESP02","indices":[],"repere":"Rubrique Espresso. P18 épisode du 11 au 13 janvier","source":"P16","tache":"ESP","trace":"execution"}],"perimetre":"Produire avec Espresso une estimation utilisable par le service de prévision","unite":"Météo-France"},"FAC":{"appui":"Équipes des anciens délégataires","critere":"Montants et périodes conformes au barème de référence, écarts justifiés avant émission","epreuve":"Traiter un changement de tarif puis une régularisation sur un lot témoin","id":"FAC","initial":true,"limite":"La fin des marchés transitoires ne décrit ni la maintenance du logiciel ni l’autonomie de la télérelève.","nom":"Facturer les abonnés","observations":[{"complement":"","date":"2010-01-01","debut":"2010-01-01","episodes":[],"fait":"À la reprise de la distribution, les marchés transitoires confient la facturation pour le compte de la régie aux prestataires.","fin":"2010-01-01","horloge":"fait","id":"FAC01","indices":[],"repere":"§ 3.1.1.1, p. 21 et note 14","source":"P01","tache":"FAC","trace":"delegation"},{"complement":"","date":"2011-03","debut":"2011-03-01","episodes":[],"fait":"La formation des utilisateurs d’UNIDIS débute. Le calendrier indique plus de 400 utilisateurs pour l’ensemble du système.","fin":"2011-03-31","horloge":"fait","id":"FAC02","indices":["transmission"],"lecture":"Une formation des utilisateurs commence avant les deux bascules.","nature":"pratique","repere":"p. 43, calendrier UNIDIS","source":"P02","tache":"FAC","trace":"formation"},{"complement":"P01","date":"2011-07-01","debut":"2011-07-01","episodes":[],"fait":"Le système qui comprend la facturation entre en service rive gauche.","fin":"2011-07-01","horloge":"fait","id":"FAC03","indices":["infrastructure"],"lecture":"La première mise en service est datée.","nature":"pratique","repere":"p. 43, calendrier et note UNIDIS. P01 § 3.1.1.2","source":"P02","tache":"FAC","trace":"deploiement"},{"complement":"P01","date":"2011-10-01","debut":"2011-10-01","episodes":[],"fait":"La rive droite bascule à son tour. La chambre situe la fin des marchés transitoires en octobre.","fin":"2011-10-01","horloge":"fait","id":"FAC04","indices":["infrastructure"],"lecture":"L’outil est étendu à la seconde rive.","nature":"pratique","repere":"p. 43, calendrier. P01 § 3.1.1.2","source":"P02","tache":"FAC","trace":"deploiement"},{"complement":"","date":"2013-12","debut":"2013-12-01","episodes":[],"fait":"L’inspection décrit une facturation par la régie à raison de quatre factures annuelles par abonné.","fin":"2013-12-31","horloge":"document","id":"FAC05","indices":[],"repere":"p. 19, paragraphe sur la facturation","source":"P03","tache":"FAC","trace":"execution"}],"perimetre":"Émettre une facture à partir d’un index déjà validé","unite":"Eau de Paris"},"FCR":{"appui":"Spécialistes initiaux du calcul sous R","critere":"Rapprochement des totaux et explication des écarts validés par le service destinataire","epreuve":"Faire reconstruire une simulation archivale puis traiter un nouveau plan de comptes","id":"FCR","initial":true,"limite":"L’incapacité déclarée concerne le langage R pour cette tâche. Une solution de remplacement reste possible.","nom":"Simuler des comptes sous R","observations":[{"complement":"P20","date":"2024-10","debut":"2024-10-01","episodes":["perte"],"fait":"Le dirigeant situe rétrospectivement en octobre la perte de maîtrise interne du langage R pour les simulations.","fin":"2024-10-31","horloge":"fait","id":"FCR01","indices":[],"repere":"Audition de Stéphane Lardy, langage R. P20 précise l’année","source":"P19","tache":"FCR","trace":"obstacle"},{"complement":"","date":"2025-04-03","debut":"2025-04-03","episodes":[],"fait":"Le directeur décrit une difficulté persistante et la rareté des profils recherchés.","fin":"2025-04-03","horloge":"document","id":"FCR02","indices":["personne"],"lecture":"L’audition décrit un savoir concentré dans un binôme devenu indisponible et la difficulté du remplacement.","nature":"obstacle","repere":"Audition de Stéphane Lardy, comptabilités analytiques","source":"P19","tache":"FCR","trace":"declaration"},{"complement":"","date":"2025-07-01","debut":"2025-07-01","episodes":[],"fait":"Le rapport reprend le témoignage. La situation au jour de sa publication demeure inconnue.","fin":"2025-07-01","horloge":"document","id":"FCR03","indices":[],"repere":"Passage sur les simulations de France compétences et renvoi à l’audition","source":"P20","tache":"FCR","trace":"reprise"}],"perimetre":"Réaliser une simulation de comptabilité analytique pour les opérateurs","unite":"France compétences"},"FON":{"appui":"Équipe externe chargée de la solution de détection","critere":"Aucune relance injustifiée, décisions rapprochées des dossiers de référence","epreuve":"Examiner un lot inédit de signalements anonymisés, dont des faux positifs","id":"FON","initial":true,"limite":"Une vérification par un agent ne démontre ni sa capacité à réentraîner le modèle ni la réversibilité de son hébergement.","nom":"Vérifier les piscines détectées","observations":[{"complement":"","date":"2021-11-12","debut":"2021-11-12","episodes":[],"fait":"La DINUM demande une réception interne et constate que les conditions du retour sur Nubo restent à préciser.","fin":"2021-11-12","horloge":"document","id":"FON01","indices":["infrastructure"],"lecture":"La réversibilité de l’hébergement reste à spécifier.","nature":"alerte","repere":"Avis conforme, p. 2, recette et réversibilité","source":"P05","tache":"FON","trace":"decision"},{"complement":"","date":"2022","debut":"2022-01-01","episodes":[],"fait":"Pour la campagne fiscale 2022, la DGFiP décrit la vérification humaine avant relance et plus de 20 000 piscines confirmées dans les neuf départements pilotes.","fin":"2022-12-31","horloge":"fait","id":"FON02","indices":[],"repere":"Rubriques fonctionnement et résultats de l’expérimentation","source":"P06","tache":"FON","trace":"execution"},{"complement":"","date":"2022","debut":"2022-01-01","episodes":[],"fait":"La DGFiP déclare maîtriser les modèles et en détenir les droits.","fin":"2022-12-31","horloge":"document","id":"FON03","indices":[],"repere":"Présentation et annexe sur les prestataires","source":"P06","tache":"FON","trace":"declaration"},{"complement":"","date":"2023","debut":"2023-01-01","episodes":[],"fait":"La DGFiP signale la généralisation du dispositif et la validation de chaque détection par un agent.","fin":"2023-12-31","horloge":"fait","id":"FON04","indices":[],"repere":"Piscines non déclarées, dispositif de contrôle généralisé","source":"P07","tache":"FON","trace":"execution"},{"complement":"","date":"2024-10","debut":"2024-10-01","episodes":[],"fait":"La Cour classe le système parmi ceux déployés et exploités. Cette classification ne teste pas le travail sans assistance.","fin":"2024-10-31","horloge":"document","id":"FON05","indices":[],"repere":"Table des systèmes recensés, ligne Foncier Innovant","source":"P08","tache":"FON","trace":"constat"}],"perimetre":"Qualifier les anomalies avant relance des propriétaires","unite":"DGFiP"},"GRE":{"epreuve":"Comparer les procédures, les équipes et les interventions antérieures et postérieures au changement.","id":"GRE","initial":false,"limite":"Le changement de forme juridique laisse ouverte la continuité des compétences.","nom":"Maintenir la distribution entre deux statuts","observations":[{"complement":"","date":"2000-05-01","debut":"2000-05-01","episodes":[],"fait":"Création de la régie municipale des eaux.","fin":"2000-05-01","horloge":"fait","id":"GRE01","indices":[],"repere":"Synthèse, premier paragraphe","source":"P47"},{"complement":"","date":"2014-01-01","debut":"2014-01-01","episodes":["transfert"],"fait":"La régie devient une société publique locale.","fin":"2014-01-01","horloge":"fait","id":"GRE02","indices":[],"repere":"Synthèse, premier paragraphe","source":"P47"}],"unite":"Grenoble · Eau"},"INE":{"appui":"Auteurs de la version initiale de la règle","critere":"Concordance des cas limites et des agrégats selon tolérances enregistrées avant calcul","epreuve":"Implémenter un barème inédit et comparer la sortie à un calcul indépendant","id":"INE","initial":true,"limite":"La capacité collective du partenariat ne dit rien de celle de chaque organisme pris isolément.","nom":"Simuler une réforme","observations":[{"complement":"P09","date":"2024-11","debut":"2024-11-01","episodes":[],"fait":"Le millésime de législation 2023 sert au bilan publié en novembre 2024.","fin":"2024-11-30","horloge":"fait","id":"INE01","indices":[],"repere":"Rubrique Le modèle de micro-simulation Ines. P09 Sources","source":"P10","tache":"INE","trace":"execution"},{"complement":"","date":"2025-02-14","debut":"2025-02-14","episodes":[],"fait":"La DREES annonce la mise à disposition du code de cette version.","fin":"2025-02-14","horloge":"document","id":"INE02","indices":[],"repere":"Parution et rubrique modèle","source":"P10","tache":"INE","trace":"diffusion"},{"complement":"","date":"2025","debut":"2025-01-01","episodes":[],"fait":"L’Insee explique l’absence de cet exercice en 2025 par l’absence de réforme 2024 entrant dans son périmètre.","fin":"2025-12-31","horloge":"fait","id":"INE03","indices":[],"repere":"Sources, dernier exercice d’évaluation","source":"P09","tache":"INE","trace":"sans_objet"},{"complement":"","date":"2026-12-09","debut":"2026-12-09","episodes":[],"fait":"L’Insee publie une nouvelle évaluation à partir du millésime de législation 2025.","fin":"2026-12-09","horloge":"document","id":"INE04","indices":[],"repere":"Sources et méthodes, millésime 2025","source":"P09","tache":"INE","trace":"execution"}],"perimetre":"Produire une estimation des effets redistributifs d’une réforme avec Ines","unite":"Insee · DREES · CNAF"},"LEX":{"epreuve":"Faire reproduire à une autre personne un chiffrage inédit et rapprocher les cas limites.","id":"LEX","initial":false,"limite":"Une cellule et un dépôt ouvert ne garantissent pas la capacité à modifier un barème.","nom":"Chiffrer un amendement fiscal","observations":[{"complement":"","date":"2019","debut":"2019-01-01","episodes":[],"fait":"Première expérimentation avec les utilisateurs du simulateur de l’impôt sur le revenu.","fin":"2019-12-31","horloge":"fait","id":"LEX01","indices":[],"repere":"Genèse, expérimentation de 2019","source":"P41"},{"complement":"P41","date":"2020-01-03","debut":"2020-01-03","episodes":["transfert"],"fait":"Transfert enregistré à la suite de la décision de questure de décembre. L’Assemblée confirme le mois.","fin":"2020-01-03","horloge":"jalon","id":"LEX02","indices":[],"repere":"En quelques dates et P41, origine de la cellule","source":"P31"},{"complement":"","date":"2024","debut":"2024-01-01","episodes":[],"fait":"La cellule déclare un effectif légèrement inférieur à cinq équivalents temps plein.","fin":"2024-12-31","horloge":"fait","id":"LEX03","indices":[],"repere":"Présentation de la cellule, effectif en 2024","source":"P41"}],"unite":"LexImpact · Assemblée nationale"},"LOU":{"epreuve":"Comparer le traitement d’une régularisation anonymisée par deux générations de gestionnaires.","id":"LOU","initial":false,"limite":"La fin du logiciel ne signifie pas la fin du paiement. Les exceptions peuvent encore exiger des spécialistes.","nom":"Assurer la solde pendant un remplacement","observations":[{"complement":"","date":"2001","debut":"2001-01-01","episodes":[],"fait":"Engagement du projet de calcul unifié des soldes.","fin":"2001-12-31","horloge":"fait","id":"LOU01","indices":[],"repere":"Les échecs des projets, Louvois","source":"P51"},{"complement":"","date":"2012","debut":"2012-01-01","episodes":["echec"],"fait":"Les difficultés conduisent à suspendre l’intégration de nouveaux employeurs en fin d’année.","fin":"2012-12-31","horloge":"fait","id":"LOU02","indices":[],"repere":"Louvois, suspension des intégrations","source":"P51"},{"complement":"","date":"2021-02-08","debut":"2021-02-08","episodes":["arret","transfert"],"fait":"La ministre acte l’abandon de Louvois et la pleine mise en œuvre de Source Solde.","fin":"2021-02-08","horloge":"fait","id":"LOU03","indices":["infrastructure"],"lecture":"Un autre système de paie est entré en fonction.","nature":"pratique","repere":"Déplacement à Rambouillet","source":"P54"}],"unite":"Armées · Louvois"},"LYO":{"epreuve":"Faire contrôler par une deuxième équipe un calcul comportant un changement de tranche.","id":"LYO","initial":false,"limite":"Décider un tarif et savoir corriger une facture mobilisent des capacités différentes.","nom":"Gérer le tarif de l’eau en régie","observations":[{"complement":"","date":"2023-01-01","debut":"2023-01-01","episodes":["retour"],"fait":"La métropole reprend la gestion après près de quarante ans de délégation privée.","fin":"2023-01-01","horloge":"fait","id":"LYO01","indices":[],"repere":"L’eau potable redevient gérée en bien commun","source":"P50"},{"complement":"","date":"2025-01-01","debut":"2025-01-01","episodes":[],"fait":"La tarification solidaire et environnementale entre en vigueur.","fin":"2025-01-01","horloge":"fait","id":"LYO02","indices":[],"repere":"Un prix plus juste","source":"P50"}],"unite":"Eau du Grand Lyon"},"MAN":{"epreuve":"Confier une évolution du suivi à l’équipe d’accueil sur dossiers fictifs, sans les premiers développeurs.","id":"MAN","initial":false,"limite":"Des formations d’utilisateurs ne suffisent pas à établir la relève des concepteurs.","nom":"Assurer le suivi des maraudes","observations":[{"complement":"","date":"2019","debut":"2019-01-01","episodes":[],"fait":"L’initiative émerge à la suite d’un appel à l’innovation de l’ARS.","fin":"2019-12-31","horloge":"fait","id":"MAN01","indices":[],"repere":"Origine, association Aurore","source":"P42"},{"complement":"P42","date":"2024-03-01","debut":"2024-03-01","episodes":["transfert"],"fait":"Le service passe au GIP SESAN. L’organisme d’accueil confirme l’intégration sans préciser ce jour.","fin":"2024-03-01","horloge":"fait","id":"MAN02","indices":[],"repere":"Transfert au GIP et P42, intégration","source":"P32"},{"complement":"","date":"2024","debut":"2024-01-01","episodes":[],"fait":"La fiche rapporte plus de 490 séances de formation cette année, sans les situer toutes après le transfert.","fin":"2024-12-31","horloge":"fait","id":"MAN03","indices":["transmission"],"lecture":"Les séances attestent une activité de formation. Le transfert de la maintenance reste inconnu.","nature":"pratique","repere":"Service à impact national 2024","source":"P32"}],"unite":"Mano · SESAN"},"MAS":{"epreuve":"Faire reconstituer les obligations et les interventions d’un dossier par un nouvel agent à partir des archives transférées.","id":"MAS","initial":false,"limite":"La gestion du service ne renseigne pas sur l’exploitation en propre de toutes les installations.","nom":"Reprendre la gestion des eaux usées","observations":[{"complement":"","date":"2021-12","debut":"2021-12-01","episodes":[],"fait":"Délibération sur les nouveaux statuts.","fin":"2021-12-31","horloge":"fait","id":"MAS01","indices":[],"repere":"2022, préparation du transfert","source":"P44"},{"complement":"","date":"2022","debut":"2022-01-01","episodes":[],"fait":"Les équipes inventorient contrats et équipements, trient et archivent les dossiers antérieurs.","fin":"2022-12-31","horloge":"fait","id":"MAS02","indices":["documentation"],"lecture":"Un inventaire et un archivage sont réalisés avant le transfert.","nature":"pratique","repere":"2022, inventaire et archivage","source":"P44"},{"complement":"P45","date":"2023-01-01","debut":"2023-01-01","episodes":["retour"],"fait":"Prise en charge de l’assainissement collectif et non collectif des 31 communes.","fin":"2023-01-01","horloge":"fait","id":"MAS03","indices":[],"repere":"Introduction, assainissement et P45 passage en régie","source":"P44"}],"unite":"Montpellier · Assainissement"},"MPE":{"epreuve":"Comparer la résolution d’un même cas par un salarié transféré et par un nouvel agent.","id":"MPE","initial":false,"limite":"La reprise des salariés peut préserver les savoirs sans créer de remplaçants.","nom":"Distribuer l’eau après délégation","observations":[{"complement":"","date":"2014-05-07","debut":"2014-05-07","episodes":[],"fait":"L’agglomération vote le principe du retour en régie.","fin":"2014-05-07","horloge":"fait","id":"MPE01","indices":[],"repere":"Préfiguration, vote de mai","source":"P44"},{"complement":"","date":"2015","debut":"2015-01-01","episodes":[],"fait":"La préfiguration comprend la négociation du transfert du personnel de Veolia.","fin":"2015-12-31","horloge":"fait","id":"MPE02","indices":[],"repere":"Préfiguration, témoignages de la direction","source":"P44"},{"complement":"P45","date":"2016-01-01","debut":"2016-01-01","episodes":["retour"],"fait":"La régie prend en charge la distribution sur son premier périmètre. La direction décrit l’intégration des salariés.","fin":"2016-01-01","horloge":"fait","id":"MPE03","indices":[],"repere":"Préfiguration et introduction, P45 passage en régie","source":"P44"}],"unite":"Montpellier · Eau potable"},"MUS":{"epreuve":"Faire résoudre un dégrèvement par une recrue avec les procédures seules, puis comparer au dossier arbitré.","id":"MUS","initial":false,"limite":"La satisfaction globale mêle plusieurs canaux. Elle ne mesure pas le traitement sans aide.","nom":"Traiter les demandes écrites en régie","observations":[{"complement":"","date":"2020","debut":"2020-01-01","episodes":["retour"],"fait":"La régie reprend notamment les demandes écrites. Le récit associe nouvel outil, formation des recrues et procédures élaborées avec le prestataire.","fin":"2020-12-31","horloge":"fait","id":"MUS01","indices":["transmission","documentation","infrastructure"],"lecture":"Formation, procédures et nouvel outil sont déployés ensemble. Leur contribution individuelle est indissociable ici.","nature":"pratique","repere":"Placer l’usager au cœur du service, témoignage et choix de l’éditeur","source":"P44"},{"complement":"","date":"2022","debut":"2022-01-01","episodes":[],"fait":"La régie indique 94 % de satisfaction globale.","fin":"2022-12-31","horloge":"fait","id":"MUS02","indices":[],"repere":"Baromètre de satisfaction","source":"P44"},{"complement":"","date":"2024","debut":"2024-01-01","episodes":[],"fait":"Le baromètre atteint 96 %. Le périmètre dépasse les seules demandes écrites.","fin":"2024-12-31","horloge":"fait","id":"MUS03","indices":[],"repere":"Baromètre de satisfaction","source":"P44"}],"unite":"Montpellier · Relation abonnés"},"NIC":{"epreuve":"Vérifier qui traite un dossier d’exploitation sur deux communes intégrées à des dates éloignées.","id":"NIC","initial":false,"limite":"Le calendrier d’intégration géographique ne renseigne pas sur les spécialités encore sous-traitées.","nom":"Intégrer les réseaux délégués","observations":[{"complement":"","date":"2013","debut":"2013-01-01","episodes":[],"fait":"La métropole crée l’établissement public.","fin":"2013-12-31","horloge":"fait","id":"NIC01","indices":[],"repere":"Présentation, création de la régie","source":"P46"},{"complement":"","date":"2014","debut":"2014-01-01","episodes":["retour"],"fait":"Début des intégrations communales à l’expiration des délégations.","fin":"2014-12-31","horloge":"fait","id":"NIC02","indices":[],"repere":"Construction par étapes","source":"P46"},{"complement":"","date":"2020","debut":"2020-01-01","episodes":[],"fait":"Dernière année de la séquence d’intégration décrite par la métropole.","fin":"2020-12-31","horloge":"fait","id":"NIC03","indices":[],"repere":"Construction par étapes","source":"P46"}],"unite":"Eau d’Azur · Nice"},"OCS":{"appui":"Spécialistes de la première chaîne de production","critere":"Conformité à la nomenclature et au seuil qualité fixé avant essai, correction traçable","epreuve":"Traiter une zone réservée puis corriger une erreur de classification signalée","id":"OCS","initial":true,"limite":"La mise à disposition de deux millésimes ne désigne pas les personnes capables de refaire la chaîne.","nom":"Actualiser la carte des sols","observations":[{"complement":"","date":"2024-09","debut":"2024-09-01","episodes":[],"fait":"L’IGN décrit la chaîne qui combine prédiction, données de référence et traitements géomatiques pour les premiers départements produits.","fin":"2024-09-30","horloge":"document","id":"OCS01","indices":[],"repere":"Rubrique OCS GE, prédictions CoSIA et croisements","source":"P11","tache":"OCS","trace":"constat"},{"complement":"","date":"2025-10","debut":"2025-10-01","episodes":[],"fait":"L’IGN situe l’achèvement de la couverture nationale pour deux millésimes au début du mois.","fin":"2025-10-31","horloge":"fait","id":"OCS02","indices":[],"repere":"Passage sur la réalisation complète, début octobre 2025","source":"P13","tache":"OCS","trace":"production"},{"complement":"","date":"2026-07-09","debut":"2026-07-09","episodes":[],"fait":"L’IGN annonce la disponibilité du troisième millésime pour 28 départements et 52 boucles de consolidation terminées.","fin":"2026-07-09","horloge":"document","id":"OCS03","indices":[],"repere":"Premières publications et remontée d’anomalies","source":"P12","tache":"OCS","trace":"production"}],"perimetre":"Produire puis corriger une couche OCS GE sur une zone nouvelle","unite":"IGN"},"ONP":{"epreuve":"Éprouver le rapprochement de règles de paie hétérogènes par les équipes ministérielles.","id":"ONP","initial":false,"limite":"La Cour date le programme de 2007 et le Sénat le projet de 2008. Aucun délai précis n’est calculé.","nom":"Unifier le calcul de la paie civile","observations":[{"complement":"P53","date":"2007","debut":"2007-01-01","episodes":[],"fait":"Année de lancement retenue par la Cour pour le programme. Le Sénat donne 2008.","fin":"2007-12-31","horloge":"fait","id":"ONP01","indices":[],"repere":"Les échecs des projets, programme ONP. P53 précédent de l’ONP","source":"P51"},{"complement":"","date":"2014-03-10","debut":"2014-03-10","episodes":["arret","echec"],"fait":"Fin du volet SI-Paye. Le Sénat cite l’hétérogénéité des systèmes, le pilotage et les retards techniques.","fin":"2014-03-10","horloge":"fait","id":"ONP02","indices":["infrastructure"],"lecture":"L’hétérogénéité des systèmes est un des obstacles signalés.","nature":"obstacle","repere":"Précédent de l’Opérateur national de paye, volet SI-Paye","source":"P53"}],"unite":"État · Opérateur national de paye"},"PAC":{"epreuve":"Rechercher une préconisation effectivement produite par le nouveau circuit sur un immeuble inédit.","id":"PAC","initial":false,"limite":"Un statut transféré peut coexister avec l’arrêt du déploiement. La convergence annoncée reste à vérifier.","nom":"Conseiller le chauffage en copropriété","observations":[{"complement":"","date":"2024-01-22","debut":"2024-01-22","episodes":[],"fait":"Début de construction.","fin":"2024-01-22","horloge":"jalon","id":"PAC01","indices":[],"repere":"En quelques dates","source":"P33"},{"complement":"","date":"2025-09","debut":"2025-09-01","episodes":["arret"],"fait":"Le déploiement n’est plus assuré à partir de septembre. La fiche précise qu’une intégration locale subsiste.","fin":"2025-09-30","horloge":"fait","id":"PAC02","indices":[],"repere":"Mise à jour de mars 2026","source":"P33"},{"complement":"","date":"2026-04-01","debut":"2026-04-01","episodes":["transfert"],"fait":"Le registre indique un transfert. Ce jalon ne prouve pas une nouvelle exploitation.","fin":"2026-04-01","horloge":"jalon","id":"PAC03","indices":[],"repere":"En quelques dates","source":"P33"}],"unite":"Pacoupa"},"PAS":{"epreuve":"Observer une régularisation traitée par des agents arrivés après le déploiement initial.","id":"PAS","initial":false,"limite":"L’entrée en vigueur ne démontre pas la maîtrise des corrections complexes.","nom":"Mettre en œuvre la retenue contemporaine","observations":[{"complement":"","date":"2018-09","debut":"2018-09-01","episodes":[],"fait":"Installation d’un pilotage ministériel mensuel.","fin":"2018-09-30","horloge":"fait","id":"PAS01","indices":[],"repere":"Pilotage du PAS, réunion mensuelle","source":"P51"},{"complement":"","date":"2019-01-01","debut":"2019-01-01","episodes":[],"fait":"Entrée en vigueur de la réforme après report.","fin":"2019-01-01","horloge":"fait","id":"PAS02","indices":[],"repere":"Mise en œuvre du PAS","source":"P51"}],"unite":"DGFiP · Prélèvement à la source"},"PAY":{"appui":"Assistance spécialisée au démarrage du système comptable","critere":"Aucun indu, motifs de rejet exacts, factures conformes payables dans le délai fixé","epreuve":"Traiter un lot comportant un doublon et une facture incomplète","id":"PAY","initial":true,"limite":"Une amélioration des délais ne permet pas de retrouver la part de l’assistance.","nom":"Payer les fournisseurs","observations":[{"complement":"","date":"2008-06","debut":"2008-06-01","episodes":[],"fait":"La décision d’acquérir un système adapté à la comptabilité publique est prise.","fin":"2008-06-30","horloge":"fait","id":"PAY01","indices":["infrastructure"],"lecture":"La décision d’acquérir le système ne renseigne pas sur son exploitation.","nature":"intention","repere":"§ 4.1.3, p. 24","source":"P04","tache":"PAY","trace":"decision"},{"complement":"","date":"2011","debut":"2011-01-01","episodes":[],"fait":"La chambre rapporte un délai moyen de paiement de 160 jours.","fin":"2011-12-31","horloge":"fait","id":"PAY02","indices":[],"repere":"§ 3.3, délai moyen et note 23","source":"P01","tache":"PAY","trace":"execution"},{"complement":"","date":"2012","debut":"2012-01-01","episodes":["echec"],"fait":"Les retards de paiement persistent en 2012.","fin":"2012-12-31","horloge":"fait","id":"PAY03","indices":[],"repere":"§ 3.3, encours et retards 2011 et 2012","source":"P01","tache":"PAY","trace":"execution"},{"complement":"P04","date":"2014-06","debut":"2014-06-01","episodes":[],"fait":"La régie indique 24 jours de délai moyen pour 2014 à fin juin. Le contrôle ultérieur constate une amélioration depuis 2014.","fin":"2014-06-30","horloge":"fait","id":"PAY04","indices":[],"repere":"Réponse de la régie, § 3.3. P04 § 4.1.3","source":"P01","tache":"PAY","trace":"execution"}],"perimetre":"Liquider puis payer des factures en comptabilité publique","unite":"Eau de Paris"},"PEP":{"epreuve":"Vérifier le traitement d’une contribution récente par le repreneur et identifier qui entretient la plateforme.","id":"PEP","initial":false,"limite":"Un repreneur associatif peut pérenniser le service hors de l’administration.","nom":"Partager les pratiques agricoles","observations":[{"complement":"","date":"2020","debut":"2020-01-01","episodes":[],"fait":"Le bilan mentionne 189 retours publiés et la sortie d’incubation en fin d’année.","fin":"2020-12-31","horloge":"fait","id":"PEP01","indices":[],"repere":"Transfert et pérennisation","source":"P25"},{"complement":"","date":"2021","debut":"2021-01-01","episodes":["transfert"],"fait":"Après recherche d’un repreneur, le service rejoint l’association Pour une Agriculture du Vivant.","fin":"2021-12-31","horloge":"fait","id":"PEP02","indices":[],"repere":"Transfert et pérennisation","source":"P25"}],"unite":"Peps · RexAgri"},"PLA":{"epreuve":"Faire instruire une demande par une commune sans l’équipe du concours.","id":"PLA","initial":false,"limite":"L’intérêt local rapporté ne finance pas le service.","nom":"Attribuer des espaces de plantation","observations":[{"complement":"","date":"2017-01-01","debut":"2017-01-01","episodes":[],"fait":"Entrée en construction.","fin":"2017-01-01","horloge":"jalon","id":"PLA01","indices":[],"repere":"En quelques dates","source":"P23"},{"complement":"","date":"2020","debut":"2020-01-01","episodes":["arret"],"fait":"L’équipe rapporte l’absence de porteur et de modèle de financement durable lors de la décision d’arrêt.","fin":"2020-12-31","horloge":"fait","id":"PLA02","indices":[],"repere":"Retour d’expérience et arrêt du produit","source":"P23"},{"complement":"","date":"2018-04-01","debut":"2018-04-01","episodes":[],"fait":"Lancement du Permis de fleurir à Amiens avec l’accompagnement de Plante & Moi.","fin":"2018-04-01","horloge":"fait","id":"PLA03","indices":[],"repere":"Introduction et Comment ça marche","source":"P65"}],"unite":"Plante & Moi"},"PNJ":{"epreuve":"Comparer les délais de traitement et les appuis sur des incidents clos, sans accéder au contenu des procédures.","id":"PNJ","initial":false,"limite":"Une part de couverture ne mesure ni la disponibilité continue ni l’autonomie du personnel.","nom":"Rétablir la disponibilité d’un service judiciaire","observations":[{"complement":"","date":"2010","debut":"2010-01-01","episodes":[],"fait":"Décision de modernisation.","fin":"2010-12-31","horloge":"fait","id":"PNJ01","indices":[],"repere":"Modernisation de la gestion des interceptions judiciaires","source":"P51"},{"complement":"","date":"2016","debut":"2016-01-01","episodes":["echec"],"fait":"Des périodes d’indisponibilité accompagnent l’extension nationale.","fin":"2016-12-31","horloge":"fait","id":"PNJ02","indices":["infrastructure"],"lecture":"L’indisponibilité du système est observée pendant son extension.","nature":"obstacle","repere":"Plateforme nationale, extension territoriale, p. 58","source":"P51"},{"complement":"","date":"2019","debut":"2019-01-01","episodes":[],"fait":"La Cour rapporte une couverture de 92 % des interceptions et une appréciation globalement favorable.","fin":"2019-12-31","horloge":"fait","id":"PNJ03","indices":[],"repere":"Plateforme nationale, p. 58","source":"P51"},{"complement":"","date":"2024","debut":"2024-01-01","episodes":[],"fait":"Le Sénat rapporte plus de 3,5 millions de prestations en 2024. Ce volume ne mesure pas un taux de disponibilité.","fin":"2024-12-31","horloge":"fait","id":"PNJ04","indices":[],"repere":"PNIJ, bilan des prestations en 2024","source":"P70"}],"unite":"Justice · PNIJ"},"PRO":{"epreuve":"Chercher une procédure réutilisée par un conseiller non associé à l’expérimentation et vérifier son usage.","id":"PRO","initial":false,"limite":"Une recommandation de passation ne documente pas sa réalisation.","nom":"Présenter des candidatures aux employeurs","observations":[{"complement":"","date":"2024-02-01","debut":"2024-02-01","episodes":[],"fait":"Début de construction.","fin":"2024-02-01","horloge":"jalon","id":"PRO01","indices":[],"repere":"En quelques dates","source":"P38"},{"complement":"","date":"2024-05","debut":"2024-05-01","episodes":["arret"],"fait":"La fiche situe l’arrêt au 30 mai et la recommandation au 31. L’équipe recommande aussi une passation détaillée.","fin":"2024-05-31","horloge":"jalon","id":"PRO02","indices":["transmission"],"lecture":"La passation est recommandée, sans destinataire ayant démontré la reprise.","nature":"intention","repere":"L’arrêt de la startup et En quelques dates","source":"P38"}],"unite":"Promotion de Profil accélérée"},"RAD":{"epreuve":"Obtenir les dates de rétablissement et les traces du service de substitution avant de conclure.","id":"RAD","initial":false,"limite":"La destruction d’un équipement ne suffit pas à diagnostiquer un déficit de compétence.","nom":"Renouveler le réseau de radars","observations":[{"complement":"P63","date":"2019-02","debut":"2019-02-01","episodes":[],"fait":"Un cyclone détruit un radar en Nouvelle-Calédonie.","fin":"2019-02-28","horloge":"fait","id":"RAD01","indices":["infrastructure"],"lecture":"Un équipement est perdu. Les compétences des agents ne sont pas en cause dans ce constat.","nature":"obstacle","repere":"Réseau d’observation, radars outre-mer. P63, premier objectif","source":"P58"},{"complement":"","date":"2021-09-22","debut":"2021-09-22","episodes":[],"fait":"Le Sénat décrit un renouvellement en cours. La date de rétablissement reste inconnue.","fin":"2021-09-22","horloge":"document","id":"RAD02","indices":["infrastructure"],"lecture":"Les opérations de renouvellement sont engagées et le rétablissement reste à documenter.","nature":"pratique","repere":"Réseau d’observation, renouvellement des trois radars","source":"P58"},{"complement":"","date":"2022-11-28","debut":"2022-11-28","episodes":[],"fait":"Le gouvernement décrit des données de substitution et douze pluviomètres supplémentaires. L’installation projetée pour 2024 ne vaut pas constat de réalisation.","fin":"2022-11-28","horloge":"document","id":"RAD03","indices":["infrastructure"],"lecture":"Des moyens de substitution sont mobilisés, sans équivalence de couverture établie.","nature":"pratique","repere":"Introduction et Lancement du projet","source":"P64"},{"complement":"","date":"2026-04-22","debut":"2026-04-22","episodes":[],"fait":"Le chantier présenté est celui de Nouméa. Le rétablissement dans le Nord reste un objectif distinct.","fin":"2026-04-22","horloge":"document","id":"RAD04","indices":["infrastructure"],"lecture":"Le chantier de Nouméa matérialise une partie du programme de renouvellement.","nature":"pratique","repere":"Visite du chantier et objectifs","source":"P63"}],"unite":"Météo-France · Nouvelle-Calédonie"},"REN":{"epreuve":"Faire comparer sur un logement inédit le conseil repris et une expertise de référence.","id":"REN","initial":false,"limite":"Le refus de financement ne mesure pas la qualité du conseil.","nom":"Orienter vers une rénovation performante","observations":[{"complement":"","date":"2022-11-01","debut":"2022-11-01","episodes":[],"fait":"Début de construction.","fin":"2022-11-01","horloge":"jalon","id":"REN01","indices":[],"repere":"En quelques dates","source":"P28"},{"complement":"","date":"2023-04-26","debut":"2023-04-26","episodes":[],"fait":"Le comité ne valide pas le financement. La fiche rattache la clôture à ce refus.","fin":"2023-04-26","horloge":"fait","id":"REN02","indices":[],"repere":"Comité d’investissement et clôture","source":"P28"},{"complement":"","date":"2023-06-07","debut":"2023-06-07","episodes":["arret"],"fait":"Arrêt inscrit au registre.","fin":"2023-06-07","horloge":"jalon","id":"REN03","indices":[],"repere":"En quelques dates","source":"P28"}],"unite":"La Bonne Rénov’"},"SAR":{"epreuve":"Faire examiner la compatibilité d’un projet fictif par un suppléant sans consulter le titulaire.","id":"SAR","initial":false,"limite":"Le risque de départ est conditionnel. Aucune perte effective de ce poste n’est déduite.","nom":"Arbitrer la compatibilité des applications","observations":[{"complement":"","date":"2022-10-01","debut":"2022-10-01","episodes":[],"fait":"Recrutement d’un architecte technique.","fin":"2022-10-01","horloge":"fait","id":"SAR01","indices":[],"repere":"p. 50, architecte technique","source":"P55"},{"complement":"P56","date":"2024-06-24","debut":"2024-06-24","episodes":[],"fait":"La chambre signale un profil difficile à doubler et un risque de perte de compétence en cas de départ.","fin":"2024-06-24","horloge":"document","id":"SAR02","indices":["personne"],"lecture":"Une défaillance future est envisagée si le titulaire part.","nature":"alerte","repere":"p. 50, rareté du profil et P56 date de communicabilité","source":"P55"}],"unite":"Sarthe · Architecture informatique"},"SCR":{"epreuve":"Tester si une équipe nouvelle reconstitue à partir du dossier le périmètre validé après le retrait.","id":"SCR","initial":false,"limite":"La Cour parle d’abandon, le ministère de relance puis de succession. Ni le nom ni le cadrage ne prouvent une mise en service.","nom":"Remplacer le logiciel de rédaction pénale","observations":[{"complement":"","date":"2015-12","debut":"2015-12-01","episodes":[],"fait":"Lancement du projet commun.","fin":"2015-12-31","horloge":"fait","id":"SCR01","indices":[],"repere":"Introduction","source":"P52"},{"complement":"","date":"2016-11","debut":"2016-11-01","episodes":[],"fait":"La gendarmerie se retire. La Cour relève l’absence de formalisation écrite de cette décision.","fin":"2016-11-30","horloge":"fait","id":"SCR02","indices":["documentation"],"lecture":"La décision de retrait n’a pas donné lieu au document attendu.","nature":"obstacle","repere":"Expression de besoins","source":"P52"},{"complement":"","date":"2021-03","debut":"2021-03-01","episodes":[],"fait":"Gel du projet.","fin":"2021-03-31","horloge":"fait","id":"SCR03","indices":[],"repere":"Introduction, audit interne","source":"P52"},{"complement":"","date":"2021","debut":"2021-01-01","episodes":["arret","echec"],"fait":"Abandon à l’automne après des difficultés organisationnelles, techniques et juridiques.","fin":"2021-12-31","horloge":"fait","id":"SCR04","indices":[],"repere":"Introduction, automne et facteurs de l’échec","source":"P52"},{"complement":"","date":"2024-10","debut":"2024-10-01","episodes":[],"fait":"Le ministère décrit une relance après les audits et situe la fin du cadrage en octobre 2024. Il qualifie l’interruption de temporaire.","fin":"2024-10-31","horloge":"fait","id":"SCR05","indices":[],"repere":"Réponse du 27 mai 2025, deux derniers paragraphes","source":"P68"},{"complement":"","date":"2025-11-04","debut":"2025-11-04","episodes":[],"fait":"Le ministère parle désormais de XPN comme successeur et décrit le maintien du logiciel en place. Il situe la fin du cadrage de XPN à la fin de 2024.","fin":"2025-11-04","horloge":"document","id":"SCR06","indices":["infrastructure"],"lecture":"L’ancien outil est entretenu pendant la préparation de son successeur. Cela ne démontre pas la livraison de celui-ci.","nature":"pratique","repere":"Réponse, trois premiers paragraphes","source":"P69"}],"unite":"Police nationale · Scribe"},"SIU":{"epreuve":"Tester la publication modérée de nouveaux témoignages par le service successeur.","id":"SIU","initial":false,"limite":"La réorientation du mandat peut expliquer la sortie indépendamment de la compétence technique.","nom":"Diffuser les témoignages d’apprentis","observations":[{"complement":"","date":"2024-05","debut":"2024-05-01","episodes":[],"fait":"Le financement est reconduit malgré le changement de périmètre.","fin":"2024-05-31","horloge":"fait","id":"SIU01","indices":[],"repere":"Comité d’investissement de mai","source":"P24"},{"complement":"","date":"2024","debut":"2024-01-01","episodes":[],"fait":"L’animation interministérielle cesse en fin d’année.","fin":"2024-12-31","horloge":"fait","id":"SIU02","indices":[],"repere":"Fin de la mission InserJeunes","source":"P24"},{"complement":"","date":"2025","debut":"2025-01-01","episodes":["arret"],"fait":"La DGEFP cesse de financer le produit. La fiche le classe arrêté.","fin":"2025-12-31","horloge":"fait","id":"SIU03","indices":[],"repere":"Contraintes budgétaires de 2025 et En quelques dates","source":"P24"}],"unite":"Sirius"},"SOC":{"epreuve":"Faire reprendre à un successeur un dossier d’interconnexion fictif et vérifier les arbitrages qu’il peut retrouver.","id":"SOC","initial":false,"limite":"Le premier décompte concerne les chefs de projet en général. Le dernier exemple porte sur les données sociales.","nom":"Préserver le savoir de conduite de projet","observations":[{"complement":"","date":"2017","debut":"2017-01-01","episodes":[],"fait":"La chambre recense trois départs consécutifs de chefs de projet.","fin":"2017-12-31","horloge":"fait","id":"SOC01","indices":[],"repere":"p. 52, note 108","source":"P55"},{"complement":"","date":"2023-09-01","debut":"2023-09-01","episodes":[],"fait":"Un départ fragilise et ralentit le projet de fiabilisation des données sociales et d’interconnexion.","fin":"2023-09-01","horloge":"fait","id":"SOC02","indices":["personne"],"lecture":"Le départ a des conséquences décrites sur la conduite du projet.","nature":"obstacle","repere":"p. 52, note 108","source":"P55"},{"complement":"P56","date":"2024-06-24","debut":"2024-06-24","episodes":["perte"],"fait":"La chambre constate une perte de savoir liée aux départs de spécialistes. Elle relève aussi des informations de suivi peu fiables et mal actualisées.","fin":"2024-06-24","horloge":"document","id":"SOC03","indices":["personne","documentation"],"lecture":"Perte de savoir et tenue insuffisante des dossiers coexistent. Leur lien causal reste à établir.","nature":"obstacle","repere":"p. 52, Orchestra et départs, notes 107 et 108. P56 communicabilité","source":"P55"}],"unite":"Sarthe · Projets informatiques"},"SRH":{"epreuve":"Tracer quelles fonctions restent exploitées et qui peut les modifier sans les premiers intégrateurs.","id":"SRH","initial":false,"limite":"L’arrêt du projet ne date pas la fin des composants déjà livrés.","nom":"Refondre la gestion des ressources humaines","observations":[{"complement":"","date":"2007","debut":"2007-01-01","episodes":[],"fait":"Lancement du projet.","fin":"2007-12-31","horloge":"fait","id":"SRH01","indices":[],"repere":"Rotation des cadres dirigeants, Sirhen","source":"P51"},{"complement":"","date":"2018-07","debut":"2018-07-01","episodes":["arret"],"fait":"Décision d’arrêt. La Cour relève aussi la succession de plusieurs dirigeants sur la période.","fin":"2018-07-31","horloge":"fait","id":"SRH02","indices":[],"repere":"Retrait de Sirhen du panorama, décision de juillet 2018","source":"P51"}],"unite":"Éducation nationale · Sirhen"},"TEL":{"appui":"Équipes et systèmes dédiés des délégataires historiques","critere":"Tous les index témoins rapprochés, pertes signalées et aucun doublon après reprise","epreuve":"Rejouer les flux des deux technologies et traiter une interruption en environnement isolé","id":"TEL","initial":true,"limite":"La dépendance documentée concerne les équipements hérités. Sa durée ultérieure reste inconnue.","nom":"Superviser la télérelève","observations":[{"complement":"P01","date":"2010-01-01","debut":"2010-01-01","episodes":[],"fait":"À la reprise, les matériels en place exigent les systèmes et personnels des anciens délégataires pour être utilisés.","fin":"2010-01-01","horloge":"fait","id":"TEL01","indices":["infrastructure"],"lecture":"L’exploitation des équipements reste liée aux systèmes et personnels dédiés des délégataires.","nature":"obstacle","repere":"§ 4.1.2, p. 24. P01 § 3.1.2","source":"P04","tache":"TEL","trace":"obstacle"},{"complement":"","date":"2011","debut":"2011-01-01","episodes":[],"fait":"Deux marchés de trois ans confient notamment la supervision et la transmission des données à des sociétés extérieures.","fin":"2011-12-31","horloge":"fait","id":"TEL02","indices":[],"repere":"§ 3.1.2, p. 22 et 23","source":"P01","tache":"TEL","trace":"delegation"},{"complement":"","date":"2017","debut":"2017-01-01","episodes":[],"fait":"La chambre décrit les contraintes de changement de fournisseur liées aux incompatibilités historiques. Elle ne date pas leur disparition.","fin":"2017-12-31","horloge":"document","id":"TEL03","indices":["infrastructure"],"lecture":"Le document revient sur l’incompatibilité historique. Il ne date pas un nouvel obstacle.","nature":"obstacle","repere":"§ 4.1.2, p. 24","source":"P04","tache":"TEL","trace":"reprise"}],"perimetre":"Produire les index exploitables à partir des équipements des deux rives","unite":"Eau de Paris"},"TRA":{"epreuve":"Faire valider un nouveau flux par le repreneur et observer la résolution d’un rejet.","id":"TRA","initial":false,"limite":"La tutelle change sans que la composition de l’équipe soit nécessairement modifiée.","nom":"Publier les données de mobilité","observations":[{"complement":"","date":"2017","debut":"2017-01-01","episodes":[],"fait":"Le ministère confie au programme interministériel le développement du point d’accès.","fin":"2017-12-31","horloge":"fait","id":"TRA01","indices":[],"repere":"Annonce de la passation, premier paragraphe","source":"P62"},{"complement":"","date":"2021-03-05","debut":"2021-03-05","episodes":["transfert"],"fait":"Le point d’accès quitte le programme d’incubation et est transféré à la direction chargée des transports.","fin":"2021-03-05","horloge":"fait","id":"TRA02","indices":[],"repere":"Transfert à la DGITM","source":"P39"}],"unite":"transport.data.gouv.fr"},"URB":{"epreuve":"Sur une parcelle nouvelle, rapprocher les règles et leurs versions sans l’équipe initiale.","id":"URB","initial":false,"limite":"La fin du partenariat ne date pas la disparition de la fonction.","nom":"Rassembler les règles d’urbanisme","observations":[{"complement":"","date":"2016-03-01","debut":"2016-03-01","episodes":[],"fait":"Début inscrit de la construction.","fin":"2016-03-01","horloge":"jalon","id":"URB01","indices":[],"repere":"En quelques dates","source":"P21"},{"complement":"","date":"2017-12-31","debut":"2017-12-31","episodes":["arret"],"fait":"Fin du partenariat. La fiche signale une suspension faute de financement et une suite dans DataClic, sans dater cette suite.","fin":"2017-12-31","horloge":"jalon","id":"URB02","indices":[],"repere":"En quelques dates et Abandon","source":"P21"}],"unite":"Urbaclic"},"URV":{"epreuve":"Confier un dossier interrompu à un second urbaniste en ne lui laissant que le suivi enregistré.","id":"URV","initial":false,"limite":"Les volumes d’accompagnement ne disent pas qui peut reprendre chaque dossier.","nom":"Conseiller le recyclage des friches","observations":[{"complement":"","date":"2020-03","debut":"2020-03-01","episodes":[],"fait":"Début de l’investigation.","fin":"2020-03-31","horloge":"fait","id":"URV01","indices":[],"repere":"Zoom sur UrbanVitaliz","source":"P40"},{"complement":"","date":"2023-11","debut":"2023-11-01","episodes":[],"fait":"La fiche date la pérennisation du service. Le suivi partagé permet de conserver l’historique des projets.","fin":"2023-11-30","horloge":"fait","id":"URV02","indices":[],"repere":"Zoom sur UrbanVitaliz","source":"P40"},{"complement":"P40","date":"2025-07-23","debut":"2025-07-23","episodes":[],"fait":"Le Cerema décrit l’accompagnement des collectivités. La fonction de suivi historique est décrite dans P40.","fin":"2025-07-23","horloge":"document","id":"URV03","indices":["documentation"],"lecture":"Le suivi partagé décrit dans P40 conserve des informations sur les dossiers. La date de mise en place reste inconnue.","nature":"pratique","repere":"Introduction et présentation de la plateforme, voir aussi P40","source":"P43"}],"unite":"UrbanVitaliz"},"VAP":{"epreuve":"Faire reconstruire par une nouvelle équipe une réponse vérifiée sur un projet réservé à partir des ressources laissées.","id":"VAP","initial":false,"limite":"Le départ et la contrainte de financement coïncident. On ne peut isoler leur effet.","nom":"Trouver les aides adaptées à un projet local","observations":[{"complement":"","date":"2025-01","debut":"2025-01-01","episodes":[],"fait":"Début du développement de l’interface.","fin":"2025-01-31","horloge":"fait","id":"VAP01","indices":[],"repere":"Chronologie, janvier","source":"P29"},{"complement":"","date":"2025-02","debut":"2025-02-01","episodes":[],"fait":"Ouverture de l’interface et annonce du départ du porteur.","fin":"2025-02-28","horloge":"fait","id":"VAP02","indices":["personne"],"lecture":"L’annonce du départ ouvre la question du remplacement.","nature":"alerte","repere":"Chronologie, février","source":"P29"},{"complement":"","date":"2025-03","debut":"2025-03-01","episodes":["arret"],"fait":"La recherche d’un repreneur après ce départ accompagne la décision de clore l’investigation. Le bilan mentionne aussi le financement.","fin":"2025-03-31","horloge":"fait","id":"VAP03","indices":["personne"],"lecture":"La recherche d’un successeur n’empêche pas l’arrêt, également associé au financement.","nature":"obstacle","repere":"Chronologie, mars et fin du projet","source":"P29"}],"unite":"VApp"}}}
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const { taches, sources, indices, episodes, niveaux, natures } = JSON.parse(
+      $("corpus").textContent,
+    );
+    const niveauxTexte = {
+      toutes: "Deux périodes",
+      faits: "Deux faits datés",
+      pieces: "Deux pièces distinctes",
+      producteurs: "Deux producteurs distincts",
+    };
+    const colonnes = [
+      "transmission",
+      "documentation",
+      "infrastructure",
+      "personne",
+    ];
+    const horloges = {
+      fait: "Fait daté",
+      document: "Date de la pièce",
+      jalon: "Jalon de projet",
+    };
+    const url =
+      "https://frontiere-observatoire-public.onrender.com/trajectoires.html";
+    const normal = (s) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    const noeud = (type, texte, classe = "") => {
+      let e = document.createElement(type);
+      e.textContent = texte;
+      e.className = classe;
+      return e;
+    };
+    function ajouteOptions(id, titre, obj) {
+      $(id).add(new Option(titre, ""));
+      for (const [k, v] of Object.entries(obj)) {
+        const total = Object.values(taches).filter((t) =>
+          t.observations.some((o) =>
+            o[id === "episode" ? "episodes" : "indices"].includes(k),
+          ),
+        ).length;
+        $(id).add(new Option(v + " · " + total, k));
+      }
+    }
+    ajouteOptions("episode", "Tous les épisodes", episodes);
+    ajouteOptions("indice", "Tous les indices", indices);
+    let seuil, selection;
+    const boutons = {};
+    for (const [k, s] of Object.entries(niveauxTexte)) {
+      const b = noeud("button", ""),
+        g = noeud("div", "", "grille");
+      for (let i = 0; i < 50; i++)
+        g.append(noeud("i", "", i < niveaux[k].length ? "actif" : ""));
+      b.append(noeud("strong", niveaux[k].length + " / 50"), s, g);
+      b.onclick = () => {
+        seuil = k;
+        affiche(true);
+      };
+      $("seuils").append(b);
+      boutons[k] = b;
+    }
+    function ouvrir(id) {
+      selection = id;
+      $("info").textContent = "";
+      const param = new URLSearchParams({
+        cas: id,
+        seuil,
+        episode: $("episode").value,
+        indice: $("indice").value,
+        q: $("q").value,
+      });
+      for (const k of ["episode", "indice", "q"])
+        if (!param.get(k)) param.delete(k);
+      history.replaceState(null, "", "#" + param);
+      for (const b of $("lignes").children)
+        b.setAttribute("aria-pressed", String(b.id === id));
+      $("dossier").hidden = !id;
+      if (!id) return;
+      const t = taches[id],
+        f = $("fiche");
+      $("nom").textContent = id + " · " + t.unite;
+      f.replaceChildren(noeud("h2", t.nom));
+      const tags = [...new Set(t.observations.flatMap((o) => o.episodes))];
+      f.append(
+        noeud(
+          "b",
+          tags.map((k) => episodes[k]).join(" · ") ||
+            "Trajectoire sans épisode classé",
+        ),
+      );
+      for (const o of [...t.observations].sort((a, b) =>
+        a.debut.localeCompare(b.debut),
+      )) {
+        const sec = noeud("section", "");
+        sec.append(
+          noeud("b", o.date + " · " + horloges[o.horloge]),
+          noeud("p", o.fait),
+        );
+        const labels = [
+          ...o.episodes.map((k) => episodes[k]),
+          ...o.indices.map((k) => indices[k]),
+        ];
+        if (labels.length) sec.append(noeud("small", labels.join(" · ")));
+        if (o.lecture)
+          sec.append(
+            noeud("p", natures[o.nature] + " · " + o.lecture, "lecture"),
+          );
+        const note = noeud("div", o.id + " · " + o.repere);
+        for (const code of [o.source, o.complement].filter(Boolean)) {
+          const s = sources[code],
+            a = noeud(
+              "a",
+              code + " · " + s.producteur + " · " + s.titre + " ↗",
+            );
+          a.href = s.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          note.append(a);
+        }
+        sec.append(note);
+        f.append(sec);
+      }
+      f.append(noeud("aside", t.limite));
+      const e = noeud("footer", "");
+      e.append(noeud("small", "Épreuve proposée"), noeud("p", t.epreuve));
+      if (t.critere) e.append(noeud("p", "Critère · " + t.critere));
+      f.append(e);
+    }
+    function affiche(recentrer) {
+      for (const [k, b] of Object.entries(boutons))
+        b.setAttribute("aria-pressed", String(k === seuil));
+      const q = normal($("q").value.trim()),
+        episode = $("episode").value,
+        indice = $("indice").value;
+      const ids = niveaux[seuil]
+        .filter((k) => {
+          const t = taches[k],
+            obs = t.observations;
+          return (
+            (!episode || obs.some((o) => o.episodes.includes(episode))) &&
+            (!indice || obs.some((o) => o.indices.includes(indice))) &&
+            (!q ||
+              normal(
+                [
+                  k,
+                  t.nom,
+                  t.unite,
+                  ...obs.flatMap((o) => [o.fait, o.source, o.complement]),
+                ].join(" "),
+              ).includes(q))
+          );
+        })
+        .sort((a, b) => taches[a].unite.localeCompare(taches[b].unite, "fr"));
+      $("nombre").textContent =
+        ids.length +
+        " sur " +
+        niveaux[seuil].length +
+        " · " +
+        niveauxTexte[seuil] +
+        (ids.length ? "" : " · Aucun dossier, retirez un filtre");
+      $("lignes").replaceChildren();
+      for (const id of ids) {
+        const t = taches[id],
+          b = noeud("button", "", "rang"),
+          s = noeud("span", "");
+        b.id = id;
+        s.append(noeud("b", t.nom), noeud("em", t.unite));
+        b.append(s);
+        for (const k of colonnes) {
+          const oui = t.observations.some((o) => o.indices.includes(k)),
+            i = noeud("i", oui ? "●" : "–", oui ? "marque" : "");
+          i.setAttribute(
+            "aria-label",
+            indices[k] + (oui ? " · indice cité" : " · non renseigné"),
+          );
+          b.append(i);
+        }
+        b.onclick = () => {
+          ouvrir(id);
+          if (matchMedia("(max-width:850px)").matches)
+            $("dossier").scrollIntoView();
+        };
+        $("lignes").append(b);
+      }
+      ouvrir(ids.includes(selection) ? selection : ids[0] || "");
+      if (recentrer)
+        $("liste").scrollTop = selection
+          ? $(selection).offsetTop - $("lignes").offsetTop
+          : 0;
+    }
+    function charger() {
+      const p = new URLSearchParams(location.hash.slice(1));
+      selection = p.get("cas") || "SOC";
+      seuil = Object.hasOwn(niveaux, p.get("seuil"))
+        ? p.get("seuil")
+        : "toutes";
+      for (const id of ["episode", "indice", "q"])
+        $(id).value = p.get(id) || "";
+      affiche(true);
+    }
+    $("filtres").onsubmit = (e) => e.preventDefault();
+    $("filtres").oninput = () => affiche(true);
+    $("raz").onclick = () => {
+      history.replaceState(null, "", location.href.split("#")[0]);
+      charger();
+    };
+    $("copie").onclick = async () => {
+      const lien = url + location.hash;
+      try {
+        await navigator.clipboard.writeText(lien);
+        $("info").textContent = "Lien copié";
+      } catch {
+        $("info").textContent = lien;
+      }
+    };
+    window.onhashchange = charger;
+    charger();
+  </script>
+</html>

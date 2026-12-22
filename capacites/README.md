@@ -12,6 +12,8 @@ En amont, les équipements de télérelève hérités nécessitaient les systèm
 
 **La bonne unité d’enquête est une opération confiée à une équipe, avec une sortie vérifiable et un appui précis qu’on propose de retirer.** Déléguer la relève d’un compteur reste compatible avec la maîtrise de la facture. Une institution peut aussi fonctionner longtemps grâce à une seule personne. Ces deux vulnérabilités exigent des épreuves différentes.
 
+La [série élargie à 50 trajectoires](panel/README.md) conserve ces neuf cas et leurs critères prospectifs.
+
 ## Ce que les dates permettent d’établir
 
 Les 31 observations proviennent de 20 pièces publiques. Dix-neuf lignes datent un fait, douze datent seulement un document. Les seuils suivants sont emboîtés. Une tâche doit conserver au moins deux dates distinctes à chaque ligne.

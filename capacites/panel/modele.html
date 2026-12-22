@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Que reste-t-il quand l’équipe change ? · Frontière</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #123331;
+      --vert: #006956;
+      --roux: #993914;
+      --gris: #46635e;
+      --ligne: #ccd8d1;
+      --papier: #f9f8f2;
+    }
+    body {
+      margin: 0 auto;
+      padding: 0 4vw 50px;
+      max-width: 1540px;
+      color: var(--ink);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    .titre,
+    .ligne {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid;
+    }
+    a {
+      color: var(--vert);
+      text-underline-offset: 3px;
+    }
+    header b,
+    small,
+    label {
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--vert);
+    }
+    header b {
+      font-size: 17px;
+    }
+    nav {
+      font-size: 13px;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(35px, 4.35vw, 73px) / 1.07 Georgia,
+        serif;
+      letter-spacing: -0.043em;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: clamp(28px, 2.4vw, 40px);
+    }
+    .titre {
+      align-items: end;
+      margin: 30px 0 23px;
+    }
+    p {
+      margin: 7px 0;
+    }
+    .titre p {
+      max-width: 400px;
+      color: var(--gris);
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid var(--ligne);
+      border-radius: 4px;
+      padding: 9px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    summary:hover {
+      background: #edf4ed;
+    }
+    :focus-visible {
+      outline: 3px solid #bb632d;
+      outline-offset: 1px;
+    }
+    #seuils,
+    form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    #seuils button {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--papier);
+      border: 0;
+    }
+    #seuils button[aria-pressed="true"] {
+      color: white;
+      background: var(--vert);
+    }
+    #seuils strong {
+      font: 36px Georgia;
+      display: block;
+      margin: 0 0 4px;
+    }
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(25, 1fr);
+      gap: 3px;
+      margin-top: 12px;
+    }
+    .grille i {
+      height: 6px;
+      background: currentColor;
+      opacity: 0.16;
+    }
+    .grille .actif {
+      opacity: 0.94;
+    }
+    form {
+      margin: 20px 0 12px;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      align-items: end;
+    }
+    select,
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      font: 14px/1.5 system-ui;
+    }
+    #raz,
+    #copie {
+      font-size: 14px;
+    }
+    .ligne {
+      font-size: 13px;
+      color: var(--gris);
+      border-top: 1px solid var(--ligne);
+      padding: 10px 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    #liste {
+      max-height: 76vh;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .rang {
+      width: 100%;
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) repeat(4, 10%);
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #e6ebe7;
+      border-radius: 0;
+      padding: 9px 5px;
+    }
+    .rang[aria-pressed="true"] {
+      background: #e0eee8;
+      box-shadow: inset 4px 0 var(--vert);
+    }
+    .rang span {
+      padding-left: 9px;
+      overflow-wrap: anywhere;
+    }
+    .rang b {
+      font-size: 14px;
+      display: block;
+    }
+    .rang em {
+      font: 12px system-ui;
+      color: var(--gris);
+      display: block;
+    }
+    .rang i {
+      font-style: normal;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1;
+      color: #91aaa2;
+    }
+    .rang .marque {
+      color: var(--vert);
+    }
+    .entete {
+      background: white;
+      position: sticky;
+      top: 0;
+      font-size: 12px;
+      color: var(--gris);
+      border-bottom: 1px solid;
+      z-index: 1;
+    }
+    .entete i {
+      font-size: 11px;
+      color: inherit;
+    }
+    .lecture {
+      color: #465f57;
+      padding-left: 10px;
+      border-left: 2px solid #9db9ad;
+    }
+    article {
+      background: var(--papier);
+      padding: 20px 24px;
+      border-top: 3px solid var(--vert);
+      overflow-wrap: anywhere;
+    }
+    article .ligne {
+      padding: 0;
+      border: 0;
+    }
+    #fiche {
+      font-size: 14px;
+    }
+    #fiche section {
+      padding: 13px 0;
+      border-top: 1px solid var(--ligne);
+    }
+    #fiche section:first-of-type {
+      margin-top: 17px;
+    }
+    #fiche section div {
+      font-size: 12px;
+      color: var(--gris);
+    }
+    #fiche section b {
+      font-variant-numeric: tabular-nums;
+    }
+    #fiche section a {
+      display: block;
+      margin-top: 5px;
+    }
+    #fiche aside {
+      padding: 12px 0;
+      color: var(--roux);
+      border-top: 1px solid var(--ligne);
+    }
+    #fiche footer {
+      background: #e3eee6;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    summary {
+      padding: 10px 0;
+      color: var(--vert);
+    }
+    details {
+      font-size: 14px;
+      color: var(--gris);
+    }
+    #info {
+      font-size: 12px;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      #liste {
+        max-height: 40vh;
+      }
+      #seuils,
+      form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .titre p {
+        max-width: none;
+      }
+      .rang {
+        grid-template-columns: minmax(0, 1fr) repeat(4, 11%);
+      }
+      .entete i {
+        font-size: 10px;
+      }
+      article {
+        padding: 16px;
+      }
+      .titre {
+        margin: 20px 0 12px;
+      }
+      #seuils button {
+        padding: 10px;
+        font-size: 12px;
+      }
+      #seuils strong {
+        font-size: 26px;
+      }
+      .grille {
+        gap: 2px;
+      }
+      .grille i {
+        height: 4px;
+      }
+      select,
+      input {
+        font-size: 16px;
+      }
+      nav {
+        gap: 8px;
+      }
+    }
+    @media print {
+      body {
+        padding: 0;
+      }
+      form,
+      nav,
+      button,
+      #liste,
+      .ligne,
+      #seuils {
+        display: none;
+      }
+      main {
+        display: block;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <header>
+    <b>Frontière</b>
+    <nav>
+      <a
+        href="https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites"
+        >Neuf cas initiaux</a
+      ><a
+        href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/panel"
+        >Étude et données ↗</a
+      >
+    </nav>
+  </header>
+  <div class="titre">
+    <div>
+      <small>Capacités publiques · 2000 – 2026</small>
+      <h1>Que reste-t-il quand<br />l’équipe change ?</h1>
+    </div>
+    <p>
+      50 trajectoires, 145 observations et 70 pièces. Resserrez les critères de
+      preuve, puis ouvrez un dossier. Les seuils mesurent la couverture des
+      sources. L’autonomie reste à éprouver.
+    </p>
+  </div>
+  <div id="seuils" aria-label="Seuil de preuve"></div>
+  <details>
+    <summary>Comment lire les quatre seuils et les indices ?</summary>
+    <p>
+      Chaque carré représente une trajectoire dans un décompte sur 50. Le
+      premier seuil accepte deux périodes disjointes, y compris les dates des
+      documents et les jalons de projet. Le deuxième exige deux faits datés. Les
+      suivants exigent, pour la même paire, deux pièces principales puis deux
+      producteurs différents. Deux producteurs peuvent relayer le même récit.
+    </p>
+    <p>
+      Un point vert signale un indice explicite, favorable ou défavorable. Un
+      tiret indique une absence de codage. Les colonnes décrivent la
+      transmission, la documentation, les infrastructures et les personnes clés.
+      Une passation prévue peut rester sans suite. Les catégories se recoupent.
+    </p>
+    <p>
+      La sélection raisonnée comprend aussi des projets abandonnés avant mise en
+      service. Les neuf tâches initiales conservent leur protocole distinct. Les
+      autres épreuves sont des propositions.
+    </p>
+  </details>
+  <form id="filtres">
+    <label>Épisode<select id="episode"></select></label>
+    <label>Indice à examiner<select id="indice"></select></label>
+    <label
+      >Chercher<input type="search" placeholder="Sarthe, régie, P44…" id="q"
+    /></label>
+    <button id="raz" type="button">Tout rétablir</button>
+  </form>
+  <div class="ligne">
+    <b id="nombre" role="status"></b
+    ><span>● Indice cité &nbsp; · &nbsp; – Non renseigné</span>
+  </div>
+  <main>
+    <div id="liste" tabindex="0" aria-label="Liste des trajectoires">
+      <div class="rang entete">
+        <span>Opération suivie</span><i title="Transmission">Relève</i
+        ><i title="Documentation">Doc.</i><i title="Infrastructure">Outils</i
+        ><i title="Personnes clés">Pers.</i>
+      </div>
+      <div id="lignes"></div>
+    </div>
+    <article id="dossier">
+      <div class="ligne">
+        <small id="nom"></small><button id="copie">Copier le lien</button>
+      </div>
+      <div id="info" role="status"></div>
+      <div id="fiche" aria-live="polite"></div>
+    </article>
+  </main>
+  <script type="application/json" id="corpus">
+    @@CORPUS@@
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const { taches, sources, indices, episodes, niveaux, natures } = JSON.parse(
+      $("corpus").textContent,
+    );
+    const niveauxTexte = {
+      toutes: "Deux périodes",
+      faits: "Deux faits datés",
+      pieces: "Deux pièces distinctes",
+      producteurs: "Deux producteurs distincts",
+    };
+    const colonnes = [
+      "transmission",
+      "documentation",
+      "infrastructure",
+      "personne",
+    ];
+    const horloges = {
+      fait: "Fait daté",
+      document: "Date de la pièce",
+      jalon: "Jalon de projet",
+    };
+    const url =
+      "https://frontiere-observatoire-public.onrender.com/trajectoires.html";
+    const normal = (s) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    const noeud = (type, texte, classe = "") => {
+      let e = document.createElement(type);
+      e.textContent = texte;
+      e.className = classe;
+      return e;
+    };
+    function ajouteOptions(id, titre, obj) {
+      $(id).add(new Option(titre, ""));
+      for (const [k, v] of Object.entries(obj)) {
+        const total = Object.values(taches).filter((t) =>
+          t.observations.some((o) =>
+            o[id === "episode" ? "episodes" : "indices"].includes(k),
+          ),
+        ).length;
+        $(id).add(new Option(v + " · " + total, k));
+      }
+    }
+    ajouteOptions("episode", "Tous les épisodes", episodes);
+    ajouteOptions("indice", "Tous les indices", indices);
+    let seuil, selection;
+    const boutons = {};
+    for (const [k, s] of Object.entries(niveauxTexte)) {
+      const b = noeud("button", ""),
+        g = noeud("div", "", "grille");
+      for (let i = 0; i < 50; i++)
+        g.append(noeud("i", "", i < niveaux[k].length ? "actif" : ""));
+      b.append(noeud("strong", niveaux[k].length + " / 50"), s, g);
+      b.onclick = () => {
+        seuil = k;
+        affiche(true);
+      };
+      $("seuils").append(b);
+      boutons[k] = b;
+    }
+    function ouvrir(id) {
+      selection = id;
+      $("info").textContent = "";
+      const param = new URLSearchParams({
+        cas: id,
+        seuil,
+        episode: $("episode").value,
+        indice: $("indice").value,
+        q: $("q").value,
+      });
+      for (const k of ["episode", "indice", "q"])
+        if (!param.get(k)) param.delete(k);
+      history.replaceState(null, "", "#" + param);
+      for (const b of $("lignes").children)
+        b.setAttribute("aria-pressed", String(b.id === id));
+      $("dossier").hidden = !id;
+      if (!id) return;
+      const t = taches[id],
+        f = $("fiche");
+      $("nom").textContent = id + " · " + t.unite;
+      f.replaceChildren(noeud("h2", t.nom));
+      const tags = [...new Set(t.observations.flatMap((o) => o.episodes))];
+      f.append(
+        noeud(
+          "b",
+          tags.map((k) => episodes[k]).join(" · ") ||
+            "Trajectoire sans épisode classé",
+        ),
+      );
+      for (const o of [...t.observations].sort((a, b) =>
+        a.debut.localeCompare(b.debut),
+      )) {
+        const sec = noeud("section", "");
+        sec.append(
+          noeud("b", o.date + " · " + horloges[o.horloge]),
+          noeud("p", o.fait),
+        );
+        const labels = [
+          ...o.episodes.map((k) => episodes[k]),
+          ...o.indices.map((k) => indices[k]),
+        ];
+        if (labels.length) sec.append(noeud("small", labels.join(" · ")));
+        if (o.lecture)
+          sec.append(
+            noeud("p", natures[o.nature] + " · " + o.lecture, "lecture"),
+          );
+        const note = noeud("div", o.id + " · " + o.repere);
+        for (const code of [o.source, o.complement].filter(Boolean)) {
+          const s = sources[code],
+            a = noeud(
+              "a",
+              code + " · " + s.producteur + " · " + s.titre + " ↗",
+            );
+          a.href = s.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          note.append(a);
+        }
+        sec.append(note);
+        f.append(sec);
+      }
+      f.append(noeud("aside", t.limite));
+      const e = noeud("footer", "");
+      e.append(noeud("small", "Épreuve proposée"), noeud("p", t.epreuve));
+      if (t.critere) e.append(noeud("p", "Critère · " + t.critere));
+      f.append(e);
+    }
+    function affiche(recentrer) {
+      for (const [k, b] of Object.entries(boutons))
+        b.setAttribute("aria-pressed", String(k === seuil));
+      const q = normal($("q").value.trim()),
+        episode = $("episode").value,
+        indice = $("indice").value;
+      const ids = niveaux[seuil]
+        .filter((k) => {
+          const t = taches[k],
+            obs = t.observations;
+          return (
+            (!episode || obs.some((o) => o.episodes.includes(episode))) &&
+            (!indice || obs.some((o) => o.indices.includes(indice))) &&
+            (!q ||
+              normal(
+                [
+                  k,
+                  t.nom,
+                  t.unite,
+                  ...obs.flatMap((o) => [o.fait, o.source, o.complement]),
+                ].join(" "),
+              ).includes(q))
+          );
+        })
+        .sort((a, b) => taches[a].unite.localeCompare(taches[b].unite, "fr"));
+      $("nombre").textContent =
+        ids.length +
+        " sur " +
+        niveaux[seuil].length +
+        " · " +
+        niveauxTexte[seuil] +
+        (ids.length ? "" : " · Aucun dossier, retirez un filtre");
+      $("lignes").replaceChildren();
+      for (const id of ids) {
+        const t = taches[id],
+          b = noeud("button", "", "rang"),
+          s = noeud("span", "");
+        b.id = id;
+        s.append(noeud("b", t.nom), noeud("em", t.unite));
+        b.append(s);
+        for (const k of colonnes) {
+          const oui = t.observations.some((o) => o.indices.includes(k)),
+            i = noeud("i", oui ? "●" : "–", oui ? "marque" : "");
+          i.setAttribute(
+            "aria-label",
+            indices[k] + (oui ? " · indice cité" : " · non renseigné"),
+          );
+          b.append(i);
+        }
+        b.onclick = () => {
+          ouvrir(id);
+          if (matchMedia("(max-width:850px)").matches)
+            $("dossier").scrollIntoView();
+        };
+        $("lignes").append(b);
+      }
+      ouvrir(ids.includes(selection) ? selection : ids[0] || "");
+      if (recentrer)
+        $("liste").scrollTop = selection
+          ? $(selection).offsetTop - $("lignes").offsetTop
+          : 0;
+    }
+    function charger() {
+      const p = new URLSearchParams(location.hash.slice(1));
+      selection = p.get("cas") || "SOC";
+      seuil = Object.hasOwn(niveaux, p.get("seuil"))
+        ? p.get("seuil")
+        : "toutes";
+      for (const id of ["episode", "indice", "q"])
+        $(id).value = p.get(id) || "";
+      affiche(true);
+    }
+    $("filtres").onsubmit = (e) => e.preventDefault();
+    $("filtres").oninput = () => affiche(true);
+    $("raz").onclick = () => {
+      history.replaceState(null, "", location.href.split("#")[0]);
+      charger();
+    };
+    $("copie").onclick = async () => {
+      const lien = url + location.hash;
+      try {
+        await navigator.clipboard.writeText(lien);
+        $("info").textContent = "Lien copié";
+      } catch {
+        $("info").textContent = lien;
+      }
+    };
+    window.onhashchange = charger;
+    charger();
+  </script>
+</html>

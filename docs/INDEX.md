@@ -8,6 +8,8 @@ Chaque document figure dans une rubrique principale. Les versions antérieures d
 
 ## Recherche
 
+- [Que reste-t-il quand l’équipe change ? Cinquante trajectoires et quatre mécanismes](../capacites/panel/README.md)
+
 - [Qui peut reprendre la tâche ? Corpus longitudinal des capacités publiques](../capacites/README.md)
 
 Quels obstacles retardent la contribution scientifique ?

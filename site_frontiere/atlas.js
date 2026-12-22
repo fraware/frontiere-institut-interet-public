@@ -2064,6 +2064,11 @@
       "06   /   Capacités publiques · 2008 – 2026",
       "Deux dates dans un dossier ne suffisent pas à établir deux usages. Resserrez le critère, retirez une source, puis ouvrez une tâche pour examiner ce qui reste à éprouver.",
       "<p>Neuf tâches choisies pour comparer des situations différentes. Les points suivent le registre et leur espacement ne mesure pas une durée. Une date de fait situe l’événement, même décrit ultérieurement. Une date de document situe la pièce lorsqu’on ne date pas séparément le fait. Une année ou un mois garde sa précision originale.</p><p>Une tâche est retenue à partir de deux libellés de dates distincts. Le troisième filtre écarte les exercices sans objet. Le dernier garde les seules exécutions dont le fait est daté. Un retrait écarte toutes les lignes citant la pièce, même en complément. Il ne prouve pas qu’elles seraient impossibles à documenter autrement.</p><p>Les quatre épreuves prévues portent sur le travail courant, un incident, la relève puis le maintien. Aucune série complète d’épreuves n’est disponible. Un point gris marque une exclusion du calcul. Sur les trois tâches avec exécutions répétées du corpus complet, deux ont des pièces principales distinctes. Dans les deux cas, elles viennent du même organisme.</p>" +
+        link(
+          "https://frontiere-observatoire-public.onrender.com/trajectoires.html",
+          "Explorer les 50 trajectoires",
+        ) +
+        " · " +
         link(docs, "Corpus et protocole") +
         " · " +
         link(docs + "/observations.csv", "Observations"),
