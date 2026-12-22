@@ -391,6 +391,10 @@ jobs:
 
       - name: Effectuer une recherche dans un vrai navigateur
         run: node --test tests/test_recherche_chromium.mjs
+      - name: Vérifier l’atlas autonome sans accès réseau
+        run: |
+          python3 -m scripts.atlas --autonome "$RUNNER_TEMP/atlas.html"
+          ATLAS_HTML="$RUNNER_TEMP/atlas.html" node --test tests/test_atlas.mjs
 
   conteneur:
     name: Conteneur
@@ -519,3 +523,50 @@ jobs:
           fi
           test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
           test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
+
+  atlas:
+    name: Diffusion de l’atlas autonome
+    needs: [tests, recrutements_integraux, commande_publique_integrale, index_public, navigateur, conteneur]
+    if: >-
+      github.repository == 'fraware/frontiere-interet-public' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      startsWith(github.event.head_commit.message, 'Diffuser l’atlas ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Assembler le fichier autonome
+        run: python3 -m scripts.atlas --autonome "$RUNNER_TEMP/Frontiere_Atlas_interactif.html"
+      - name: Contrôler le fichier distribué avant publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          titre=$(git log -1 --format=%s)
+          date=${titre#Diffuser l’atlas }
+          [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          tag="atlas-$date"
+          export GH_REPO="$GITHUB_REPOSITORY"
+          cd "$RUNNER_TEMP"
+          fichier=Frontiere_Atlas_interactif.html
+          sha256sum "$fichier" > SHA256SUMS.txt
+          test "$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          if ! gh release view "$tag" --json targetCommitish > cible.json; then
+            test -z "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
+            gh release create "$tag" "$fichier" SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
+              --title "Atlas de l’action publique · $date" \
+              --notes "Téléchargez **$fichier** et ouvrez-le dans un navigateur récent. Les trois explorations fonctionnent hors ligne. [Guide, données et limites](https://github.com/$GH_REPO/tree/$GITHUB_SHA/atlas)."
+          else
+            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' cible.json
+          fi
+          gh release download "$tag" --dir controle
+          cmp "$fichier" "controle/$fichier"
+          cmp SHA256SUMS.txt controle/SHA256SUMS.txt
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$tag" --draft=false --latest=false
+          fi
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"

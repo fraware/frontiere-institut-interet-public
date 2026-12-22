@@ -1,0 +1,93 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+import { readFile } from "node:fs/promises";
+
+test("Atlas hors ligne, sélection partagée, seuils et export", async (t) => {
+  const b = await chromium.launch({
+    executablePath: process.env.ATLAS_CHROMIUM || undefined,
+  });
+  t.after(() => b.close());
+  const p = await b.newPage({ offline: true });
+  p.setDefaultTimeout(5000);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (e) => {
+    if (e.type() === "error") errors.push(e.text());
+  });
+  await p.goto(
+    pathToFileURL(process.env.ATLAS_HTML || "site_frontiere/atlas.html").href,
+  );
+  await p.waitForSelector("#zone");
+  assert.match(await p.innerText("#note"), /4\s047.*0 hors cadre.*720 non/);
+  await p.click('#detail [data-key="75056"]');
+  assert.equal(await p.locator("#detail .list a").count(), 799);
+  await p.click('#detail [data-key="?"]');
+  assert.equal(await p.locator("#detail .list a").count(), 720);
+  await p.selectOption("#field", "2");
+  await p.selectOption("#zone", "om");
+  await p.fill("#query", "introuvable123");
+  assert.match(await p.innerText("#detail"), /0 communes/);
+  await p.click('[data-go="achats"]');
+  await p.waitForSelector("#role");
+  assert.match(await p.innerText("#detail"), /1 à 9 sur 27/);
+  await p.click('[data-key="next"]');
+  assert.match(await p.innerText("#detail"), /10 à 18/);
+  await p.click('[data-key="hop"]');
+  assert.equal(await p.inputValue("#role"), "1");
+  await p.selectOption("#type", "liens");
+  await p.waitForSelector("text=Hiérarchie administrative", {
+    state: "attached",
+  });
+  await p.waitForFunction(() =>
+    document.querySelector("#detail h2")?.innerText.includes("informatique"),
+  );
+  await p.fill("#query", "informatique");
+  await p.click('button[data-key^="new"]');
+  await p.click('[data-go="delais"]');
+  await p.waitForSelector("#seuil");
+  assert.match(await p.innerText("#detail"), /178,5 j → 183,5 j/);
+  assert.equal(await p.innerText(".num"), "0 sur 64");
+  await p.click('#legend [data-key="@180"]');
+  assert.equal(await p.innerText(".num"), "6 sur 64");
+  assert.match(await p.textContent("#chart"), /36 \/ 64.*30 \/ 64/);
+  await p.reload();
+  await p.waitForSelector(".num");
+  assert.equal(await p.innerText(".num"), "6 sur 64");
+  const [download] = await Promise.all([
+    p.waitForEvent("download"),
+    p.click("#image"),
+  ]);
+  const image = await readFile(await download.path());
+  assert.equal(image.readUInt32BE(16), 1680);
+  assert.ok(image.length > 30000);
+  await p.selectOption("#which", "premier");
+  await p.selectOption("#org", "CRE");
+  assert.match(await p.innerText("#detail"), /Aucun résultat/);
+  await p.setViewportSize({ width: 390, height: 844 });
+  for (const v of ["carte", "achats", "liens", "delais"]) {
+    await p.evaluate((v) => (location.hash = "vue=" + v), v);
+    await p.waitForSelector(
+      { carte: "#field", achats: "#role", liens: "#role", delais: "#org" }[v],
+    );
+    await p.waitForFunction(
+      (v) =>
+        new URLSearchParams(location.hash.slice(1)).get("vue") === v &&
+        document.querySelector("#chart svg") &&
+        (!["liens", "achats"].includes(v) ||
+          document.querySelector("#type")?.value === v),
+      v,
+    );
+    for (let i = 0; i < 2; i++) {
+      await p.click("#zoom");
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        v,
+      );
+    }
+  }
+  assert.deepEqual(errors, []);
+});

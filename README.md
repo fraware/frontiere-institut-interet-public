@@ -4,7 +4,7 @@
 
 Frontière est un projet de recherche de l’Institut pour l’intérêt public. Nous rapprochons les demandes, les avis, les décisions et les traces d’usage pour établir ce que les documents publics permettent de dater.
 
-[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
+[Observatoire public](https://frontiere-observatoire-public.onrender.com) · [Atlas interactif](atlas/README.md) · [Études](docs/INDEX.md#recherche) · [Données](docs/INDEX.md#données) · [Reproduction](docs/INDEX.md#reproduction) · [Versions](https://github.com/fraware/frontiere-interet-public/releases) · [Citation](CITATION.cff) · [Licences](REUTILISATION.md)
 
 ## Peut-on se fier à l’ordre des publications ?
 
@@ -13,6 +13,12 @@ Frontière est un projet de recherche de l’Institut pour l’intérêt public.
 Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes datés à un jour d’écart et parus à des dates distinctes, **18 334 paraissent dans l’ordre inverse**. Compter aussi les parutions simultanées fait passer la proportion de 32,3 % à 27,8 %.
 
 [Parcourir les six figures](figures/README.md) · [Examiner les dénominateurs](figures/README.md#02) · [Télécharger l’image](figures/png/paire.png)
+
+## Que change le choix de la date ?
+
+À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
+
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 

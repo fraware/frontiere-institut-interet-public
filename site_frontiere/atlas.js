@@ -1,0 +1,1322 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const green = "#006554",
+    ink = "#132f2c",
+    rust = "#ae401f",
+    muted = "#536f68",
+    light = "#c7d7cd",
+    paper = "#f7f8f3";
+  const git =
+    "https://github.com/fraware/frontiere-interet-public/blob/9b3d3aee0a2ffb24b189a672243bc0ffa4b68498/";
+  const fmt = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  const esc = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const fold = (s) =>
+    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/œ/g, "oe");
+  const short = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+  const link = (href, x) =>
+    '<a target="_blank" rel="noopener noreferrer" href="' +
+    esc(href) +
+    '">' +
+    esc(x) +
+    " ↗</a>";
+  const txt = (x, y, s, size = 16, c = ink, anchor = "start", w = 400) =>
+    '<text x="' +
+    x +
+    '" y="' +
+    y +
+    '" font-size="' +
+    size +
+    '" fill="' +
+    c +
+    '" text-anchor="' +
+    anchor +
+    '" font-weight="' +
+    w +
+    '">' +
+    esc(s) +
+    "</text>";
+  const circle = (x, y, r, c, extra = "") =>
+    '<circle cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" r="' +
+    r +
+    '" fill="' +
+    c +
+    '" ' +
+    extra +
+    "/>";
+  const path = (d, c, w = 1, extra = "") =>
+    '<path d="' +
+    d +
+    '" stroke="' +
+    c +
+    '" stroke-width="' +
+    w +
+    '" fill="none" ' +
+    extra +
+    "/>";
+  const key = (id, label) =>
+    'data-key="' + esc(id) + '" data-label="' + esc(label) + '"';
+  const item = (id, label, num, active = false) =>
+    '<button class="item" data-key="' +
+    esc(id) +
+    '" aria-pressed="' +
+    active +
+    '"><span>' +
+    esc(label) +
+    "</span><span>" +
+    esc(num) +
+    "</span></button>";
+  const row = (s, a) =>
+    '<div class="row"><h3>' + esc(s) + "</h3>" + a + "</div>";
+  const opt = (id, title, choices, def, wide = false) =>
+    '<label class="' +
+    (wide ? "grow" : "") +
+    '">' +
+    title +
+    '<select id="' +
+    id +
+    '">' +
+    choices
+      .map(
+        ([v, t]) =>
+          '<option value="' +
+          esc(v) +
+          '" ' +
+          (String(v) === String(def) ? "selected" : "") +
+          ">" +
+          esc(t) +
+          "</option>",
+      )
+      .join("") +
+    "</select></label>";
+  const search = (val, placeholder) =>
+    '<label class="grow">Rechercher<input id="query" type="search" maxlength="100" placeholder="' +
+    esc(placeholder) +
+    '" value="' +
+    esc(val) +
+    '"></label>';
+  const series = (rows, k) => {
+    const a = new Map();
+    for (const r of rows) {
+      const id = r[k];
+      if (!a.has(id)) a.set(id, []);
+      a.get(id).push(r);
+    }
+    return a;
+  };
+  const cache = {};
+  async function load(id) {
+    if (!cache[id])
+      cache[id] = (async () => {
+        const bytes = Uint8Array.from(atob(window.atlasData[id]), (c) =>
+          c.charCodeAt(0),
+        );
+        const s = new Blob([bytes])
+          .stream()
+          .pipeThrough(new DecompressionStream("gzip"));
+        return new Response(s).json();
+      })();
+    return cache[id];
+  }
+  let view,
+    params,
+    select,
+    caption,
+    stamp = 0;
+  const val = (k, def = "") => params.get(k) ?? def;
+  function state(changes) {
+    for (const [k, v] of Object.entries(changes))
+      if (v == null || v === "") params.delete(k);
+      else params.set(k, v);
+    try {
+      history.replaceState(null, "", "#" + params);
+    } catch {
+      /* Le fichier reste utilisable dans une vue isolée. */
+    }
+    $("message").textContent = "";
+  }
+  function chart(body, h, desc, foot) {
+    caption = desc;
+    $("chart").innerHTML =
+      '<svg role="img" aria-label="' +
+      esc(desc) +
+      '" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" viewBox="0 0 760 ' +
+      h +
+      '"><title>' +
+      esc(desc) +
+      "</title>" +
+      body +
+      "</svg>";
+    $("note").textContent = foot;
+    $("hover").hidden = true;
+  }
+  function header(title, tag, intro, method) {
+    $("title").textContent = title;
+    $("tag").textContent = tag;
+    $("intro").textContent = intro;
+    $("method").innerHTML = method;
+    document.title = title + " · Frontière";
+  }
+  function mapView(d) {
+    const { points, rows, fields, fond } = d;
+    header(
+      "Où la recherche est-elle implantée ?",
+      "01   /   Répertoire national des structures de recherche",
+      "Choisissez une discipline, puis une commune. Les disques situent les structures de recherche à partir de leur adresse déclarée. Une discipline publiée ne garantit ni expertise opérationnelle ni disponibilité.",
+      "<p>Registre du 8 octobre 2026. Une structure compte une fois par sélection. Plusieurs disciplines peuvent figurer sur une même fiche. Seule la classification « domaine scientifique » est utilisée. Le filtre textuel porte sur les noms, sigles, identifiants, communes et codes postaux.</p><p>Le point est celui de la mairie de la commune, pas du laboratoire. Le fond représente les mairies géolocalisées de l’Annuaire, en projection équirectangulaire corrigée au parallèle central. Les cinq encarts ultramarins ont des échelles distinctes. Les codes ambigus, les adresses manquantes et les territoires hors champ restent dans la liste.</p><p>" +
+        link(git + "institutionnel/entites/rnsr", "Registre de la recherche") +
+        " · " +
+        link(
+          git.replace("9b3d3aee0a2ffb24b189a672243bc0ffa4b68498", "main") +
+            "scripts/atlas.py",
+          "Appariement et sources",
+        ) +
+        "</p>",
+    );
+    $("tools").innerHTML =
+      opt(
+        "field",
+        "Discipline",
+        [
+          ["", "Tous les domaines"],
+          ...fields.map((f, i) => [i, f]),
+          ["x", "Domaine absent"],
+        ],
+        val("f"),
+        true,
+      ) +
+      search(val("q"), "Structure, ville ou identifiant") +
+      opt(
+        "zone",
+        "Cadrage",
+        [
+          ["", "France"],
+          ["idf", "Île-de-France"],
+          ["om", "Outre-mer"],
+        ],
+        val("z"),
+      );
+    const names = rows.map((r) => fold(r.slice(0, 6).join(" ")));
+    const boxes = {
+      FR: [-5.5, 10, 41, 51.35],
+      971: [-61.85, -61, 15.78, 16.58],
+      972: [-61.27, -60.79, 14.38, 14.92],
+      973: [-55, -51.5, 2.9, 5.9],
+      974: [55.12, 55.88, -21.45, -20.84],
+      976: [45, 45.33, -13.02, -12.58],
+    };
+    const noms = [
+      "Guadeloupe",
+      "Martinique",
+      "Guyane",
+      "La Réunion",
+      "Mayotte",
+    ];
+    let oldZone, positions, back;
+    function projection(z) {
+      const frames = {},
+        bounds = z === "idf" ? [1.4, 3.6, 48.1, 49.3] : boxes.FR;
+      if (z !== "om") frames.FR = [bounds, 20, 5, 720, z ? 590 : 473];
+      back = "";
+      if (z !== "idf")
+        for (const [i, k] of ["971", "972", "973", "974", "976"].entries()) {
+          const x = z ? (i % 3) * 252 + 4 : i * 152 + 2,
+            y = z ? Math.floor(i / 3) * 290 + 35 : 493,
+            w = z ? 244 : 148,
+            h = z ? 219 : 91;
+          frames[k] = [boxes[k], x, y, w, h];
+          back += txt(
+            x + w / 2,
+            y + h + 20,
+            noms[i],
+            z ? 19 : 15,
+            muted,
+            "middle",
+          );
+        }
+      positions = {};
+      for (const [k, [[a, b, c, e], x, y, w, h]] of Object.entries(frames)) {
+        const t = Math.cos(((c + e) * Math.PI) / 360),
+          s = Math.min(w / ((b - a) * t), h / (e - c));
+        function xy([u, v]) {
+          return u < a || u > b || v < c || v > e
+            ? null
+            : [
+                Math.round(x + w / 2 + (u - (a + b) / 2) * s * t),
+                Math.round(y + h / 2 - (v - (c + e) / 2) * s),
+              ];
+        }
+        const coords = new Set();
+        for (const p of fond[k]) {
+          const v = xy(p);
+          if (v) coords.add(v.join(" "));
+        }
+        back += path(
+          [...coords].map((v) => "M" + v + "h.3").join(""),
+          "#b2c9bc",
+          k === "FR" && !z ? 1.5 : 3,
+          'stroke-linecap="round"',
+        );
+        for (const [id, [, u, v]] of Object.entries(points)) {
+          if ((id.startsWith("97") ? id.slice(0, 3) : "FR") === k) {
+            const pos = xy([u, v]);
+            if (pos) positions[id] = pos;
+          }
+        }
+      }
+      oldZone = z;
+    }
+    function draw() {
+      const f = $("field").value,
+        q = $("query").value,
+        z = $("zone").value;
+      state({ q, f, z });
+      if (oldZone !== z) projection(z);
+      const needle = fold(q.trim());
+      const hits = rows.filter(
+        (r, i) =>
+          (!f || (f === "x" ? !r[6].length : r[6].includes(+f))) &&
+          names[i].includes(needle),
+      );
+      const g = series(hits, 3),
+        missing = g.get("") || [];
+      g.delete("");
+      const cities = [...g.keys()]
+        .filter((k) => positions[k])
+        .sort(
+          (a, b) => g.get(b).length - g.get(a).length || a.localeCompare(b),
+        );
+      const shown = cities.reduce((n, k) => n + g.get(k).length, 0);
+      let sel = val("ville");
+      if (sel !== "?" && !cities.includes(sel)) sel = "";
+      const layers = [],
+        labels = [],
+        occupied = [];
+      for (const id of cities) {
+        const [x, y] = positions[id],
+          n = g.get(id).length,
+          name = points[id][0];
+        const r = Math.sqrt(n) * 1.12 * (z ? 1.55 : 1);
+        const desc = name + " · " + fmt(n);
+        layers.push(
+          "<g " +
+            key(id, desc) +
+            ">" +
+            circle(x, y, Math.max(7, r), "transparent") +
+            circle(
+              x,
+              y,
+              r,
+              sel === id ? rust : green,
+              'fill-opacity=".75" stroke="#fff" stroke-width=".55"',
+            ) +
+            (id === sel
+              ? circle(
+                  x,
+                  y,
+                  r + 4,
+                  "none",
+                  'stroke="' + rust + '" stroke-width="2"',
+                )
+              : "") +
+            "</g>",
+        );
+        if (
+          y < 485 &&
+          (!z || z === "idf") &&
+          (labels.length < 9 || sel === id)
+        ) {
+          const left = x > 510,
+            xx = x + (left ? -1 : 1) * (r + 6),
+            wid = name.length * 9 + 10;
+          const rect = [
+            xx - (left ? wid : 0),
+            y - 13,
+            xx + (left ? 0 : wid),
+            y + 11,
+          ];
+          if (
+            rect[0] > 2 &&
+            rect[2] < 758 &&
+            y > 16 &&
+            !occupied.some(
+              ([a, b, c, e]) =>
+                rect[0] < c && rect[2] > a && rect[1] < e && rect[3] > b,
+            )
+          ) {
+            occupied.push(rect);
+            labels.push(
+              '<g pointer-events="none" stroke="' +
+                paper +
+                '" stroke-width="4" paint-order="stroke">' +
+                txt(xx, y + 5, name, 17, ink, left ? "end" : "start", 600) +
+                "</g>",
+            );
+          }
+        }
+      }
+      $("legend").textContent =
+        "Aire proportionnelle au nombre de structures · Fond gris ponctué par les mairies";
+      chart(
+        back + layers.reverse().join("") + labels.join(""),
+        620,
+        $("field").selectedOptions[0].text +
+          (q ? " · " + short(q, 26) : "") +
+          " · " +
+          fmt(shown) +
+          " sur " +
+          fmt(hits.length) +
+          " dans le cadre · " +
+          missing.length +
+          " non localisées" +
+          (sel && sel !== "?"
+            ? " · " + points[sel][0] + " (" + g.get(sel).length + ")"
+            : ""),
+        fmt(shown) +
+          " structures dans le cadre · " +
+          fmt(hits.length - missing.length - shown) +
+          " hors cadre · " +
+          fmt(missing.length) +
+          " non localisées. Les territoires ultramarins sont à des échelles distinctes.",
+      );
+      const list = sel === "?" ? missing : g.get(sel);
+      $("detail").innerHTML =
+        '<div class="eyebrow">' +
+        fmt(hits.length) +
+        " structures sélectionnées</div><h2>" +
+        (sel === "?"
+          ? "Localisation indéterminée"
+          : sel
+            ? esc(points[sel][0])
+            : cities.length + " communes dans le cadre") +
+        "</h2>" +
+        (sel
+          ? '<button class="tinybtn" data-key="">← Toutes les communes</button>'
+          : '<p class="muted">Sélectionnez un disque ou un nom pour ouvrir les fiches du registre.</p>') +
+        (sel !== "?"
+          ? item("?", "Examiner les fiches non localisées", missing.length)
+          : "") +
+        (list
+          ? "<h3>" +
+            fmt(list.length) +
+            ' fiches</h3><div class="list">' +
+            list
+              .map(
+                (r) =>
+                  '<div class="item"><div>' +
+                  link(
+                    git +
+                      "institutionnel/entites/rnsr/" +
+                      r[7] +
+                      ".jsonl#L" +
+                      r[8],
+                    r[1],
+                  ) +
+                  "<br><small>" +
+                  esc([r[2], r[0], r[4], r[5]].filter(Boolean).join(" · ")) +
+                  "</small><br><small>" +
+                  esc(
+                    r[6].map((i) => fields[i]).join(" · ") || "Domaine absent",
+                  ) +
+                  "</small>" +
+                  (sel === "?"
+                    ? '<br><small class="rust">' +
+                      (!r[4]
+                        ? "Commune absente"
+                        : !/^\d{5}$/.test(r[5])
+                          ? "Code postal absent ou hors format"
+                          : "Aucune correspondance unique dans le périmètre") +
+                      "</small>"
+                    : "") +
+                  "</div></div>",
+              )
+              .join("") +
+            "</div>"
+          : '<div class="list">' +
+            cities
+              .map((k) => item(k, points[k][0] + " · " + k, g.get(k).length))
+              .join("") +
+            "</div>") +
+        '<h3>Explorer une autre échelle</h3><div class="actions"><button data-key="@idf">Île-de-France</button><button data-key="@om">Outre-mer</button><button data-key="@">France</button></div>';
+    }
+    select = (k) => {
+      if (k.startsWith("@")) {
+        $("zone").value = k.slice(1);
+        state({ ville: null });
+      } else state({ ville: k });
+      draw();
+    };
+    $("tools").oninput = () => {
+      state({ ville: null });
+      draw();
+    };
+    draw();
+  }
+  const measure = document.createElement("canvas").getContext("2d");
+  function wrapped(label, x, y, width, limit, color) {
+    measure.font = "bold 15px Arial";
+    const lines = [];
+    let line = "";
+    for (const word of label.split(" ")) {
+      const candidate = line ? line + " " + word : word;
+      if (line && measure.measureText(candidate).width > width) {
+        lines.push(line);
+        line = word;
+      } else line = candidate;
+    }
+    if (line) lines.push(line);
+    const count = Math.min(limit, lines.length);
+    return lines
+      .slice(0, count)
+      .map((l, i) => {
+        let shown = l + (i === count - 1 && lines.length > limit ? "…" : "");
+        while (shown.length > 1 && measure.measureText(shown).width > width)
+          shown = shown.slice(0, -2) + "…";
+        return txt(
+          x,
+          y + 5 + (i - (count - 1) / 2) * 17,
+          shown,
+          15,
+          color,
+          "start",
+          700,
+        );
+      })
+      .join("");
+  }
+  function graphView(data, achats) {
+    const names = data.ids
+      ? Object.fromEntries(data.ids.map((k, i) => [k, data.labels[i]]))
+      : data.labels;
+    const edges = data.ids
+      ? data.arcs.map(([a, b, ...rest]) => [data.ids[a], data.ids[b], ...rest])
+      : data.arcs;
+    const dirs = achats
+      ? ["Acheteur", "Fournisseur"]
+      : ["Service rattaché", "Service de tutelle"];
+    const index = [0, 1].map((n) => {
+      const m = series(edges, n);
+      for (const [k, v] of m) m.set(k, series(v, 1 - n));
+      return m;
+    });
+    const nb = [...index[0].values()].reduce((s, m) => s + m.size, 0);
+    const start = achats
+      ? "130018351"
+      : "FRONTIERE-INST-DILA-1774A61B-42E1-4272-B6BB-7BA4CC44B8AC";
+    header(
+      achats
+        ? "Qui achète auprès de qui ?"
+        : "À qui ce service est-il rattaché ?",
+      "02   /   " +
+        (achats
+          ? "Attributions de marchés · 1ᵉʳ sept. au 19 déc. 2026"
+          : "Organisation administrative · Octobre 2026"),
+      achats
+        ? "Suivez les liens entre acheteurs et fournisseurs. Sélectionnez un fournisseur pour retrouver les autres acheteurs qui le citent."
+        : "Parcourez les rattachements directs dans les deux sens. Sélectionnez un service pour lire la relation déclarée et poursuivre le parcours.",
+      achats
+        ? "<p>Sur " +
+            fmt(data.audit.lignes) +
+            " lignes archivées, " +
+            fmt(data.audit.attribue) +
+            " portent la décision « attribué ». Les " +
+            fmt(edges.length) +
+            " lignes retenues donnent " +
+            fmt(nb) +
+            " paires distinctes. Les deux SIREN doivent être uniques dans leurs cellules, distincts, reconnus par la source et associés à un nom et à une catégorie juridique retenue. Les groupements à identifiants multiples sont écartés. La couverture est partielle.</p><p>Un lien représente une cooccurrence dans un avis d’attribution. Plusieurs lots ou versions peuvent concerner une même paire. Le nombre d’avis distincts mesure la fréquence de citation dans cet extrait. Il laisse ouverts les montants exécutés, la substituabilité et le degré de dépendance. " +
+            link(
+              git + "institutionnel/marches_attribues/manifest.json",
+              "Inventaire des sources",
+            ) +
+            "</p>"
+        : "<p>Les " +
+            fmt(edges.length) +
+            " mentions DEPEND_DE des deux annuaires de la DILA décrivent " +
+            fmt(nb) +
+            " relations orientées distinctes. Les rattachements multiples sont conservés. Une relation administrative ne démontre ni transfert de fonds ni collaboration. Les liens ne sont pas joints aux attributions sur la base de noms similaires.</p><p>" +
+            link(git + "institutionnel/relations", "Relations publiées") +
+            "</p>",
+    );
+    const initial = val("id", start);
+    let role = val("sens", achats ? "0" : "1") === "1" ? 1 : 0;
+    let focus = index[role].has(initial) ? initial : [...index[role].keys()][0];
+    let chosen = val("lien"),
+      page = Number(val("page")) || 0;
+    $("tools").innerHTML =
+      opt(
+        "type",
+        "Registre",
+        [
+          ["achats", "Avis d’attribution"],
+          ["liens", "Hiérarchie administrative"],
+        ],
+        achats ? "achats" : "liens",
+      ) +
+      opt(
+        "role",
+        "Point de départ",
+        dirs.map((v, i) => [i, v]),
+        role,
+      ) +
+      search("", "Nom ou identifiant");
+    const name = (k) => names[k];
+    function draw() {
+      const m = index[role].get(focus),
+        rev = index[1 - role];
+      const count = (k) =>
+        achats ? new Set(m.get(k).map((e) => e[4])).size : m.get(k).length;
+      const keys = [...m.keys()].sort(
+        (a, b) =>
+          rev.get(b).size - rev.get(a).size ||
+          name(a).localeCompare(name(b), "fr"),
+      );
+      const limit = 9;
+      page = Math.max(
+        0,
+        Math.min(Math.floor((keys.length - 1) / limit), Math.trunc(page)),
+      );
+      const visible = keys.slice(page * limit, (page + 1) * limit);
+      if (!visible.includes(chosen)) chosen = visible[0];
+      const others = [...rev.get(chosen).keys()]
+        .filter((k) => k !== focus)
+        .sort((a, b) => name(a).localeCompare(name(b), "fr"));
+      state({ id: focus, sens: role, lien: chosen, page: page || null });
+      const q = fold($("query").value.trim());
+      document.querySelector(".grid").classList.toggle("searching", !!q);
+      let svg =
+        txt(10, 32, dirs[role], 16, green, "start", 700) +
+        txt(
+          285,
+          32,
+          dirs[1 - role] + " · " + keys.length,
+          16,
+          green,
+          "start",
+          700,
+        ) +
+        txt(
+          560,
+          32,
+          role
+            ? achats
+              ? "Autres fournisseurs"
+              : "Autres tutelles"
+            : achats
+              ? "Autres acheteurs"
+              : "Autres services",
+          16,
+          rust,
+          "start",
+          700,
+        );
+      const pos = (i, n) =>
+        n === 1 ? 283 : 283 + (i - (n - 1) / 2) * Math.min(89, 420 / (n - 1));
+      const cy = pos(visible.indexOf(chosen), visible.length);
+      for (const [j, k] of others.slice(0, 9).entries()) {
+        const y = pos(j, Math.min(9, others.length));
+        svg += path(
+          "M476 " + cy + " C515 " + cy + " 512 " + y + " 548 " + y,
+          rust,
+          1.8,
+        );
+        svg +=
+          "<g " +
+          key("alt" + k, name(k)) +
+          ">" +
+          circle(548, y, 5, rust) +
+          wrapped(name(k), 561, y, 190, 2, ink) +
+          '<rect x="535" y="' +
+          (y - 20) +
+          '" width="220" height="40" fill="transparent"/></g>';
+      }
+      if (!others.length) svg += txt(565, 285, "Aucun autre lien", 16, muted);
+      if (others.length > 9)
+        svg += txt(
+          552,
+          541,
+          "+ " + (others.length - 9) + " dans la liste",
+          15,
+          rust,
+        );
+      for (const [j, k] of visible.entries()) {
+        const y = pos(j, visible.length),
+          active = k === chosen;
+        svg += path(
+          "M164 283 C225 283 203 " + y + " 268 " + y,
+          active ? green : "#9ebfb3",
+          active ? 3 : 1.6,
+        );
+        svg +=
+          "<g " +
+          key("via" + k, name(k)) +
+          '><rect x="268" y="' +
+          (y - 21) +
+          '" width="208" height="42" rx="4" fill="' +
+          (active ? green : "#e2ece5") +
+          '"/>' +
+          wrapped(
+            name(k).replace(/^Centre de recherche INRIA - /, "INRIA · "),
+            278,
+            y,
+            189,
+            2,
+            active ? "white" : ink,
+          ) +
+          "</g>";
+      }
+      svg +=
+        circle(164, 283, 7, green) +
+        wrapped(name(focus), 8, 283, 138, 7, green);
+      $("legend").textContent =
+        fmt(nb) +
+        " liens distincts · " +
+        fmt(Object.keys(names).length) +
+        " entités · Trait = relation directe";
+      chart(
+        svg,
+        565,
+        short(name(focus), 47) +
+          " · " +
+          keys.length +
+          " liens directs · " +
+          short(name(chosen), 42),
+        "De gauche à droite, le point de départ, ses voisins directs et les autres entités liées au voisin sélectionné. Le trait épais indique votre sélection. Aucun montant ni degré de dépendance ne se déduit de ces liens.",
+      );
+      let result =
+        '<div class="eyebrow">' +
+        dirs[role] +
+        "</div><h2>" +
+        esc(name(focus)) +
+        "</h2>";
+      if (q) {
+        const finds = [...index[role].keys()]
+          .filter((k) => fold(names[k] + " " + k).includes(q))
+          .sort((a, b) => index[role].get(b).size - index[role].get(a).size);
+        result =
+          "<h3>" +
+          fmt(finds.length) +
+          ' résultats · liens directs</h3><div class="list">' +
+          finds
+            .slice(0, 150)
+            .map((k) =>
+              item(
+                "new" + k,
+                name(k) + " · " + k.slice(-9),
+                index[role].get(k).size,
+              ),
+            )
+            .join("") +
+          "</div><small>" +
+          (finds.length > 150
+            ? "150 premiers résultats. Précisez le nom."
+            : "") +
+          "</small>" +
+          item("end", "Fermer la recherche", "×");
+      } else {
+        const refs = m.get(chosen);
+        result +=
+          "<small>" +
+          esc(focus) +
+          "</small>" +
+          row(
+            "Liens " +
+              (page * limit + 1) +
+              " à " +
+              (page * limit + visible.length) +
+              " sur " +
+              keys.length,
+            keys.length > limit
+              ? '<div><button class="tinybtn" data-key="prev" aria-label="Précédents">←</button> <button class="tinybtn" data-key="next" aria-label="Suivants">→</button></div>'
+              : "",
+          );
+        result +=
+          '<div class="callout"><strong>' +
+          esc(name(chosen)) +
+          "</strong><br><small>" +
+          esc(chosen) +
+          "</small><p>" +
+          (achats ? "Avis distincts · " : "Mentions · ") +
+          count(chosen) +
+          "<br>Autres liens · " +
+          others.length +
+          '</p></div><button data-key="hop">Poursuivre depuis cette entité →</button><details open><summary>Pièces de cette relation (' +
+          refs.length +
+          ')</summary><div class="list">';
+        for (const e of refs) {
+          const href =
+            git +
+            "institutionnel/" +
+            (achats
+              ? "marches_attribues/quotidiens/" + e[2] + ".csv"
+              : "relations/" + e[2] + ".jsonl") +
+            "#L" +
+            e[3];
+          result +=
+            '<div class="item">' +
+            link(
+              href,
+              achats
+                ? e[4] + " · " + (e[5] || "lot non précisé") + " · " + e[2]
+                : "DILA · " + e[2] + " · ligne " + e[3],
+            ) +
+            "</div>";
+        }
+        result +=
+          '</div></details><h3>Voisins directs · autres liens par voisin</h3><div class="list">' +
+          visible
+            .map((k) =>
+              item("via" + k, name(k), rev.get(k).size - 1, k === chosen),
+            )
+            .join("") +
+          "</div>";
+        if (others.length)
+          result +=
+            '<h3>Autres liens de la sélection</h3><div class="list">' +
+            others.map((k) => item("alt" + k, name(k), "→")).join("") +
+            "</div>";
+      }
+      $("detail").innerHTML = result;
+    }
+    function move(id, r) {
+      role = r;
+      focus = id;
+      page = 0;
+      chosen = "";
+      $("role").value = r;
+      $("query").value = "";
+      draw();
+    }
+    select = (k) => {
+      if (k === "hop") return move(chosen, 1 - role);
+      if (k.startsWith("new") || k.startsWith("alt"))
+        return move(k.slice(3), role);
+      if (k === "next") page++;
+      if (k === "prev") page--;
+      if (k.startsWith("via")) chosen = k.slice(3);
+      $("query").value = "";
+      draw();
+    };
+    $("tools").oninput = (e) => {
+      if (e.target.id === "type") return go(e.target.value);
+      if (e.target.id === "role") return move(chosen, 1 - role);
+      draw();
+    };
+    draw();
+  }
+  function delayView(rows) {
+    header(
+      "Un même avis, deux calendriers",
+      "03   /   Journal officiel · 16 novembre au 13 décembre 2026",
+      "Déplacez le seuil pour comparer le délai jusqu’à l’acte et le délai jusqu’à sa publication. Chaque signe représente un couple acte-organisme. Le seuil du protocole est de 30 jours.",
+      "<p>Les 24 numéros étudiés contiennent 1 536 décrets et arrêtés. 91 actes citent un avis repéré de l’un des six organismes, un décret en cite deux. Les visas sont extraits automatiquement et attendent une relecture indépendante. Une citation laisse la date du premier usage inconnue.</p><p>Le délai est calculé en jours calendaires depuis le dernier avis cité ou, en analyse de sensibilité, le premier. Une clause sans date exclut tout le couple du calcul ponctuel. Pour les bornes des effectifs, chaque date manquante varie indépendamment jusqu’au jour de l’acte. Le dernier avis se situe au plus tôt au dernier avis connu. Le premier se situe au plus tard au premier avis connu. En l’absence de date connue, l’ancienneté est indéterminée. La date de publication ajoute le décalage connu. Les deux extrêmes sont des bornes logiques, distinctes d’un intervalle de confiance.</p><p>" +
+        link(git + "donnees/jorf/PROTOCOLE.md", "Plan initial") +
+        " · " +
+        link(git + "donnees/jorf/citations.csv", "Citations") +
+        " · " +
+        link(git + "docs/DELAIS_AVIS_JORF.md", "Article et démonstration") +
+        "</p>",
+    );
+    const h = Math.min(365, Math.max(0, Math.floor(Number(val("h", 30)) || 0)));
+    $("tools").innerHTML =
+      opt(
+        "org",
+        "Organisme",
+        [
+          ["", "Tous"],
+          ...["HAS", "CNEN", "CNIL", "ANSES", "ARCEP", "CRE"].map((x) => [
+            x,
+            x,
+          ]),
+        ],
+        val("org"),
+      ) +
+      opt(
+        "which",
+        "Avis de référence",
+        [
+          ["dernier", "Dernier avis"],
+          ["premier", "Premier avis"],
+        ],
+        val("a"),
+      ) +
+      opt(
+        "week",
+        "Publication",
+        [
+          ["", "Quatre semaines"],
+          ["0", "16 – 22 nov."],
+          ["1", "23 – 29 nov."],
+          ["2", "30 nov. – 6 déc."],
+          ["3", "7 – 13 déc."],
+        ],
+        val("w"),
+      ) +
+      '<label class="grow"><span id="days"></span><input id="seuil" type="range" min="0" max="365" value="' +
+      h +
+      '"></label>';
+    const date = (s) => new Date(s + "T00:00:00Z");
+    const diff = (a, b) => (date(b) - date(a)) / 86400000;
+    const median = (arr) => {
+      const s = arr.slice().sort((a, b) => a - b);
+      return s.length
+        ? fmt(
+            (s[Math.floor(s.length / 2)] + s[Math.floor((s.length - 1) / 2)]) /
+              2,
+          ) + " j"
+        : "—";
+    };
+    function draw() {
+      const o = $("org").value,
+        a = $("which").value,
+        w = $("week").value,
+        t = +$("seuil").value;
+      state({ h: t, org: o, a, w });
+      $("days").textContent =
+        "Seuil inclus · " +
+        t +
+        " jours" +
+        (t === 30 ? " · protocole" : " · exploration");
+      const pool = rows
+        .filter(
+          (r) =>
+            (!o || r.org === o) &&
+            (w === "" || Math.floor(diff("2026-11-16", r.pub) / 7) === +w),
+        )
+        .map((r) => {
+          const first = a === "premier",
+            when = r.dates.at(first ? 0 : -1);
+          const v = when ? diff(when, r.acte) : null;
+          const lo = r.manque ? (first ? (v ?? 0) : 0) : v,
+            hi = r.manque ? (first ? Infinity : (v ?? Infinity)) : v;
+          const status = r.manque ? 3 : v > t ? 2 : v + r.g > t ? 1 : 0;
+          return { ...r, when, v, lo, hi, status, k: r.id + "-" + r.org };
+        })
+        .sort(
+          (x, y) =>
+            Number(x.manque) - Number(y.manque) ||
+            x.v - y.v ||
+            x.k.localeCompare(y.k),
+        );
+      const ok = pool.filter((x) => !x.manque),
+        n = pool.length;
+      const counts = [0, 1, 2, 3].map(
+        (i) => pool.filter((x) => x.status === i).length,
+      );
+      const names = [
+        "Acte et publication dans le délai",
+        "Publication seule au-delà du seuil",
+        "Acte et publication au-delà",
+        "Date d’avis incomplète",
+      ];
+      const colors = [green, rust, "#94aaa2", "url(#hatch)"];
+      const chosen =
+        pool.find((x) => x.k === val("ligne")) ||
+        pool.find((x) => x.status === 1) ||
+        ok[Math.max(0, counts[0] - 1)] ||
+        pool[0];
+      let svg =
+        '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#688079" stroke-width="2.5"/></pattern></defs>';
+      for (const [j, label] of [
+        "Jusqu’à l’acte",
+        "Jusqu’à la publication",
+      ].entries()) {
+        const y = 42 + j * 62,
+          v = counts[0] + (1 - j) * counts[1];
+        svg +=
+          txt(12, y, label, 18, ink, "start", 600) +
+          '<rect x="223" y="' +
+          (y - 20) +
+          '" width="410" height="23" fill="#e1e9e3"/>';
+        if (ok.length)
+          svg +=
+            '<rect x="223" y="' +
+            (y - 20) +
+            '" width="' +
+            (410 * counts[0]) / ok.length +
+            '" height="23" fill="' +
+            green +
+            '"/>';
+        if (ok.length && !j)
+          svg +=
+            '<rect x="' +
+            (223 + (410 * counts[0]) / ok.length) +
+            '" y="' +
+            (y - 20) +
+            '" width="' +
+            (410 * counts[1]) / ok.length +
+            '" height="23" fill="' +
+            rust +
+            '"/>';
+        svg += txt(
+          746,
+          y,
+          ok.length ? v + " / " + ok.length : "—",
+          24,
+          ink,
+          "end",
+          600,
+        );
+      }
+      pool.forEach((v, i) => {
+        const x = 34 + (i % 16) * 46,
+          y = 166 + Math.floor(i / 16) * 43;
+        svg +=
+          "<g " +
+          key(
+            v.k,
+            v.org +
+              " · " +
+              (v.manque
+                ? "Date incomplète"
+                : v.v + " → " + (v.v + v.g) + " jours"),
+          ) +
+          ">" +
+          circle(x, y, 21, "transparent") +
+          (v.status === 1
+            ? '<rect x="' +
+              (x - 12) +
+              '" y="' +
+              (y - 12) +
+              '" width="24" height="24" fill="' +
+              rust +
+              '"/>'
+            : circle(x, y, 13, colors[v.status])) +
+          (v === chosen
+            ? circle(x, y, 18, "none", 'stroke="' + ink + '" stroke-width="2"')
+            : "") +
+          "</g>";
+      });
+      const base = n ? 166 + Math.ceil(n / 16) * 43 : 205;
+      if (!n)
+        svg += txt(12, 164, "Aucun couple recensé dans cette sélection.", 21);
+      names.forEach((s, i) => {
+        const x = (i % 2) * 375 + 20,
+          y = base + Math.floor(i / 2) * 39;
+        svg +=
+          (i === 1
+            ? '<rect x="' +
+              (x - 8) +
+              '" y="' +
+              (y - 14) +
+              '" width="16" height="16" fill="' +
+              rust +
+              '"/>'
+            : circle(x, y - 6, 9, colors[i])) +
+          txt(x + 20, y, counts[i] + "  " + s, 17, ink);
+      });
+      $("legend").innerHTML =
+        "<span>Comparer les seuils</span>" +
+        [7, 14, 30, 60, 90, 180]
+          .map(
+            (v) =>
+              '<button class="tinybtn" data-key="@' +
+              v +
+              '" aria-pressed="' +
+              (v === t) +
+              '">' +
+              v +
+              " j</button>",
+          )
+          .join("");
+      // Balayage de tous les seuils entiers, à dénominateur constant.
+      if (ok.length) {
+        const curve = Array.from(
+          { length: 366 },
+          (_, h) => ok.filter((r) => r.v <= h && h < r.v + r.g).length,
+        );
+        const max = Math.max(1, ...curve),
+          bottom = base + 204;
+        svg += txt(
+          12,
+          base + 92,
+          "Combien de cas basculent à chaque seuil ?",
+          19,
+          ink,
+          "start",
+          700,
+        );
+        svg +=
+          txt(12, bottom + 4, "0", 15, muted) +
+          txt(12, bottom - 82, max, 15, muted);
+        svg += path(
+          "M40 " + (bottom - 86) + "h695 M40 " + bottom + "h695",
+          light,
+        );
+        const X = (h) => 40 + 1.9 * h;
+        for (const h of [0, 30, 90, 180, 270, 365])
+          svg += txt(X(h), bottom + 25, h + " j", 15, muted, "middle");
+        curve.forEach((v, h) => {
+          if (v)
+            svg += path(
+              "M" + X(h) + " " + bottom + "v-" + (86 * v) / max,
+              rust,
+              1.9,
+            );
+        });
+        svg +=
+          path("M" + X(t) + " " + (bottom + 2) + "v-94", ink, 1.5) +
+          circle(X(t), bottom - (86 * curve[t]) / max, 5, ink);
+        for (let h = 0; h <= 365; h++)
+          svg +=
+            "<rect " +
+            key("@" + h, h + " j · " + curve[h] + " sur " + ok.length) +
+            ' x="' +
+            (X(h) - 0.95) +
+            '" y="' +
+            (bottom - 94) +
+            '" width="1.91" height="99" fill="transparent"/>';
+      }
+      chart(
+        svg,
+        base + (ok.length ? 244 : 64),
+        (o || "Six organismes") +
+          " · " +
+          a +
+          " avis · " +
+          $("week").selectedOptions[0].text +
+          " · " +
+          t +
+          " j · " +
+          counts[1] +
+          (counts[1] > 1 ? " changements sur " : " changement sur ") +
+          ok.length,
+        "Les barres portent sur les couples entièrement datés. Les signes suivent l’ancienneté de l’avis à la date de l’acte, puis les cas incomplets. Chaque pic indique combien de couples franchissent le seuil entre acte et publication.",
+      );
+      if (!n) {
+        $("detail").innerHTML =
+          "<h2>Aucun résultat</h2><p>Aucun avis repéré pour cette sélection. Élargissez la période ou changez d’organisme.</p>";
+        return;
+      }
+      function bounds(pub) {
+        const below = (k) =>
+          pool.filter((x) => x[k] + (pub ? x.g : 0) <= t).length;
+        return below("hi") + " à " + below("lo") + " sur " + n;
+      }
+      const v = chosen;
+      $("detail").innerHTML =
+        '<div class="eyebrow">Changements de catégorie</div><div class="num">' +
+        (ok.length ? counts[1] + " sur " + ok.length : "Indéterminé") +
+        "</div><p>Délais médians depuis l’avis · acte puis publication</p><h2>" +
+        median(ok.map((x) => x.v)) +
+        " → " +
+        median(ok.map((x) => x.v + x.g)) +
+        "</h2><h3>Effectifs possibles à " +
+        t +
+        " jours ou moins</h3><p>Acte · " +
+        bounds(false) +
+        "<br>Publication · " +
+        bounds(true) +
+        '</p><div class="callout"><strong>' +
+        v.org +
+        " · " +
+        names[v.status] +
+        "</strong><p>Avis cité(s) · " +
+        (v.dates.join(", ") || "date inconnue") +
+        (v.manque && v.dates.length ? " et date inconnue" : "") +
+        "<br>Acte · " +
+        v.acte +
+        "<br>Publication · " +
+        v.pub +
+        (v.manque
+          ? ""
+          : "<br>Délais · " + v.v + " et " + (v.v + v.g) + " jours") +
+        "</p>" +
+        link("https://www.legifrance.gouv.fr/jorf/id/" + v.id, v.id) +
+        '</div><label>Examiner un couple<select id="pick">' +
+        pool
+          .map(
+            (x) =>
+              '<option value="' +
+              esc(x.k) +
+              '" ' +
+              (x === v ? "selected" : "") +
+              ">" +
+              esc(
+                x.org +
+                  " · " +
+                  x.id.slice(-6) +
+                  " · " +
+                  (x.manque ? "incomplet" : x.v + " → " + (x.v + x.g) + " j"),
+              ) +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>";
+      $("pick").onchange = (e) => {
+        select(e.target.value);
+        $("pick").focus();
+      };
+    }
+    select = (k) => {
+      if (k.startsWith("@")) {
+        $("seuil").value = k.slice(1);
+        state({ ligne: null });
+      } else state({ ligne: k });
+      draw();
+    };
+    $("tools").oninput = () => {
+      state({ ligne: null });
+      draw();
+    };
+    draw();
+  }
+
+  async function go(id, fromHash = false) {
+    const n = ++stamp;
+    view = ["carte", "liens", "achats", "delais"].includes(id) ? id : "carte";
+    params = fromHash
+      ? new URLSearchParams(location.hash.slice(1))
+      : new URLSearchParams();
+    state({ vue: view });
+    document
+      .querySelectorAll("nav button")
+      .forEach((b) =>
+        b.setAttribute(
+          "aria-pressed",
+          b.dataset.go === (view === "liens" ? "achats" : view),
+        ),
+      );
+    document.querySelector(".grid").classList.remove("searching");
+    $("tools").oninput = null;
+    select = null;
+    try {
+      const data = await load(view);
+      if (n !== stamp) return;
+      if (view === "carte") mapView(data);
+      else if (view === "delais") delayView(data);
+      else graphView(data, view === "achats");
+    } catch (err) {
+      $("message").textContent =
+        "La lecture des données a échoué. Utilisez un navigateur récent et vérifiez les fichiers de l’atlas.";
+      console.error(err);
+    }
+  }
+  function openHash() {
+    go(new URLSearchParams(location.hash.slice(1)).get("vue"), true);
+  }
+  window.addEventListener("hashchange", openHash);
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("[data-key],[data-go]");
+    if (!target) return;
+    if (target.dataset.go) go(target.dataset.go);
+    else if (select) select(target.dataset.key);
+  });
+  $("chart").onpointermove = (e) => {
+    const m = e.target.closest("[data-label]"),
+      tip = $("hover");
+    tip.hidden = !m;
+    if (!m) return;
+    const rect = $("plate").getBoundingClientRect();
+    tip.textContent = m.dataset.label;
+    tip.style.left =
+      Math.max(
+        0,
+        Math.min(rect.width - tip.offsetWidth, e.clientX - rect.left + 10),
+      ) + "px";
+    tip.style.top =
+      Math.max(0, e.clientY - rect.top - tip.offsetHeight - 14) + "px";
+  };
+  $("chart").onpointerleave = () => ($("hover").hidden = true);
+  $("reset").onclick = () => go(view);
+  $("share").onclick = async () => {
+    const local = !/^https?:$/.test(location.protocol);
+    const value = local ? "#" + params : location.href;
+    try {
+      await navigator.clipboard.writeText(value);
+      $("message").textContent = local
+        ? "Sélection copiée. Envoyez le fichier et ce code à saisir dans « Ouvrir une sélection »."
+        : "Lien de la sélection copié.";
+    } catch {
+      $("message").textContent = value;
+    }
+  };
+  if (!/^https?:$/.test(location.protocol)) {
+    const b = document.createElement("button");
+    b.textContent = "Ouvrir une sélection";
+    b.onclick = () => {
+      const s = prompt("Collez le code de sélection.");
+      if (s?.startsWith("#") && s.length < 1500) location.hash = s;
+    };
+    $("share").before(b);
+  }
+  $("image").onclick = async () => {
+    try {
+      const svg = $("chart").querySelector("svg").cloneNode(true);
+      const h = svg.viewBox.baseVal.height;
+      svg.setAttribute("width", "1520");
+      svg.setAttribute("height", String(h * 2));
+      const img = new Image();
+      img.src =
+        "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1680;
+      canvas.height = 2 * (h + 265);
+      const c = canvas.getContext("2d");
+      c.scale(2, 2);
+      c.fillStyle = paper;
+      c.fillRect(0, 0, 840, h + 265);
+      c.fillStyle = green;
+      c.font = "bold 17px Arial";
+      c.fillText(
+        "FRONTIÈRE     /     " + $("tag").textContent.toUpperCase(),
+        40,
+        40,
+        760,
+      );
+      c.fillStyle = ink;
+      c.font = "32px Georgia";
+      c.fillText($("title").textContent, 40, 87, 760);
+      c.font = "18px Arial";
+      c.fillText(caption, 40, 125, 760);
+      c.drawImage(img, 40, 149, 760, h);
+      c.fillStyle = muted;
+      c.font = "16px Arial";
+      c.fillText(
+        view === "carte"
+          ? "RNSR · Octobre 2026 · Localisation communale, disponibilité inconnue."
+          : view === "delais"
+            ? "DILA · 16 nov. – 13 déc. 2026 · Barres sur cas datés. Seuil initial de 30 jours."
+            : view === "achats"
+              ? "BOAMP · Sept. – déc. 2026 · Liens documentés, sélection partielle."
+              : "DILA · Octobre 2026 · Rattachements administratifs directs.",
+        40,
+        h + 190,
+        760,
+      );
+      c.fillText(
+        "Méthode et données  ·  github.com/fraware/frontiere-interet-public/tree/main/atlas",
+        40,
+        h + 225,
+        760,
+      );
+      const a = document.createElement("a");
+      a.download = "Frontiere-" + view + ".png";
+      a.href = canvas.toDataURL();
+      a.click();
+    } catch {
+      $("message").textContent = "Export indisponible sur ce navigateur.";
+    }
+  };
+  $("zoom").onclick = () => {
+    const large = $("chart").classList.toggle("large");
+    $("zoom").textContent = large ? "Réduire" : "Agrandir";
+  };
+  openHash();
+})();

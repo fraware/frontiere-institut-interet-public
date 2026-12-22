@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frontière · Atlas de l’action publique</title>
+    <meta
+      name="description"
+      content="Explorer la géographie de la recherche, les relations institutionnelles et les délais du Journal officiel. Données, calculs et pièces consultables."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #132f2c;
+        --green: #006554;
+        --light: #e3f0e9;
+        --rust: #ae401f;
+        --muted: #516864;
+        --line: #cddad3;
+        --paper: #f7f8f3;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fff;
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header,
+      footer {
+        width: min(1360px, 94%);
+        margin: auto;
+      }
+      header,
+      nav,
+      .row,
+      .tools,
+      .top,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      .top,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding: 21px 0;
+        border-bottom: 1px solid var(--ink);
+      }
+      .brand {
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        font-size: 19px;
+        color: var(--green);
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 4px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 9px 13px;
+      }
+      button,
+      select,
+      input[type="range"],
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        color: var(--green);
+        background: var(--light);
+      }
+      :focus-visible {
+        outline: 3px solid #c65b2a;
+        outline-offset: 2px;
+      }
+      nav button {
+        border: 0;
+        background: transparent;
+        font-size: 15px;
+      }
+      nav button[aria-pressed="true"],
+      button.dark {
+        background: var(--green);
+        color: white;
+      }
+      nav span {
+        opacity: 0.76;
+        margin-right: 6px;
+      }
+      .top {
+        margin: 30px 0 18px;
+      }
+      .tag,
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: var(--green);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(32px, 3.8vw, 60px) / 1.07 Georgia,
+          serif;
+        letter-spacing: -0.042em;
+        margin: 0.22em 0;
+      }
+      h2 {
+        font:
+          normal 29px/1.14 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+        margin: 8px 0 14px;
+        overflow-wrap: anywhere;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 17px 0 6px;
+      }
+      p {
+        max-width: 84ch;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      small,
+      .small,
+      .actions,
+      summary {
+        font-size: 14px;
+      }
+      .tools {
+        border-block: 1px solid var(--line);
+        padding: 14px 0;
+        align-items: end;
+        gap: 14px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        color: var(--muted);
+        max-width: 100%;
+      }
+      label select,
+      label input {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--ink);
+        width: 100%;
+      }
+      .grow {
+        flex: 1;
+        min-width: min(100%, 230px);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.95fr) minmax(310px, 1fr);
+        margin: 18px 0;
+        gap: 24px;
+      }
+      #plate {
+        background: var(--paper);
+        padding: 14px;
+        position: relative;
+        align-self: start;
+      }
+      #chart svg {
+        width: 100%;
+        display: block;
+      }
+      #chart [data-key] {
+        cursor: pointer;
+      }
+      #chart [data-key]:hover {
+        filter: brightness(0.7);
+      }
+      .plotlabel {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #detail {
+        min-width: 0;
+        padding: 6px 6px 6px 0;
+        overflow-wrap: anywhere;
+      }
+      .list {
+        max-height: 342px;
+        overflow: auto;
+        scrollbar-width: thin;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+        align-items: center;
+        gap: 12px;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 6px;
+        font-size: 14px;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+      .item:hover {
+        background: var(--light);
+      }
+      .item span:last-child {
+        white-space: nowrap;
+        color: var(--green);
+      }
+      #note {
+        margin: 12px 0 4px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .num {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        line-height: 1.13;
+        color: var(--green);
+      }
+      aside p {
+        font-size: 15px;
+      }
+      .callout {
+        border-left: 3px solid var(--rust);
+        padding-left: 12px;
+        margin: 13px 0;
+      }
+      .tinybtn {
+        font-size: 13px;
+        padding: 6px 9px;
+      }
+      details {
+        border-block: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      summary {
+        font-weight: bold;
+        color: var(--green);
+      }
+      details p {
+        margin-top: 12px;
+      }
+      footer {
+        padding: 22px 0 45px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #message {
+        font-size: 14px;
+        color: var(--green);
+        overflow-wrap: anywhere;
+      }
+      .rust {
+        color: var(--rust);
+      }
+      input[type="range"] {
+        accent-color: var(--green);
+        padding: 0;
+        height: 40px;
+      }
+      #hover {
+        position: absolute;
+        background: var(--ink);
+        color: white;
+        pointer-events: none;
+        padding: 7px 10px;
+        font-size: 13px;
+        max-width: 75%;
+        border-radius: 4px;
+        box-shadow: 0 3px 14px #0001;
+      }
+      @media (max-width: 850px) {
+        .searching #detail {
+          grid-row: 1;
+        }
+        #plate {
+          min-width: 0;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        header {
+          justify-content: center;
+          padding: 12px 0;
+        }
+        .top {
+          margin: 18px 0;
+        }
+        #detail {
+          padding: 10px 0;
+        }
+        .tools {
+          gap: 9px;
+        }
+        #plate {
+          padding: 6px;
+        }
+        .actions {
+          font-size: 13px;
+        }
+        nav {
+          gap: 4px;
+        }
+        nav button {
+          padding: 10px;
+          font-size: 14px;
+        }
+        .list {
+          max-height: 300px;
+        }
+        select,
+        input {
+          font-size: 16px;
+        }
+        nav span {
+          display: none;
+        }
+      }
+      @media (max-width: 500px) {
+        nav button {
+          padding: 9px 7px;
+          font-size: 13px;
+        }
+        .tools label {
+          flex: 1 1 43%;
+        }
+        .tools label.grow {
+          flex-basis: 100%;
+        }
+        .plotlabel {
+          font-size: 12px;
+        }
+        .tag {
+          font-size: 11px;
+        }
+      }
+      #zoom {
+        display: none;
+      }
+      @media (max-width: 740px) {
+        #zoom {
+          display: inline-block;
+          margin-bottom: 8px;
+        }
+        #chart.large {
+          overflow: auto;
+        }
+        #chart.large svg {
+          width: 720px;
+        }
+        .top .actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          gap: 5px;
+        }
+        .top .actions button {
+          padding: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">FRONTIÈRE</div>
+      <nav aria-label="Explorations">
+        <button data-go="carte"><span>01</span>Recherche</button
+        ><button data-go="achats"><span>02</span>Relations</button
+        ><button data-go="delais"><span>03</span>Délais</button>
+      </nav>
+      <a
+        class="small"
+        href="https://github.com/fraware/frontiere-interet-public/tree/main/atlas"
+        >Méthode et sources →</a
+      >
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="tag" id="tag">Atlas de l’action publique</div>
+          <h1 id="title">Chargement des données…</h1>
+        </div>
+        <div class="actions">
+          <button id="reset">Réinitialiser</button
+          ><button id="image">Image ↓</button
+          ><button id="share" class="dark">Partager</button>
+        </div>
+      </div>
+      <div id="message" role="status"></div>
+      <p id="intro"></p>
+      <div style="height: 16px"></div>
+      <div class="tools" id="tools"></div>
+      <div class="grid">
+        <section id="plate" aria-label="Figure">
+          <div class="plotlabel" id="legend"></div>
+          <button id="zoom" class="tinybtn">Agrandir</button>
+          <div id="chart"></div>
+          <div id="hover" hidden></div>
+          <p id="note" aria-live="polite"></p>
+        </section>
+        <aside id="detail" aria-label="Données et observations"></aside>
+      </div>
+      <details>
+        <summary>
+          Comment lire cette figure ? Sources, calculs et limites
+        </summary>
+        <div id="method"></div>
+      </details>
+      <noscript
+        >Activer JavaScript pour calculer les vues sur cet appareil.</noscript
+      >
+    </main>
+    <footer class="row">
+      <span
+        >Frontière · Institut pour l’intérêt public · Édition de décembre
+        2026</span
+      ><a
+        href="https://github.com/fraware/frontiere-interet-public/blob/main/REUTILISATION.md"
+        >Réutilisation et crédits →</a
+      >
+    </footer>
+    <script>
+      window.atlasData = {};
+    </script>
+    <script src="atlas/carte.js"></script>
+    <script src="atlas/liens.js"></script>
+    <script src="atlas/achats.js"></script>
+    <script src="atlas/delais.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>
