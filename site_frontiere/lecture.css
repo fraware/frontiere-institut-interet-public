@@ -45,69 +45,77 @@ body :is(a,summary) {
 }
 body a:hover { text-decoration-color: currentColor }
 body :focus-visible { outline: 2px solid #222; outline-offset: 3px }
+:root { --largeur: 1072px; --filet: 1px solid #cecece }
 body .sommaire {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  width: min(96%, 1050px);
-  max-width: none;
+  width: min(91%, var(--largeur));
   margin: 0 auto 32px;
-  padding: 18px 0 14px;
-  gap: 5px 22px;
-  border: 0;
-  border-bottom: 1px solid #ccc;
-  background: white;
+  max-width: none;
+  padding: 27px 0 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: flex-start;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.5;
+  background: white;
+  border: none;
+  border-bottom: 2px solid #181818;
 }
-body .sommaire a { text-decoration: none; color: #555; padding: 0 }
-body .sommaire a:first-child { margin-right: auto; font-weight: bold; color: #181818 }
-body .sommaire :is(a:hover,[aria-current]) {
+body .sommaire a { display: inline-flex; align-items: center; padding: 0; color: #555; text-decoration: none }
+body .sommaire a:first-child { margin-right: auto; font-size: 16px; font-weight: bold; color: #111 }
+.sommaire .maison {
+  display: inline-block;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: var(--filet);
+  color: #505050;
+  font-size: 13px;
+  font-weight: normal;
+}
+body .sommaire a:hover, body .sommaire a[aria-current]:not(:first-child) {
   color: #111;
   text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
 }
-.lecture { width: min(92%, 950px); margin: 0 auto 65px; padding: 0 }
-.parcours {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 665px);
-  gap: 54px;
-  align-items: start;
-}
-.parcours > aside {
-  position: sticky;
-  top: 24px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #555;
-}
-.parcours > aside a { display: block; margin: 8px 0; text-decoration: none }
+body .sommaire a[aria-current] { color: #111; font-weight: 700 }
+.lecture { width: min(91%, var(--largeur)); margin: 0 auto 65px; padding: 0 }
+.parcours { display: grid; grid-template-columns: 215px minmax(0, 665px); gap: 6%; align-items: start }
+.parcours > aside { position: sticky; top: 24px; font-size: 13px; color: #555 }
+.parcours > aside a { display: block; padding: 9px 0; border-top: var(--filet); text-decoration: none }
 .parcours > aside a:hover { text-decoration: underline }
-.parcours > aside p { margin: 0 0 18px }
-.lecture section { margin: 0; padding: 25px 0; border: 0; border-top: 1px solid #ccc }
+.parcours > aside p { margin: 0 0 17px }
+.parcours > aside p b { display: block; color: #111 }
+.lecture section { margin: 0; padding: 32px 0; border: 0; border-top: var(--filet) }
 .lecture section:first-child { padding-top: 0; border-top: 0 }
-.lecture p { margin: 0 0 1em; max-width: 76ch }
+.lecture p { margin: 0 0 1.15em; max-width: 76ch }
 .lecture p:last-child { margin-bottom: 0 }
-.lecture :is(.source,small) { font-size: 13px; color: #565656 }
+.lecture :is(.source,small) { font-size: 13px; color: #505050 }
 .lecture summary { cursor: pointer; padding: .7rem 0 }
-.lecture details { border-top: 1px solid #ddd }
+.lecture details { border-top: var(--filet) }
 .lecture details[open] { padding-bottom: 1rem }
 .lecture details[open] summary { font-weight: bold }
-.lecture article { border-top: 1px solid #ddd; padding: 12px 0 }
-.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #aaa }
-@media (max-width: 800px) {
-  body .sommaire { width: 92%; gap: 3px 15px; margin-bottom: 24px }
-  body .sommaire a:first-child { margin-right: 0 }
-  .parcours { display: block }
-  .parcours > aside { position: static; margin-bottom: 24px }
-  .parcours > aside a { display: inline-block; margin: 0 12px 4px 0; text-decoration: underline }
-  .parcours > aside p { margin: 0 0 7px }
+.lecture article { border-top: var(--filet); padding: 12px 0 }
+.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #888 }
+.lecture .references { display: grid; gap: 5px; font-size: 13px; color: #555; margin: 20px 0 0 }
+.lecture .references a { color: inherit }
+body .lecture h1 { font-size: 16px; line-height: 1.4; margin: 0 0 16px }
+.parcours p { line-height: 1.72 }
+@media (max-width: 940px) {
+  body .sommaire { gap: 12px 18px; padding: 17px 0 13px; margin-bottom: 24px }
+  body .sommaire a:first-child { width: 100% }
+  .parcours { display: block; max-width: 665px }
+  .parcours > aside { position: static; margin-bottom: 22px }
+  .parcours > aside a { display: inline-block; margin: 0 14px 0 0; border: 0; text-decoration: underline; padding: 3px 0 }
+  .parcours > aside p { margin: 0 0 8px }
+  .parcours > aside p b { display: inline; margin-right: 10px }
   body :is(input,select) { font-size: 16px }
 }
-@media (max-width: 520px) {
-  body .sommaire { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 4px }
+@media (max-width: 550px) {
+  body .sommaire { gap: 12px 0; justify-content: space-between; font-size: 12px }
+  body .sommaire a:first-child { justify-content: space-between }
+  .sommaire .maison { border: 0; font-size: 12px; padding: 0; margin-left: 4px }
+  .parcours > aside a { font-size: 12px }
 }
 @media print {
   .sommaire, .parcours > aside { display: none !important }

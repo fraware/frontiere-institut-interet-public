@@ -8,7 +8,7 @@ Frontière est un projet de recherche de l’Institut pour l’intérêt public.
 
 ## [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html)
 
-**Étude du 22 décembre 2026** · [Protocole et résultats](capacites/releve/README.md) · [Simuler une relève](https://frontiere-observatoire-public.onrender.com/releve.html#experience) · [Télécharger les quatre explorations](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-9)
+**Étude du 22 décembre 2026** · [Protocole et résultats](capacites/releve/README.md) · [Simuler une relève](https://frontiere-observatoire-public.onrender.com/releve.html#experience) · [Télécharger les quatre explorations](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-23)
 
 Une recrue sait corriger une facture sans appeler son prédécesseur. Peut-elle encore le faire si le prestataire cesse de fournir les relevés de consommation ? Cet exemple fictif illustre pourquoi la transmission du savoir et la maîtrise des infrastructures se mesurent séparément.
 
@@ -39,7 +39,7 @@ Ce cas extrême pose une question de mesure. Parmi les 56 800 paires d’actes d
 
 À 30 jours, **7 couples acte-organisme sur 64** respectent le seuil, que l’on retienne l’acte ou sa publication. À 180 jours, le résultat passe de **36 à 30**. Quels textes font la différence ? Dans l’atlas, ouvrez **Délais**, choisissez **180 j** et sélectionnez un carré orange pour retrouver l’avis et l’acte.
 
-[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
+[Télécharger l’atlas interactif hors ligne](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-23/Frontiere_Atlas_interactif.html) · [Explorer aussi les structures de recherche et les relations institutionnelles](atlas/README.md)
 
 ## De la demande à la décision
 
@@ -67,6 +67,7 @@ Pour les capacités publiques, depuis la racine de la branche `main`, utiliser P
 
 ```bash
 python -m scripts.panel > bilan-trajectoires.json
+python -m scripts.accueil
 python -m scripts.suivi
 python -m scripts.releve
 ```
@@ -150,7 +151,7 @@ Sous PowerShell, remplacer la commande d’activation par `.\.venv\Scripts\Activ
 
 ## Citer et réutiliser
 
-Pour les explorations interactives, citer [l’édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-9) et préciser le dossier et la sélection.
+Pour les explorations interactives, citer [l’édition du 23 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-23) et préciser le dossier et la sélection.
 
 Pour le logiciel et les calculs du Journal officiel, citer Matéo H. Petel, *Frontière. La mobilisation de l’expertise scientifique et technique dans l’action publique*, [version 0.6.0](https://github.com/fraware/frontiere-interet-public/releases/tag/v0.6.0), 20 décembre 2026. Pour une observation, préciser l’étude, la table et l’identifiant.
 

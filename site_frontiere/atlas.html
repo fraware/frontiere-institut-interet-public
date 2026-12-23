@@ -407,21 +407,27 @@
       header nav button { font-size: 13px }
       .top { margin: 18px 0 4px }
       #intro { max-width: 78ch }
-      .repere { max-width: 78ch; margin-bottom: 4px; font-size: 14px }
+      .repere { margin: 0; font-weight: bold }
+      header nav button { background: white; border: 0; padding: 8px 4px }
+      header nav button[aria-pressed="true"] { color: #111; background: white; box-shadow: inset 0 -2px #111 }
+      header nav button span { display: none }
+      body main, body header, body footer { width: min(91%, 1200px) }
+      body .sommaire { --largeur: 1200px }
+      @media(max-width: 800px) { header { justify-content: space-between } header nav { order: 3 } }
     </style>
     <link rel="stylesheet" href="lecture.css">
   </head>
   <body>
     <nav class="sommaire" aria-label="Frontière">
-      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">La relève</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Après la rupture</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">50 trajectoires</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière<span class="maison">Institut pour l’intérêt public</span></a>
+      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">Enquête</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Suivi</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">Dossiers</a>
       <a href="https://frontiere-observatoire-public.onrender.com/atlas.html" aria-current="page">Atlas</a>
       <a href="https://frontiere-observatoire-public.onrender.com/recherche-etendue.html">Archives</a>
     </nav>
     <header>
-      <p class="repere">L’atlas suit le chemin d’une expertise publique. Où la trouver, comment y faire appel et quelle pièce prouve qu’elle a été utilisée ? Choisissez une question puis un élément de la figure pour consulter les observations.</p>
+      <p class="repere">Atlas de l’action publique</p>
       <nav aria-label="Explorations">
         <button data-go="carte"><span>01</span>Lieux de recherche</button
         ><button data-go="achats"><span>02</span>Liens entre organismes</button

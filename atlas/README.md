@@ -1,13 +1,13 @@
 # Atlas de l’action publique
 
-[Édition du 22 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-9) · [Retour au projet](../README.md)
+[Édition du 23 décembre 2026](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-23) · [Retour au projet](../README.md)
 
 | Explorer en ligne | Version hors ligne | Vérifier |
 | --- | --- | --- |
-| [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Releve.html) | [Méthode](../capacites/releve/README.md) |
-| [Après la rupture · Comparaisons et échéances](https://frontiere-observatoire-public.onrender.com/suivi.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Suivi.html) | [Méthode](../capacites/suivi/README.md) |
-| [Cinquante trajectoires de capacités publiques](https://frontiere-observatoire-public.onrender.com/trajectoires.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Trajectoires.html) | [Méthode](../capacites/panel/README.md) |
-| [Atlas · Carte, relations, délais, preuves et capacités](https://frontiere-observatoire-public.onrender.com/atlas.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-22-9/Frontiere_Atlas_interactif.html) | [Code de calcul](../scripts/atlas.py) |
+| [Qui sait encore faire ?](https://frontiere-observatoire-public.onrender.com/releve.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-23/Frontiere_Releve.html) | [Méthode](../capacites/releve/README.md) |
+| [Après la rupture · Comparaisons et échéances](https://frontiere-observatoire-public.onrender.com/suivi.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-23/Frontiere_Suivi.html) | [Méthode](../capacites/suivi/README.md) |
+| [Cinquante trajectoires de capacités publiques](https://frontiere-observatoire-public.onrender.com/trajectoires.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-23/Frontiere_Trajectoires.html) | [Méthode](../capacites/panel/README.md) |
+| [Atlas · Carte, relations, délais, preuves et capacités](https://frontiere-observatoire-public.onrender.com/atlas.html) | [Télécharger le fichier HTML](https://github.com/fraware/frontiere-interet-public/releases/download/atlas-2026-12-23/Frontiere_Atlas_interactif.html) | [Code de calcul](../scripts/atlas.py) |
 
 Le simulateur utilise des situations fictives. Pour retrouver les faits documentés, ouvrez les trajectoires, puis le suivi. L’atlas conserve les neuf tâches initiales pour permettre la comparaison avec la série élargie.
 

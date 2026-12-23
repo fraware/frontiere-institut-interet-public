@@ -4,14 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Frontière étudie la transmission des compétences publiques à travers 50 trajectoires. Explorez les sources, les comparaisons et le simulateur de relève.">
-  <title>FRONTIÈRE · Observatoire de l'intérêt public</title>
+  <title>Frontière · Institut pour l’intérêt public</title>
   <style>
     :root { --ink:#222; --sub:#555; --line:#ddd; --accent:#222 }
-    .lecture { max-width: 700px }
+    .edition,.chiffres,.legende { display:flex; align-items:baseline; gap:5px 16px; flex-wrap:wrap; font-size:13px; color:#505050 }
+    .edition,.chiffres { justify-content:space-between }
+    .edition { padding-bottom:18px; border-bottom:1px solid #c8c8c8 }
+    .ouverture { display:grid; grid-template-columns: .87fr 1.13fr; gap:7%; padding:28px 0 34px }
+    .ouverture section:first-child { padding:0 }
+    .ouverture p { line-height:1.75 }
+    .ouverture .lire { font-weight:bold; text-underline-offset:4px }
+    .ouverture .note-auteur { border-top:1px solid #ccc; padding-top:15px; margin-top:26px; font-size:13px; color:#545454 }
+    .ouverture figure { margin:0; min-width:0 }
+    figcaption { font-weight:bold; margin:0 0 14px }
+    #chronologie { display:block; overflow:visible; width:100%; cursor:crosshair; height:auto }
+    .legende { padding:5px 0 12px; font-size:12px }
+    .commande { display:grid; grid-template-columns:36px minmax(0,1fr) 36px }
+    .commande :is(button,select) { background:white; color:#171717; border:1px solid #aaa; padding:6px; min-width:0; width:100% }
+    .commande select { border-inline:0 }
+    .commande button:hover { background:#eee }
+    .chiffres { margin:9px 0 11px }
+    .hors-ecran { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    .accueil figure details { margin:0; font-size:13px; color:#555 }
+    .accueil figure summary { padding:8px 0 0 }
+    .accueil figure details[open] summary { margin-bottom:8px }
+    .accueil .repertoire { padding:0; border-top:1px solid #222 }
+    .repertoire > h2 { margin: 16px 0 }
+    .repertoire > div { display:grid; grid-template-columns:30% 1fr; gap:5%; padding:16px 0; border-top:1px solid #ddd }
+    .repertoire h3 { margin:0 }
+    .accueil #recherche { border-top:1px solid #222; margin-top:12px }
+    .accueil footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px }
+    @media(max-width:820px) {
+      .ouverture, .repertoire > div { grid-template-columns:1fr; gap:10px }
+      .ouverture { padding:20px 0 }
+      .ouverture figure { border-top:1px solid #bbb; padding-top:20px; margin-top:16px }
+      .edition { padding-bottom:10px }
+      .legende,.chiffres { font-size:12px }
+      #chronologie text { font-size:18px }
+    }
+
     .lecture .source { margin: 14px 0 }
     .lecture h2 { margin-bottom: 12px }
     .lecture footer { font-size: 13px; color: #555 }
-    .lecture details { margin-top: 16px }
+    #recherche details { margin-top: 16px }
     .lecture details p { font-size: 13px; color: #555 }
     .recherche-form{display:grid;grid-template-columns:minmax(0,1fr) 195px auto;gap:10px;align-items:end}
     .recherche-form label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
@@ -36,28 +71,54 @@
 </head>
 <body>
   <nav class="sommaire" aria-label="Frontière">
-      <a href="./" aria-current="page">Frontière</a>
-      <a href="./releve.html">La relève</a>
-      <a href="./suivi.html">Après la rupture</a>
-      <a href="./trajectoires.html">50 trajectoires</a>
+      <a href="./" aria-current="page">Frontière<span class="maison">Institut pour l’intérêt public</span></a>
+      <a href="./releve.html">Enquête</a>
+      <a href="./suivi.html">Suivi</a>
+      <a href="./trajectoires.html">Dossiers</a>
       <a href="./atlas.html">Atlas</a>
       <a href="./recherche-etendue.html">Archives</a>
     </nav>
-  <main class="lecture">
-    <section>
-      <h1>Les compétences de l’administration</h1>
-      <p>Lorsqu’une ville reprend la gestion de l’eau, le premier indice du changement peut tenir dans une enveloppe. Le nom sur la facture a changé. Qui a relevé le compteur ? Qui saurait corriger une erreur si l’ancien prestataire se retirait ?</p>
-      <p>À Paris, les documents permettent de dater la reprise de la facturation. Ils révèlent aussi que la lecture des compteurs dépendait encore de systèmes hérités. C’est à partir de cet écart que Frontière étudie ce que les administrations savent faire par elles-mêmes.</p>
-      <p><a href="./releve.html"><strong>Lire l’étude « Qui sait encore faire ? »</strong></a></p>
-    </section>
-    <section>
-      <h2>Du cas parisien aux 50 trajectoires</h2>
-      <p>Le service continue parfois après le départ de l’équipe qui l’a créé. Pour comprendre comment, nous avons cherché des traces du travail réalisé trois, six, douze et vingt-quatre mois plus tard. <a href="./suivi.html">Suivre trois enquêtes après une rupture</a>.</p>
-      <p>Sur les 50 tâches examinées, que reste-t-il de la comparaison si l’on exige deux faits à des dates distinctes, puis des sources différentes ? <a href="./trajectoires.html">Examiner les 145 observations et leurs sources</a>.</p>
-    </section>
-    <section>
-      <h2>Ce qu’un document permet de dater</h2>
-      <p>Un rapport publié en juillet peut reprendre une audition d’avril. Faut-il compter une observation ou deux ? L’atlas permet de <a href="./atlas.html#vue=preuves">remonter aux pièces de dix dossiers</a> et de vérifier comment le choix d’une date peut <a href="./atlas.html#vue=temps&amp;mode=poids">inverser le sens d’une comparaison</a>.</p>
+  <main class="lecture accueil">
+    <div class="edition"><span>Capacités publiques en France</span><time datetime="2026-12-22">22 décembre 2026</time></div>
+    <div class="ouverture">
+      <section>
+        <h1>Qui sait encore faire ?</h1>
+        <p>En octobre 2011, Eau de Paris achève de déployer son logiciel de facturation. La régie peut désormais facturer ses abonnés des deux côtés de la Seine. Mais d’où viennent les chiffres inscrits sur la facture ?</p>
+        <p>Les compteurs des deux rives utilisent des systèmes différents. Pour en recueillir les données à distance, la régie doit encore compter sur les entreprises qui distribuaient l’eau avant elle.</p>
+        <p>À quelle date peut-on dire que la ville a repris la main ? La réponse change selon qu’on regarde la facture ou le compteur.</p>
+        <p><a class="lire" href="./releve.html">Lire l’enquête</a></p>
+        <p class="note-auteur">Frontière est un programme de recherche de l’Institut pour l’intérêt public. Il étudie comment les administrations acquièrent, utilisent et conservent une expertise scientifique ou technique.</p>
+      </section>
+      <figure id="planche" hidden>
+        <figcaption>Dates documentées pour les 50 tâches, 2000–2026</figcaption>
+        <svg id="chronologie" viewBox="0 0 540 332" role="img" aria-labelledby="titre-graphe description-graphe">
+          <title id="titre-graphe">Dates des observations par tâche</title>
+          <desc id="description-graphe">Les 50 lignes sont classées par première observation. Chaque repère représente un fait, un jalon ou une pièce. Utilisez le sélecteur pour consulter les dossiers.</desc>
+        </svg>
+        <div class="legende"><span>● &nbsp;Fait daté</span><span>○ &nbsp;Jalon ou date d’une pièce</span><span>▬ &nbsp;Année seule</span></div>
+        <div class="commande">
+          <button type="button" id="avant" aria-label="Tâche précédente">←</button>
+          <select id="tache" aria-label="Choisir une tâche"></select>
+          <button type="button" id="apres" aria-label="Tâche suivante">→</button>
+        </div>
+        <div class="chiffres" aria-live="polite">
+          <span id="selection" class="hors-ecran"></span>
+          <span id="mesure"></span><a id="ouvrir" href="./trajectoires.html">Ouvrir le dossier</a>
+        </div>
+        <details><summary>Comment lire cette figure ?</summary>
+          <p>Chaque ligne correspond à une tâche. Les pointillés relient les dates connues sans présumer que l’activité s’est poursuivie entre elles. Une barre couvre une année dont le jour et le mois restent inconnus. À cette échelle, les mois et les jours apparaissent comme des points et certains repères se superposent.</p>
+          <p>Les 145 observations proviennent de 70 pièces. Le choix des tâches vise à comparer des situations différentes. Il ne permet pas de calculer une proportion nationale de services autonomes.</p>
+        </details>
+      </figure>
+    </div>
+    <section class="repertoire">
+      <h2>Résultats et dossiers</h2>
+      <div><h3><a href="./trajectoires.html#seuil=producteurs&amp;cas=FAC">La provenance des preuves</a></h3>
+        <p>Sur 50 tâches, 34 présentent deux faits datés sur des périodes disjointes. Quand on exige aussi deux pièces émanant de producteurs distincts, il en reste huit.</p></div>
+      <div><h3><a href="./suivi.html">Après la rupture</a></h3>
+        <p>Sur 39 épisodes de rupture, 17 ont une suite documentée, parfois sur une tâche voisine. Les dossiers de l’eau et des transports montrent jusqu’où l’on peut suivre le travail des équipes.</p></div>
+      <div><h3><a href="./atlas.html#vue=preuves&amp;ev=S001-E02">Les dates de l’action publique</a></h3>
+        <p>Le 3 avril 2025, France compétences signale la perte d’un savoir technique. En juillet, un rapport reprend le témoignage. L’atlas permet de remonter à l’audition et d’examiner neuf autres dossiers.</p></div>
     </section>
     <section id="recherche" aria-labelledby="titre-recherche">
       <h2 id="titre-recherche">Rechercher dans les archives</h2>
@@ -94,8 +155,10 @@
         <a href="https://github.com/fraware/frontiere-interet-public/tree/main/institutionnel/decp">Marchés attribués (DECP)</a>
       </details>
     </section>
-    <footer class="suite-lecture">Frontière · Institut pour l’intérêt public · <a href="https://github.com/fraware/frontiere-interet-public">Données, méthodes et code</a></footer>
+    <footer class="suite-lecture"><span>Frontière · Institut pour l’intérêt public</span> <a href="https://github.com/fraware/frontiere-interet-public">Données, méthodes et code</a></footer>
   </main>
+  <script id="chroniques" type="application/json">[["GRE","Grenoble · Eau","Maintenir la distribution entre deux statuts",[["2000-05-01","2000-05-01","fait","GRE01"],["2014-01-01","2014-01-01","fait","GRE02"]]],["CAS","Justice · Cassiopée","Unifier la gestion de la chaîne pénale",[["2001-01-01","2001-12-31","fait","CAS01"],["2013-01-01","2013-12-31","fait","CAS02"]]],["LOU","Armées · Louvois","Assurer la solde pendant un remplacement",[["2001-01-01","2001-12-31","fait","LOU01"],["2012-01-01","2012-12-31","fait","LOU02"],["2021-02-08","2021-02-08","fait","LOU03"]]],["AVI","Météo-France · Aviation","Assurer les prestations météorologiques aéronautiques",[["2006-01-01","2006-12-31","fait","AVI01"],["2016-01-01","2016-12-31","fait","AVI02"],["2020-09-25","2020-09-25","fait","AVI03"]]],["EPR","EDF et filière · Flamanville","Conduire un nouveau grand chantier",[["2007-01-01","2007-12-31","fait","EPR01"],["2019-12-01","2019-12-31","fait","EPR02"],["2020-07-01","2020-07-31","document","EPR03"]]],["ONP","État · Opérateur national de paye","Unifier le calcul de la paie civile",[["2007-01-01","2007-12-31","fait","ONP01"],["2014-03-10","2014-03-10","fait","ONP02"]]],["SRH","Éducation nationale · Sirhen","Refondre la gestion des ressources humaines",[["2007-01-01","2007-12-31","fait","SRH01"],["2018-07-01","2018-07-31","fait","SRH02"]]],["PAY","Eau de Paris","Payer les fournisseurs",[["2008-06-01","2008-06-30","fait","PAY01"],["2011-01-01","2011-12-31","fait","PAY02"],["2012-01-01","2012-12-31","fait","PAY03"],["2014-06-01","2014-06-30","fait","PAY04"]]],["FAC","Eau de Paris","Facturer les abonnés",[["2010-01-01","2010-01-01","fait","FAC01"],["2011-03-01","2011-03-31","fait","FAC02"],["2011-07-01","2011-07-01","fait","FAC03"],["2011-10-01","2011-10-01","fait","FAC04"],["2013-12-01","2013-12-31","document","FAC05"]]],["PNJ","Justice · PNIJ","Rétablir la disponibilité d’un service judiciaire",[["2010-01-01","2010-12-31","fait","PNJ01"],["2016-01-01","2016-12-31","fait","PNJ02"],["2019-01-01","2019-12-31","fait","PNJ03"],["2024-01-01","2024-12-31","fait","PNJ04"]]],["TEL","Eau de Paris","Superviser la télérelève",[["2010-01-01","2010-01-01","fait","TEL01"],["2011-01-01","2011-12-31","fait","TEL02"],["2017-01-01","2017-12-31","document","TEL03"]]],["NIC","Eau d’Azur · Nice","Intégrer les réseaux délégués",[["2013-01-01","2013-12-31","fait","NIC01"],["2014-01-01","2014-12-31","fait","NIC02"],["2020-01-01","2020-12-31","fait","NIC03"]]],["MPE","Montpellier · Eau potable","Distribuer l’eau après délégation",[["2014-05-07","2014-05-07","fait","MPE01"],["2015-01-01","2015-12-31","fait","MPE02"],["2016-01-01","2016-01-01","fait","MPE03"]]],["BAN","Fiches de banc","Préparer les réponses aux amendements",[["2015-01-12","2015-01-12","jalon","BAN01"],["2016-01-01","2016-12-31","fait","BAN02"]]],["SCR","Police nationale · Scribe","Remplacer le logiciel de rédaction pénale",[["2015-12-01","2015-12-31","fait","SCR01"],["2016-11-01","2016-11-30","fait","SCR02"],["2021-01-01","2021-12-31","fait","SCR04"],["2021-03-01","2021-03-31","fait","SCR03"],["2024-10-01","2024-10-31","fait","SCR05"],["2025-11-04","2025-11-04","document","SCR06"]]],["URB","Urbaclic","Rassembler les règles d’urbanisme",[["2016-03-01","2016-03-01","jalon","URB01"],["2017-12-31","2017-12-31","jalon","URB02"]]],["PLA","Plante & Moi","Attribuer des espaces de plantation",[["2017-01-01","2017-01-01","jalon","PLA01"],["2018-04-01","2018-04-01","fait","PLA03"],["2020-01-01","2020-12-31","fait","PLA02"]]],["SOC","Sarthe · Projets informatiques","Préserver le savoir de conduite de projet",[["2017-01-01","2017-12-31","fait","SOC01"],["2023-09-01","2023-09-01","fait","SOC02"],["2024-06-24","2024-06-24","document","SOC03"]]],["TRA","transport.data.gouv.fr","Publier les données de mobilité",[["2017-01-01","2017-12-31","fait","TRA01"],["2021-03-05","2021-03-05","fait","TRA02"]]],["AVR","Avril · France VAE","Orienter vers la validation des acquis",[["2017-05-01","2017-05-01","jalon","AVR01"],["2022-11-29","2022-11-29","jalon","AVR02"],["2023-01-01","2023-01-01","jalon","AVR03"]]],["DOS","DossierSCO","Inscrire un élève au collège",[["2017-11-30","2017-11-30","jalon","DOS01"],["2019-01-01","2019-12-31","fait","DOS02"],["2019-08-20","2019-08-20","fait","DOS03"]]],["COB","Cobot","Faire qualifier des images par des volontaires",[["2018-03-01","2018-03-01","jalon","COB01"],["2019-01-01","2019-12-31","fait","COB02"]]],["CLA","Classe à 12","Accompagner les enseignants en classe dédoublée",[["2018-06-01","2018-06-01","jalon","CLA01"],["2024-02-09","2024-02-09","fait","CLA02"],["2026-04-01","2026-04-01","document","CLA03"]]],["PAS","DGFiP · Prélèvement à la source","Mettre en œuvre la retenue contemporaine",[["2018-09-01","2018-09-30","fait","PAS01"],["2019-01-01","2019-01-01","fait","PAS02"]]],["CAL","Météo-France · Calcul intensif","Renouveler les moyens de calcul",[["2019-01-01","2019-12-31","fait","CAL01"],["2021-02-01","2021-02-28","fait","CAL02"],["2025-01-21","2025-01-21","document","CAL03"]]],["LEX","LexImpact · Assemblée nationale","Chiffrer un amendement fiscal",[["2019-01-01","2019-12-31","fait","LEX01"],["2020-01-03","2020-01-03","jalon","LEX02"],["2024-01-01","2024-12-31","fait","LEX03"]]],["MAN","Mano · SESAN","Assurer le suivi des maraudes",[["2019-01-01","2019-12-31","fait","MAN01"],["2024-01-01","2024-12-31","fait","MAN03"],["2024-03-01","2024-03-01","fait","MAN02"]]],["RAD","Météo-France · Nouvelle-Calédonie","Renouveler le réseau de radars",[["2019-02-01","2019-02-28","fait","RAD01"],["2021-09-22","2021-09-22","document","RAD02"],["2022-11-28","2022-11-28","document","RAD03"],["2026-04-22","2026-04-22","document","RAD04"]]],["COM","Lotocar · CoMobi","Animer un covoiturage solidaire",[["2019-03-01","2019-03-31","fait","COM01"],["2020-01-01","2020-12-31","fait","COM02"],["2021-02-22","2021-02-22","fait","COM03"],["2022-06-01","2022-06-01","jalon","COM04"]]],["BOR","Bordeaux · Régie de l’eau","Assurer la distribution d’eau potable",[["2020-01-01","2020-12-31","fait","BOR01"],["2023-01-01","2023-01-31","fait","BOR02"],["2026-01-01","2026-01-01","fait","BOR03"]]],["MUS","Montpellier · Relation abonnés","Traiter les demandes écrites en régie",[["2020-01-01","2020-12-31","fait","MUS01"],["2022-01-01","2022-12-31","fait","MUS02"],["2024-01-01","2024-12-31","fait","MUS03"]]],["PEP","Peps · RexAgri","Partager les pratiques agricoles",[["2020-01-01","2020-12-31","fait","PEP01"],["2021-01-01","2021-12-31","fait","PEP02"]]],["URV","UrbanVitaliz","Conseiller le recyclage des friches",[["2020-03-01","2020-03-31","fait","URV01"],["2023-11-01","2023-11-30","fait","URV02"],["2025-07-23","2025-07-23","document","URV03"]]],["DEV","Devoirs Faits la Communauté","Partager les pratiques d’aide aux devoirs",[["2021-02-01","2021-02-28","fait","DEV01"],["2024-02-09","2024-02-09","fait","DEV02"]]],["FON","DGFiP","Vérifier les piscines détectées",[["2021-11-12","2021-11-12","document","FON01"],["2022-01-01","2022-12-31","document","FON03"],["2022-01-01","2022-12-31","fait","FON02"],["2023-01-01","2023-12-31","fait","FON04"],["2024-10-01","2024-10-31","document","FON05"]]],["MAS","Montpellier · Assainissement","Reprendre la gestion des eaux usées",[["2021-12-01","2021-12-31","fait","MAS01"],["2022-01-01","2022-12-31","fait","MAS02"],["2023-01-01","2023-01-01","fait","MAS03"]]],["SAR","Sarthe · Architecture informatique","Arbitrer la compatibilité des applications",[["2022-10-01","2022-10-01","fait","SAR01"],["2024-06-24","2024-06-24","document","SAR02"]]],["REN","La Bonne Rénov’","Orienter vers une rénovation performante",[["2022-11-01","2022-11-01","jalon","REN01"],["2023-04-26","2023-04-26","fait","REN02"],["2023-06-07","2023-06-07","jalon","REN03"]]],["LYO","Eau du Grand Lyon","Gérer le tarif de l’eau en régie",[["2023-01-01","2023-01-01","fait","LYO01"],["2025-01-01","2025-01-01","fait","LYO02"]]],["DIT","DITP · Conseil interne","Conduire une mission de transformation",[["2023-01-23","2023-01-23","document","DIT01"],["2024-03-26","2024-03-26","fait","DIT02"]]],["API","API Apprentissage","Fournir les données de l’apprentissage",[["2023-09-01","2023-09-30","jalon","API01"],["2024-03-01","2024-03-31","fait","API02"],["2024-04-01","2024-04-01","jalon","API03"]]],["ARO","Météo-France · CNRM","Prévoir à fine échelle",[["2024-01-01","2024-12-31","fait","ARO01"],["2026-07-29","2026-07-29","document","ARO02"]]],["SIU","Sirius","Diffuser les témoignages d’apprentis",[["2024-01-01","2024-12-31","fait","SIU02"],["2024-05-01","2024-05-31","fait","SIU01"],["2025-01-01","2025-12-31","fait","SIU03"]]],["PAC","Pacoupa","Conseiller le chauffage en copropriété",[["2024-01-22","2024-01-22","jalon","PAC01"],["2025-09-01","2025-09-30","fait","PAC02"],["2026-04-01","2026-04-01","jalon","PAC03"]]],["PRO","Promotion de Profil accélérée","Présenter des candidatures aux employeurs",[["2024-02-01","2024-02-01","jalon","PRO01"],["2024-05-01","2024-05-31","jalon","PRO02"]]],["OCS","IGN","Actualiser la carte des sols",[["2024-09-01","2024-09-30","document","OCS01"],["2025-10-01","2025-10-31","fait","OCS02"],["2026-07-09","2026-07-09","document","OCS03"]]],["FCR","France compétences","Simuler des comptes sous R",[["2024-10-01","2024-10-31","fait","FCR01"],["2025-04-03","2025-04-03","document","FCR02"],["2025-07-01","2025-07-01","document","FCR03"]]],["INE","Insee · DREES · CNAF","Simuler une réforme",[["2024-11-01","2024-11-30","fait","INE01"],["2025-01-01","2025-12-31","fait","INE03"],["2025-02-14","2025-02-14","document","INE02"],["2026-12-09","2026-12-09","document","INE04"]]],["ESP","Météo-France","Estimer les pluies à Mayotte",[["2024-12-01","2024-12-31","fait","ESP01"],["2025-01-01","2025-01-31","fait","ESP02"]]],["VAP","VApp","Trouver les aides adaptées à un projet local",[["2025-01-01","2025-01-31","fait","VAP01"],["2025-02-01","2025-02-28","fait","VAP02"],["2025-03-01","2025-03-31","fait","VAP03"]]]]</script>
+  <script src="./chroniques.js"></script>
   <script type="module" src="./recherche.js"></script>
 </body>
 </html>

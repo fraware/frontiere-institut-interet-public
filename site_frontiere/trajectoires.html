@@ -346,6 +346,7 @@
       }
     }
     body { max-width: 1260px }
+    body .sommaire { width: 100%; --largeur: 1260px }
     #seuils button { padding: 10px 12px }
     .guide { max-width: 78ch; margin: 0 0 24px }
     .guide p { max-width: none; margin: 0 0 12px }
@@ -404,69 +405,77 @@ body :is(a,summary) {
 }
 body a:hover { text-decoration-color: currentColor }
 body :focus-visible { outline: 2px solid #222; outline-offset: 3px }
+:root { --largeur: 1072px; --filet: 1px solid #cecece }
 body .sommaire {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  width: min(96%, 1050px);
-  max-width: none;
+  width: min(91%, var(--largeur));
   margin: 0 auto 32px;
-  padding: 18px 0 14px;
-  gap: 5px 22px;
-  border: 0;
-  border-bottom: 1px solid #ccc;
-  background: white;
+  max-width: none;
+  padding: 27px 0 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: flex-start;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.5;
+  background: white;
+  border: none;
+  border-bottom: 2px solid #181818;
 }
-body .sommaire a { text-decoration: none; color: #555; padding: 0 }
-body .sommaire a:first-child { margin-right: auto; font-weight: bold; color: #181818 }
-body .sommaire :is(a:hover,[aria-current]) {
+body .sommaire a { display: inline-flex; align-items: center; padding: 0; color: #555; text-decoration: none }
+body .sommaire a:first-child { margin-right: auto; font-size: 16px; font-weight: bold; color: #111 }
+.sommaire .maison {
+  display: inline-block;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: var(--filet);
+  color: #505050;
+  font-size: 13px;
+  font-weight: normal;
+}
+body .sommaire a:hover, body .sommaire a[aria-current]:not(:first-child) {
   color: #111;
   text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
 }
-.lecture { width: min(92%, 950px); margin: 0 auto 65px; padding: 0 }
-.parcours {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 665px);
-  gap: 54px;
-  align-items: start;
-}
-.parcours > aside {
-  position: sticky;
-  top: 24px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #555;
-}
-.parcours > aside a { display: block; margin: 8px 0; text-decoration: none }
+body .sommaire a[aria-current] { color: #111; font-weight: 700 }
+.lecture { width: min(91%, var(--largeur)); margin: 0 auto 65px; padding: 0 }
+.parcours { display: grid; grid-template-columns: 215px minmax(0, 665px); gap: 6%; align-items: start }
+.parcours > aside { position: sticky; top: 24px; font-size: 13px; color: #555 }
+.parcours > aside a { display: block; padding: 9px 0; border-top: var(--filet); text-decoration: none }
 .parcours > aside a:hover { text-decoration: underline }
-.parcours > aside p { margin: 0 0 18px }
-.lecture section { margin: 0; padding: 25px 0; border: 0; border-top: 1px solid #ccc }
+.parcours > aside p { margin: 0 0 17px }
+.parcours > aside p b { display: block; color: #111 }
+.lecture section { margin: 0; padding: 32px 0; border: 0; border-top: var(--filet) }
 .lecture section:first-child { padding-top: 0; border-top: 0 }
-.lecture p { margin: 0 0 1em; max-width: 76ch }
+.lecture p { margin: 0 0 1.15em; max-width: 76ch }
 .lecture p:last-child { margin-bottom: 0 }
-.lecture :is(.source,small) { font-size: 13px; color: #565656 }
+.lecture :is(.source,small) { font-size: 13px; color: #505050 }
 .lecture summary { cursor: pointer; padding: .7rem 0 }
-.lecture details { border-top: 1px solid #ddd }
+.lecture details { border-top: var(--filet) }
 .lecture details[open] { padding-bottom: 1rem }
 .lecture details[open] summary { font-weight: bold }
-.lecture article { border-top: 1px solid #ddd; padding: 12px 0 }
-.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #aaa }
-@media (max-width: 800px) {
-  body .sommaire { width: 92%; gap: 3px 15px; margin-bottom: 24px }
-  body .sommaire a:first-child { margin-right: 0 }
-  .parcours { display: block }
-  .parcours > aside { position: static; margin-bottom: 24px }
-  .parcours > aside a { display: inline-block; margin: 0 12px 4px 0; text-decoration: underline }
-  .parcours > aside p { margin: 0 0 7px }
+.lecture article { border-top: var(--filet); padding: 12px 0 }
+.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #888 }
+.lecture .references { display: grid; gap: 5px; font-size: 13px; color: #555; margin: 20px 0 0 }
+.lecture .references a { color: inherit }
+body .lecture h1 { font-size: 16px; line-height: 1.4; margin: 0 0 16px }
+.parcours p { line-height: 1.72 }
+@media (max-width: 940px) {
+  body .sommaire { gap: 12px 18px; padding: 17px 0 13px; margin-bottom: 24px }
+  body .sommaire a:first-child { width: 100% }
+  .parcours { display: block; max-width: 665px }
+  .parcours > aside { position: static; margin-bottom: 22px }
+  .parcours > aside a { display: inline-block; margin: 0 14px 0 0; border: 0; text-decoration: underline; padding: 3px 0 }
+  .parcours > aside p { margin: 0 0 8px }
+  .parcours > aside p b { display: inline; margin-right: 10px }
   body :is(input,select) { font-size: 16px }
 }
-@media (max-width: 520px) {
-  body .sommaire { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 4px }
+@media (max-width: 550px) {
+  body .sommaire { gap: 12px 0; justify-content: space-between; font-size: 12px }
+  body .sommaire a:first-child { justify-content: space-between }
+  .sommaire .maison { border: 0; font-size: 12px; padding: 0; margin-left: 4px }
+  .parcours > aside a { font-size: 12px }
 }
 @media print {
   .sommaire, .parcours > aside { display: none !important }
@@ -474,17 +483,17 @@ body .sommaire :is(a:hover,[aria-current]) {
 }
 </style>
   <nav class="sommaire" aria-label="Frontière">
-      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">La relève</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Après la rupture</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html" aria-current="page">50 trajectoires</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière<span class="maison">Institut pour l’intérêt public</span></a>
+      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">Enquête</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Suivi</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html" aria-current="page">Dossiers</a>
       <a href="https://frontiere-observatoire-public.onrender.com/atlas.html">Atlas</a>
       <a href="https://frontiere-observatoire-public.onrender.com/recherche-etendue.html">Archives</a>
     </nav>
   <div class="guide">
-    <h1>Les preuves disponibles pour 50 tâches publiques</h1>
-    <p>Dans la Sarthe, le départ de chefs de projet a entraîné une perte de savoir. Pour l’architecte technique, le rapport évoque ce qui pourrait arriver si le titulaire partait. Comment distinguer une perte observée d’un risque ? <a id="sarthe" href="#cas=SOC">Ouvrir le dossier de la Sarthe</a>.</p>
-    <p>Les 70 pièces réunies ici décrivent 145 observations. Les quatre filtres ci-dessous exigent des preuves de plus en plus précises. Choisissez un seuil, puis une tâche pour lire les documents qui la concernent. Une tâche écartée par le filtre reste une question ouverte.</p>
+    <h1>Cinquante dossiers sur les capacités publiques</h1>
+    <p>Dans la Sarthe, la chambre régionale des comptes attribue une perte de savoir au départ de plusieurs chefs de projet. Pour l’architecte technique, elle décrit le risque que ferait courir un départ. Les deux constats figurent dans le <a id="sarthe" href="#cas=SOC">même dossier</a>.</p>
+    <p>Chaque ligne du répertoire désigne une tâche. Les quatre seuils permettent de distinguer les dossiers qui comportent deux repères chronologiques de ceux où deux organismes différents documentent deux faits distincts. Ces organismes peuvent avoir interrogé la même personne.</p>
     <a href="https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites">Neuf tâches initiales</a> · <a href="https://github.com/fraware/frontiere-interet-public/tree/main/capacites/panel">Étude et données</a>
   </div>
   <div id="seuils" aria-label="Seuil de preuve"></div>

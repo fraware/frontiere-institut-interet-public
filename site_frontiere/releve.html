@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Qui sait encore faire ? · Frontière</title>
     <style>
+      .references + .cout { margin-top: 18px; font-size: 13px }
+      .lecture p + h2 { margin-top: 26px }
       .frise { margin: 22px 0; padding: 0; list-style: none }
       .frise li, #arms label, .resultat {
         display: grid;
@@ -86,69 +88,77 @@ body :is(a,summary) {
 }
 body a:hover { text-decoration-color: currentColor }
 body :focus-visible { outline: 2px solid #222; outline-offset: 3px }
+:root { --largeur: 1072px; --filet: 1px solid #cecece }
 body .sommaire {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  width: min(96%, 1050px);
-  max-width: none;
+  width: min(91%, var(--largeur));
   margin: 0 auto 32px;
-  padding: 18px 0 14px;
-  gap: 5px 22px;
-  border: 0;
-  border-bottom: 1px solid #ccc;
-  background: white;
+  max-width: none;
+  padding: 27px 0 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: flex-start;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.5;
+  background: white;
+  border: none;
+  border-bottom: 2px solid #181818;
 }
-body .sommaire a { text-decoration: none; color: #555; padding: 0 }
-body .sommaire a:first-child { margin-right: auto; font-weight: bold; color: #181818 }
-body .sommaire :is(a:hover,[aria-current]) {
+body .sommaire a { display: inline-flex; align-items: center; padding: 0; color: #555; text-decoration: none }
+body .sommaire a:first-child { margin-right: auto; font-size: 16px; font-weight: bold; color: #111 }
+.sommaire .maison {
+  display: inline-block;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: var(--filet);
+  color: #505050;
+  font-size: 13px;
+  font-weight: normal;
+}
+body .sommaire a:hover, body .sommaire a[aria-current]:not(:first-child) {
   color: #111;
   text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
 }
-.lecture { width: min(92%, 950px); margin: 0 auto 65px; padding: 0 }
-.parcours {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 665px);
-  gap: 54px;
-  align-items: start;
-}
-.parcours > aside {
-  position: sticky;
-  top: 24px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #555;
-}
-.parcours > aside a { display: block; margin: 8px 0; text-decoration: none }
+body .sommaire a[aria-current] { color: #111; font-weight: 700 }
+.lecture { width: min(91%, var(--largeur)); margin: 0 auto 65px; padding: 0 }
+.parcours { display: grid; grid-template-columns: 215px minmax(0, 665px); gap: 6%; align-items: start }
+.parcours > aside { position: sticky; top: 24px; font-size: 13px; color: #555 }
+.parcours > aside a { display: block; padding: 9px 0; border-top: var(--filet); text-decoration: none }
 .parcours > aside a:hover { text-decoration: underline }
-.parcours > aside p { margin: 0 0 18px }
-.lecture section { margin: 0; padding: 25px 0; border: 0; border-top: 1px solid #ccc }
+.parcours > aside p { margin: 0 0 17px }
+.parcours > aside p b { display: block; color: #111 }
+.lecture section { margin: 0; padding: 32px 0; border: 0; border-top: var(--filet) }
 .lecture section:first-child { padding-top: 0; border-top: 0 }
-.lecture p { margin: 0 0 1em; max-width: 76ch }
+.lecture p { margin: 0 0 1.15em; max-width: 76ch }
 .lecture p:last-child { margin-bottom: 0 }
-.lecture :is(.source,small) { font-size: 13px; color: #565656 }
+.lecture :is(.source,small) { font-size: 13px; color: #505050 }
 .lecture summary { cursor: pointer; padding: .7rem 0 }
-.lecture details { border-top: 1px solid #ddd }
+.lecture details { border-top: var(--filet) }
 .lecture details[open] { padding-bottom: 1rem }
 .lecture details[open] summary { font-weight: bold }
-.lecture article { border-top: 1px solid #ddd; padding: 12px 0 }
-.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #aaa }
-@media (max-width: 800px) {
-  body .sommaire { width: 92%; gap: 3px 15px; margin-bottom: 24px }
-  body .sommaire a:first-child { margin-right: 0 }
-  .parcours { display: block }
-  .parcours > aside { position: static; margin-bottom: 24px }
-  .parcours > aside a { display: inline-block; margin: 0 12px 4px 0; text-decoration: underline }
-  .parcours > aside p { margin: 0 0 7px }
+.lecture article { border-top: var(--filet); padding: 12px 0 }
+.lecture .suite-lecture { padding: 20px 0; border-top: 1px solid #888 }
+.lecture .references { display: grid; gap: 5px; font-size: 13px; color: #555; margin: 20px 0 0 }
+.lecture .references a { color: inherit }
+body .lecture h1 { font-size: 16px; line-height: 1.4; margin: 0 0 16px }
+.parcours p { line-height: 1.72 }
+@media (max-width: 940px) {
+  body .sommaire { gap: 12px 18px; padding: 17px 0 13px; margin-bottom: 24px }
+  body .sommaire a:first-child { width: 100% }
+  .parcours { display: block; max-width: 665px }
+  .parcours > aside { position: static; margin-bottom: 22px }
+  .parcours > aside a { display: inline-block; margin: 0 14px 0 0; border: 0; text-decoration: underline; padding: 3px 0 }
+  .parcours > aside p { margin: 0 0 8px }
+  .parcours > aside p b { display: inline; margin-right: 10px }
   body :is(input,select) { font-size: 16px }
 }
-@media (max-width: 520px) {
-  body .sommaire { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 4px }
+@media (max-width: 550px) {
+  body .sommaire { gap: 12px 0; justify-content: space-between; font-size: 12px }
+  body .sommaire a:first-child { justify-content: space-between }
+  .sommaire .maison { border: 0; font-size: 12px; padding: 0; margin-left: 4px }
+  .parcours > aside a { font-size: 12px }
 }
 @media print {
   .sommaire, .parcours > aside { display: none !important }
@@ -158,16 +168,16 @@ body .sommaire :is(a:hover,[aria-current]) {
   </head>
   <body>
     <nav class="sommaire" aria-label="Frontière">
-      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/releve.html" aria-current="page">La relève</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Après la rupture</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">50 trajectoires</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière<span class="maison">Institut pour l’intérêt public</span></a>
+      <a href="https://frontiere-observatoire-public.onrender.com/releve.html" aria-current="page">Enquête</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html">Suivi</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">Dossiers</a>
       <a href="https://frontiere-observatoire-public.onrender.com/atlas.html">Atlas</a>
       <a href="https://frontiere-observatoire-public.onrender.com/recherche-etendue.html">Archives</a>
     </nav>
     <main class="lecture parcours">
       <aside aria-label="Dans cette étude">
-        <p>Étude du 22 décembre 2026</p>
+        <p><b>Enquête</b>22 décembre 2026</p>
         <a href="#paris">La facture d’eau</a>
         <a href="#experience">L’épreuve de relève</a>
         <a href="#temps">La durée d’une perte</a>
@@ -176,21 +186,34 @@ body .sommaire :is(a:hover,[aria-current]) {
       <div>
         <section id="paris">
           <h1>Qui sait encore faire ?</h1>
-          <p>À Paris, pour envoyer une facture d’eau, il faut au moins deux choses. Il faut connaître la consommation de l’abonné et savoir calculer ce qu’il doit. Quand la ville reprend la distribution de l’eau, ces deux opérations ne suivent pas le même calendrier.</p>
-          <ol class="frise" aria-label="Reprise de la facturation à Paris">
-            <li><time datetime="2010-01-01">1ᵉʳ janvier 2010</time><span>Eau de Paris reprend le pilotage de la distribution. Les anciens délégataires interviennent encore pendant la transition.</span></li>
-            <li><time datetime="2011-07-01">1ᵉʳ juillet 2011</time><span>Dix-huit mois plus tard, la régie met en service son outil de facturation, UNIDIS, sur la rive gauche.</span></li>
-            <li><time datetime="2011-10-01">1ᵉʳ octobre 2011</time><span>La rive droite suit trois mois plus tard. Il s’est écoulé vingt et un mois depuis la reprise.</span></li>
+          <p>Le 1ᵉʳ janvier 2010, Paris reprend la distribution de l’eau. Les entreprises qui l’assuraient jusque-là continuent pourtant d’établir les factures. Deux marchés transitoires leur confient ce travail pour le compte de la nouvelle régie.</p>
+          <p>Pendant combien de temps les anciens délégataires ont-ils continué à facturer les abonnés ? Le calendrier publié par Eau de Paris donne deux dates de mise en service pour son logiciel, UNIDIS. La réponse dépend de la rive où l’on habite.</p>
+          <ol class="frise" aria-label="Calendrier d’UNIDIS">
+            <li><time datetime="2011-03">Mars 2011</time><span>Début de la formation des utilisateurs.</span></li>
+            <li><time datetime="2011-07-01">1ᵉʳ juillet 2011</time><span>Mise en service sur la rive gauche, dix-huit mois après la reprise.</span></li>
+            <li><time datetime="2011-10-01">1ᵉʳ octobre 2011</time><span>Mise en service sur la rive droite. Les marchés transitoires prennent fin au cours du mois.</span></li>
           </ol>
-          <p>Qui lit les compteurs à distance ? À cette époque, chaque rive a hérité d’un système propriétaire. D’après la chambre régionale des comptes, leur fonctionnement exige encore les systèmes et le personnel des anciens délégataires.</p>
-          <p><strong>La régie peut donc avoir repris la facturation tout en dépendant d’un tiers pour obtenir les relevés.</strong> Le calendrier d’UNIDIS permet de dater une mise en service. Il ne donne pas le jour où l’équipe a pu traiter seule une facture de bout en bout.</p>
-          <p class="source">Voir le <a href="#FAC">calendrier de facturation</a> et les <a href="#TEL">contrôles sur la télérelève</a>. Les deux marchés transitoires, d’un montant total de 33 705 450 €, couvraient quatre domaines. La part consacrée à la formation reste inconnue.</p>
+          <p>En décembre 2013, l’Inspection générale de Paris décrit une régie qui adresse quatre factures par an à chaque abonné. Pour la facturation, on dispose donc à la fois d’un calendrier et d’un constat d’exécution.</p>
+          <h2>En amont de la facture, le compteur</h2>
+          <p>Pour calculer la somme due, il faut disposer du relevé de consommation. Or les équipements installés sur les deux rives reposent sur des systèmes propriétaires différents. À la reprise, leur utilisation exige encore le concours des anciens délégataires. En 2011, deux marchés de trois ans confient notamment la supervision et la transmission des données à des sociétés extérieures.</p>
+          <p>La date du 1ᵉʳ octobre répond ainsi à une question précise, celle du déploiement d’UNIDIS. La chambre régionale décrit encore en 2017 les contraintes qui compliquent un changement de fournisseur. Son rapport ne permet pas de dater le moment où les agents auraient pu retrouver seuls un relevé manquant.</p>
+          <div class="references">
+            <b>Pièces citées</b>
+            <span><a href="#FAC">Facturation</a> et <a href="#TEL">télérelève</a> dans le corpus de Frontière</span>
+            <a href="https://www.ccomptes.fr/sites/default/files/EzPublish/Rapport-d-observations-d--finitives-et-sa-r--ponse_7.pdf">Chambre régionale des comptes d’Île-de-France, 2014, p. 21 à 23</a>
+            <a href="https://www.eaudeparis.fr/sites/default/files/2022-05/LivreRemunicipalisation.pdf">Eau de Paris, calendrier de mise en service d’UNIDIS, p. 43</a>
+            <a href="https://cdn.paris.fr/paris/2022/06/15/7f18483d9217a3cfb67d99be0658fd92.pdf">Inspection générale de Paris, audit de la régie, p. 19</a>
+            <a href="https://www.ccomptes.fr/sites/default/files/2017-09/IDR2017-41.pdf">Chambre régionale des comptes d’Île-de-France, télérelève, p. 24</a>
+          </div>
+          <details class="cout"><summary>Quels coûts peut-on attribuer à la reprise ?</summary>
+            <p>Les deux marchés transitoires totalisent 33 705 450 € pour quatre domaines. Les pièces ne permettent pas d’isoler le coût de la formation ou de la facturation. Les marchés de télérelève de 2011 représentent 6 946 404 € sur trois ans, hors contrat distinct de maintenance en cave.</p>
+          </details>
         </section>
         <section id="experience">
-          <h2>Comment le vérifier sur une facture contestée ?</h2>
+          <h2>Une facture contestée, quatre essais</h2>
           <p>Imaginons qu’une recrue doive corriger une facture. Elle sait refaire le calcul sans appeler la personne qui occupait le poste. Pour retrouver le relevé manquant, elle doit toutefois contacter le prestataire. Que se passerait-il si celui-ci était indisponible ?</p>
           <p><strong>Simulation fictive.</strong> Cet exercice ne décrit aucun essai mené à Paris. La recrue traite quatre lots inédits de difficulté comparable, avec les mêmes droits d’accès et le même délai. Seules les personnes qu’elle peut solliciter changent.</p>
-          <p>Dans le premier scénario, comparez les deux dernières lignes. Changez ensuite le résultat de la dernière en « réussi » et observez ce que vous pouvez en conclure.</p>
+          <p>Le premier scénario reproduit la situation de la facture contestée. Pour tester une autre explication, choisissez « Appuis substituables ». La recrue peut alors réussir avec l’un ou l’autre des deux appuis. Réussirait-elle sans aucun des deux ?</p>
           <small>Scénarios à essayer</small>
           <div id="presets" role="group" aria-label="Scénarios fictifs"></div>
           <div id="arms" role="group" aria-label="Résultat selon les appuis disponibles"></div>
@@ -204,8 +227,8 @@ body .sommaire :is(a:hover,[aria-current]) {
           <p>Sur les 50 tâches examinées, trois dossiers décrivent une pratique de transmission et un quatrième la recommande. Aucun ne rapporte une telle épreuve chez une recrue sans son prédécesseur. On ignore donc combien de services sauraient se passer de cet appui.</p>
         </section>
         <section id="temps">
-          <h2>Quand la compétence manque, combien de temps faut-il pour la retrouver ?</h2>
-          <p>Il arrive qu’une administration signale elle-même la perte. Le 3 avril 2025, la direction de France compétences explique au Sénat que, depuis octobre 2024, elle ne maîtrise plus en interne le langage R pour certaines simulations.</p>
+          <h2>La durée d’une perte de compétence</h2>
+          <p>À Paris, les pièces laissent ouverte la question de l’autonomie. Dans un autre dossier, l’administration elle-même indique ce qu’elle ne sait plus faire. Le 3 avril 2025, la direction de France compétences explique au Sénat que, depuis octobre 2024, elle ne maîtrise plus en interne le langage R pour certaines simulations.</p>
           <p>Le jour de la perte est inconnu. Selon qu’elle a eu lieu au début ou à la fin d’octobre, peut-on dire que la difficulté dure déjà depuis six mois ? Déplacez le curseur pour essayer les deux hypothèses.</p>
           <label for="jour">Début supposé le <output id="date" for="jour"></output></label>
           <input id="jour" type="range" min="1" max="31" value="16">

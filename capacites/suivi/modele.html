@@ -86,16 +86,13 @@
         padding: 12px 0;
         color: #494949;
       }
-      #cases {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
-        gap: 5px;
-        margin: 16px 0;
-      }
-      #cases button {
-        padding: 6px;
-        font-size: 14px;
-      }
+      #cases { max-height: 260px; overflow-y: auto; border-block: 1px solid #bbb; margin: 14px 0 20px }
+      #cases button { display: grid; grid-template-columns: 45px 1fr; width: 100%; text-align: left;
+        border: 0; border-bottom: 1px solid #ddd; padding: 9px; font-size: 13px; line-height: 1.5 }
+      #cases button::after { content: attr(data-nom) }
+      #cases button:focus-visible { outline-offset: -3px }
+      #cases button[aria-pressed=true] { color: #111; background: #eee; font-weight: bold }
+      #n { font-size: 13px; color: #555; margin-top: 12px }
       .item {
         border-left: 3px solid #919191;
         padding-left: 16px;
@@ -137,16 +134,16 @@
   </head>
   <body>
     <nav class="sommaire" aria-label="Frontière">
-      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">La relève</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html" aria-current="page">Après la rupture</a>
-      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">50 trajectoires</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/">Frontière<span class="maison">Institut pour l’intérêt public</span></a>
+      <a href="https://frontiere-observatoire-public.onrender.com/releve.html">Enquête</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/suivi.html" aria-current="page">Suivi</a>
+      <a href="https://frontiere-observatoire-public.onrender.com/trajectoires.html">Dossiers</a>
       <a href="https://frontiere-observatoire-public.onrender.com/atlas.html">Atlas</a>
       <a href="https://frontiere-observatoire-public.onrender.com/recherche-etendue.html">Archives</a>
     </nav>
     <main class="lecture parcours">
       <aside aria-label="Dans cette étude">
-        <p>Étude du 22 décembre 2026</p>
+        <p><b>Suivi</b>22 décembre 2026</p>
         <a href="#eau">Comparer les villes</a>
         <a href="#temps">Suivre un logiciel</a>
         <a href="#paiement">Dater un retard</a>
@@ -155,16 +152,12 @@
       <div>
       <section>
         <h1>Après la rupture</h1>
-        <p>Une ville reprend la gestion de l’eau. L’année suivante, les analyses restent bonnes. Peut-on en déduire que ses agents maîtrisent désormais le service ? Pour le savoir, il faut d’abord décider à quoi comparer ce résultat.</p>
-        <p>Parmi 39 épisodes de rupture relevés sur 50 tâches, 17 ont une suite documentée, parfois sur une tâche voisine. Aucun dossier ne permet de mesurer la perte d’autonomie à trois, six, douze et vingt-quatre mois. Trois exemples expliquent cette difficulté.</p>
+        <p>En janvier 2023, Bordeaux et Lyon reprennent la gestion de l’eau en régie. Toulouse en conserve la délégation. Les trois villes publient un indicateur commun, la part des prélèvements conformes aux normes sanitaires.</p>
+        <p>Cette configuration paraît propice à une comparaison. Une difficulté apparaît dès la deuxième année. En 2024, le périmètre toulousain passe de 26 à 37 communes. La ville qui sert de point de comparaison a elle aussi changé.</p>
       </section>
       <section id="eau">
-        <h2>Que se passe-t-il dans une ville qui conserve son prestataire ?</h2>
-        <p>
-          Bordeaux et Lyon reprennent l’eau en régie en janvier 2023. Toulouse
-          conserve la délégation. Comparons la part de prélèvements conformes,
-          en points de pourcentage.
-        </p>
+        <h2>Qualité de l’eau à Bordeaux, Lyon et Toulouse</h2>
+        <p>Choisissez la régie à comparer avec Toulouse et le type d’analyse. La dernière colonne indique de combien de points la variation annuelle de la régie dépasse celle de Toulouse. Un écart négatif indique une évolution moins favorable.</p>
         <label
           >Régie
           <select id="ville">
@@ -181,9 +174,7 @@
         >
         <div id="water" aria-live="polite"></div>
         <p>
-          La dernière colonne soustrait la variation annuelle à Toulouse de celle de la régie choisie. En 2024, Toulouse passe de 26 à 37 communes. On conserve
-          les taux bruts et on suspend le calcul. Un nombre stable de communes
-          ne garantit pas une population constante.
+          En 2024, nous publions les taux bruts sans calculer d’écart de variation. Même à périmètre constant, les prélèvements renseignent sur la qualité de l’eau. Ils ne permettent pas d’identifier la personne qui a résolu un incident.
         </p>
         <details>
           <summary>
@@ -235,7 +226,7 @@
       </section>
       <section id="dossiers">
         <h2>Retrouver les observations pour chaque tâche</h2>
-        <p>Choisissez un dossier pour voir ce que les sources établissent à chaque échéance. Une case sans mesure laisse la question ouverte.</p>
+        <p>Sur 39 épisodes de rupture, 17 ont une suite documentée, parfois sur une tâche voisine. Aucun dossier ne permet de mesurer l’autonomie aux quatre échéances. Une mesure absente laisse la question ouverte.</p>
         <label
           >Afficher
           <select id="choix">
@@ -447,6 +438,9 @@
         for (let id of ids) {
           let b = el($("cases"), "button", id);
           b.title = t[id].unite;
+          const nom = t[id].unite + " · " + t[id].nom;
+          b.setAttribute("aria-label", id + " · " + nom);
+          b.dataset.nom = nom;
           b.onclick = () => {
             history.replaceState(null, "", "#" + id);
             afficher(id, true);

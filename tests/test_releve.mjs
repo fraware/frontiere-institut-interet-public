@@ -76,6 +76,21 @@ test("Lecture commune sur les six pages, au clavier et sur petit écran", async 
       });
       assert.deepEqual(erreurs, [], nom + " à " + width + " px");
     }
+    if (nom === "index") {
+      const choix = p.locator("#tache");
+      assert.equal(await choix.inputValue(), "FAC");
+      assert.equal(await p.locator("#chronologie [data-observation]").count(), 145);
+      const codes = await choix.locator("option").evaluateAll(options => options.map(o => o.value));
+      assert.equal(new Set(codes).size, 50);
+      for (const code of codes) {
+        await choix.selectOption(code);
+        assert.equal(await p.locator("#ouvrir").getAttribute("href"), "./trajectoires.html#cas=" + code);
+      }
+      await p.locator("#apres").press("Enter");
+      assert.equal(await choix.inputValue(), codes[0]);
+      await p.locator("#avant").press("Enter");
+      assert.equal(await choix.inputValue(), codes.at(-1));
+    }
     if (nom === "releve") {
       await p.locator('a[href="#FAC"]').focus();
       await p.keyboard.press("Enter");
