@@ -80,6 +80,7 @@ test("Lecture commune sur les six pages, au clavier et sur petit écran", async 
       const choix = p.locator("#tache");
       assert.equal(await choix.inputValue(), "FAC");
       assert.equal(await p.locator("#chronologie [data-observation]").count(), 145);
+      assert.equal(await p.locator("#chronologie").evaluate(svg => svg.viewBox.baseVal.width), 540);
       const codes = await choix.locator("option").evaluateAll(options => options.map(o => o.value));
       assert.equal(new Set(codes).size, 50);
       for (const code of codes) {
