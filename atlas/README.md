@@ -11,7 +11,9 @@
 
 Le simulateur utilise des situations fictives. Pour retrouver les faits documentés, ouvrez les trajectoires, puis le suivi. L’atlas conserve les neuf tâches initiales pour permettre la comparaison avec la série élargie.
 
-Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
+Ouvrez le fichier HTML dans un navigateur récent compatible avec la décompression gzip intégrée. Les calculs se font sur votre appareil. Seule la consultation des pièces originales exige une connexion. Dans l’atlas général, **Image** produit un PNG. **Partager** copie un lien sur le site ou un code dans le fichier autonome. Dans ce dernier cas, transmettez le fichier et le code à coller dans **Ouvrir une sélection**.
+
+[Reproduire les quatre explorations](../docs/REPRODUCTIBILITE.md#capacités-publiques) · [Vérifier la figure de couverture](../scripts/figure_couverture.py)
 
 ## 01 · Combien de structures la carte laisse-t-elle de côté ?
 
@@ -52,6 +54,12 @@ Pour les 28 couples incomplets, une date inconnue peut remonter arbitrairement l
 
 [Examiner les dossiers](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves) · [Simuler le retrait du rapport sur la DGA](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=preuves&ev=S011-E03&filtre=retrait) · [Guide de vérification](VERIFIER.md) · [Deuxième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-2)
 
+## 06 · Qui peut reprendre la tâche ?
+
+[Comparer les tâches](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01) · [Retirer une source commune](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01&niveau=1&sans=P01) · [Étude et réplication](../capacites/README.md) · [Troisième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-3)
+
+Choisissez les exécutions datées et comparez les traces de paiement aux épisodes météorologiques. Les points indiquent l’ordre des fiches, sans échelle de durée. Chaque point donne accès au passage à retrouver, à la limite du constat et à une épreuve proposée.
+
 ## Reproduire et contrôler
 
 Depuis la racine du dépôt, avec Python 3.11 ou 3.12, la première commande reconstruit les six jeux de données dans un dossier séparé. Le test compare les données distribuées après décompression aux calculs sur les registres. La dernière commande assemble la version distribuée.
@@ -65,9 +73,3 @@ python -m scripts.atlas --autonome Frontiere_Atlas_interactif.html
 Sans option, le générateur actualise les données de la page dans le dépôt. Le navigateur lit du JSON comprimé en gzip et encodé en base64. Les octets de compression peuvent varier selon la bibliothèque du système. Les essais de navigation utilisent Node 22, Playwright 1.57.0 et Chromium avec `node --test tests/test_atlas.mjs`.
 
 [Calculs](../scripts/atlas.py) · [Interface](../site_frontiere/atlas.js) · [Réutilisation du code, des textes et des sources tierces](../REUTILISATION.md)
-
-## 06 · Qui peut reprendre la tâche ?
-
-[Comparer les tâches](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01) · [Retirer une source commune](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01&niveau=1&sans=P01) · [Étude et réplication](../capacites/README.md) · [Troisième édition](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-22-3)
-
-Choisissez les exécutions datées et comparez les traces de paiement aux épisodes météorologiques. Les points indiquent l’ordre des fiches, sans échelle de durée. Chaque point donne accès au passage à retrouver, à la limite du constat et à une épreuve proposée.

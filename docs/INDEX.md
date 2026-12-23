@@ -2,7 +2,7 @@
 
 [Guide de lecture](README.md) · [Accueil du projet](../README.md)
 
-Chaque document figure dans une rubrique principale. Les versions antérieures des analyses servent à retracer les corrections. Pour les résultats sur les délais, utiliser la [série de référence](CHRONOLOGIES.md).
+Chaque document figure dans une rubrique principale. Les versions antérieures des analyses servent à retracer les corrections. Pour les délais, distinguer les [dix chronologies](CHRONOLOGIES.md) de l’[étude des actes du Journal officiel](DELAIS_AVIS_JORF.md). Pour les compétences après un départ, consulter les [cinquante trajectoires](../capacites/panel/README.md).
 
 [Recherche](#recherche) · [Méthodes](#méthodes) · [Résultats](#résultats) · [Données](#données) · [Logiciel](#logiciel) · [Reproduction](#reproduction)
 

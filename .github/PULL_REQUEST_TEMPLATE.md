@@ -1,32 +1,16 @@
-## Objet
+## Modification proposée
 
-Décrire en quelques lignes le problème traité et la modification proposée.
+Quel problème avez-vous constaté et quel changement proposez-vous ?
 
-## Nature de la modification
+## Vérification
 
-- [ ] logiciel
-- [ ] données
-- [ ] méthode
-- [ ] documentation
-- [ ] sécurité / gouvernance
+Indiquez les commandes exécutées et les résultats obtenus. Pour une observation, donnez son identifiant et la référence précise de la pièce publique.
 
-## Preuve ou test
+## Conséquences
 
-Indiquer ce qui établit que la modification est correcte.
+Quelle conclusion, date ou population change ? Précisez les limites qui subsistent. Pour un changement de présentation, indiquez les pages et formats vérifiés.
 
-## Effet sur les conclusions empiriques
-
-Préciser si la modification change une interprétation, une chronologie, un seuil ou une conclusion antérieure.
-
-## Vérifications
-
-- [ ] `python -m compileall -q app scripts tests`
-- [ ] `pytest`
-- [ ] provenance vérifiée pour toute nouvelle donnée empirique
-- [ ] distinction faits / interprétations conservée
-- [ ] aucun contenu sensible ajouté au dépôt public
-- [ ] documentation mise à jour si nécessaire
-
-## Limites
-
-Indiquer les incertitudes ou éléments qui restent ouverts.
+- [ ] Les contrôles pertinents ont été exécutés ou les vérifications manquantes sont indiquées.
+- [ ] Les sources et les conditions de réutilisation des nouveaux contenus sont précisées.
+- [ ] La documentation reflète les résultats et leurs limites.
+- [ ] Aucun contenu sensible ou réservé à une évaluation en aveugle n’est publié.

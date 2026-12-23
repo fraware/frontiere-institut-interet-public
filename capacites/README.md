@@ -1,6 +1,8 @@
 # Qui peut reprendre la tâche ?
 
-**Corpus longitudinal des capacités publiques · Première édition · 22 décembre 2026**
+[Frontière](../README.md) · [50 trajectoires](panel/README.md) · [Suivi des ruptures](suivi/README.md) · [Épreuve de relève](releve/README.md)
+
+Cette page présente les **neuf tâches du corpus initial**. Elles sont incluses dans les cinquante trajectoires. Leur protocole conserve une définition plus restrictive de l’exécution répétée. Les deux décomptes répondent à des questions différentes.
 
 [Explorer les neuf tâches](https://frontiere-observatoire-public.onrender.com/atlas.html#vue=capacites&obs=TEL01) · [Observations](observations.csv) · [Pièces et adresses](sources.csv) · [Périmètres](taches.csv) · [Protocole prospectif](PROTOCOLE.md)
 

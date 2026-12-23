@@ -1,114 +1,43 @@
-# Contribuer à FRONTIÈRE
+# Contribuer à Frontière
 
-FRONTIÈRE est à la fois un prototype logiciel et un dispositif de recherche empirique. Une contribution utile doit préserver cette double exigence : qualité technique et intégrité de la preuve.
+Une date corrigée, une pièce qui contredit une conclusion ou un calcul que vous ne parvenez pas à reproduire peuvent conduire à réviser une étude. Il est possible de signaler le problème sans modifier le code.
 
-## Avant de proposer une modification
+| Votre constat | Où le déposer |
+| --- | --- |
+| Une observation est inexacte, incomplète ou mal interprétée | [Correction scientifique](https://github.com/fraware/frontiere-interet-public/issues/new?template=resultat.yml) |
+| Une définition ou une méthode manque de précision | [Documentation ou méthode](https://github.com/fraware/frontiere-interet-public/issues/new?template=documentation.yml) |
+| Une commande échoue ou une visualisation affiche une valeur inattendue | [Anomalie logicielle](https://github.com/fraware/frontiere-interet-public/issues/new?template=bug.yml) |
 
-Une modification doit répondre à au moins une question concrète :
+Pour un problème sensible, suivre la [procédure de sécurité](SECURITE.md). Ne publier aucun secret, document à diffusion restreinte, renseignement personnel confidentiel ou dossier individuel.
 
-- améliore-t-elle la définition d’un besoin réel ?
-- améliore-t-elle l’identification ou la vérification d’une capacité ?
-- améliore-t-elle l’analyse de la mobilisabilité d’une ressource ?
-- améliore-t-elle la mesure d’un délai, d’un coût ou d’un résultat ?
-- améliore-t-elle la traçabilité, la reproductibilité ou la sécurité ?
-- améliore-t-elle la compréhension du projet sans introduire une nouvelle affirmation non étayée ?
+## Documenter une correction
 
-Les fonctions sans lien direct avec ces objectifs restent hors du périmètre.
+Indiquer l’étude, la version, l’identifiant de l’observation et le passage concerné. Joindre l’adresse de la pièce publique, son auteur, sa date et la page ou le paragraphe pertinent. Expliquer ce qui changerait dans le résultat si la correction était retenue.
 
-## Intégrité de la recherche
+Par exemple, une pièce établissant qu’un logiciel a été déployé en octobre ne suffit pas à dater la première facture émise sans assistance. Un relevé de traitement daté, qui précise les interventions de chacun, permettrait de réexaminer cette conclusion. Le [dossier de facturation](https://frontiere-observatoire-public.onrender.com/trajectoires.html#cas=FAC) distingue ces étapes.
 
-Les contributions portant sur les données ou les conclusions suivent les règles suivantes.
+Conserver la précision de la source, les résultats négatifs et les observations contradictoires. Séparer les faits des interprétations et des exemples fictifs. Une correction qui modifie un dénominateur, une durée ou une conclusion doit laisser une trace dans l’[historique](CHANGELOG.md). Les pièces réservées à une évaluation en aveugle restent hors du dépôt public et hors de portée des évaluateurs concernés.
 
-**Provenance.** Toute affirmation empirique importante conserve une source identifiable.
+## Proposer une modification
 
-**Précision temporelle.** Une date partielle reste partielle. Une estimation reste une estimation.
+Partir de la branche principale et regrouper les changements qui répondent à la même question. Pour un calcul, fournir le résultat avant et après correction. Pour le logiciel, décrire le comportement observé, celui attendu et le test qui les distingue.
 
-**Séparation des faits et des interprétations.** Les fichiers de données enregistrent les observations ; les documents d’analyse distinguent explicitement ce qui est observé de ce qui est interprété.
-
-**Conservation des résultats négatifs.** Les cas où un mécanisme existant fonctionne correctement sont conservés.
-
-**Absence de réécriture silencieuse.** Une correction substantielle doit être versionnée et expliquée.
-
-**Protection des jeux d’évaluation.** Les références réservées ne doivent jamais être introduites dans les fichiers publics ni consultées par un évaluateur censé travailler en aveugle.
-
-## Données sensibles
-
-Le dépôt est public.
-
-Aucune contribution ne doit contenir de secret, donnée personnelle confidentielle, élément de sécurité, conflit d’intérêts sensible, dossier individuel ou information soumise à une restriction d’accès.
-
-Consulter [SECURITE.md](SECURITE.md) avant d’ajouter des données.
-
-## Environnement local
+Avec Python 3.11 ou 3.12, depuis la racine du dépôt, préparer un environnement isolé et exécuter les contrôles.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-```
-
-Sous Windows PowerShell :
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-## Avant une demande de fusion
-
-Exécuter :
-
-```bash
+python -m pip install -e ".[dev]"
 python -m compileall -q app scripts tests
-pytest
+python -m pytest
 ```
 
-Vérifier également :
+Sous PowerShell, remplacer la ligne d’activation par `.\.venv\Scripts\Activate.ps1`. Les [procédures de reproduction](docs/REPRODUCTIBILITE.md) précisent les commandes par étude. Les [contrôles automatiques](.github/workflows/ci.yml) couvrent aussi la construction des index et les essais dans Chromium.
 
-- les fichiers JSON sont valides ;
-- les nouvelles données possèdent une provenance ;
-- les nouveaux documents figurent dans `docs/INDEX.md` lorsque leur portée est durable ;
-- la documentation décrit l’état réel du système ;
-- aucun exemple artificiel n’est présenté comme observation empirique ;
-- aucune information sensible n’a été ajoutée.
+Pour les pages autonomes, modifier le modèle dans `capacites/`, puis reconstruire la page correspondante. Vérifier les fichiers produits et les données JSON. Pour un nouveau document de recherche, ajouter une entrée au [répertoire](docs/INDEX.md). Suivre les [principes de rédaction](docs/PRINCIPES_REDACTION.md) et les [définitions communes](docs/REPERES_DE_LECTURE.md).
 
-## Structure des modifications
+## Droits et relecture
 
-Privilégier une modification cohérente par demande de fusion.
+Signaler les reprises de tiers. Pour les données, joindre la fiche du producteur, la date d’extraction et les conditions applicables. Le code original relève d’Apache-2.0 et les textes originaux de CC BY 4.0. Les [conditions de réutilisation](REUTILISATION.md) précisent le périmètre de chaque licence.
 
-Les changements empiriques doivent expliquer :
-
-1. la question étudiée ;
-2. la nouvelle preuve ;
-3. la limite de cette preuve ;
-4. l’effet éventuel sur une conclusion antérieure.
-
-Les changements logiciels doivent expliquer :
-
-1. le comportement actuel ;
-2. le comportement recherché ;
-3. le test qui établit le nouveau comportement.
-
-## Conventions de rédaction
-
-La documentation publique est rédigée en français clair. Les règles détaillées figurent dans [docs/PRINCIPES_REDACTION.md](docs/PRINCIPES_REDACTION.md).
-
-Les termes techniques nécessaires sont définis dans [docs/REPERES_DE_LECTURE.md](docs/REPERES_DE_LECTURE.md).
-
-## Relecture
-
-Une relecture porte séparément sur :
-
-- exactitude technique ;
-- exactitude empirique ;
-- cohérence méthodologique ;
-- sécurité des données ;
-- clarté documentaire.
-
-Une demande de fusion peut être techniquement correcte et rester insuffisante sur l’un de ces autres critères.
-
-## Droits et corrections scientifiques
-
-Préciser quels éléments sont originaux et signaler toute reprise d’un tiers. Le code original suit Apache-2.0 et les textes originaux CC BY 4.0. Pour les données, joindre la fiche du producteur, la date d’extraction et les conditions applicables. Voir les [périmètres des licences](REUTILISATION.md).
-
-Pour [contester un résultat](https://github.com/fraware/frontiere-institut-interet-public/issues/new?template=resultat.yml), indiquer la version étudiée, l’identifiant concerné, la pièce publique ou le calcul et la conséquence attendue. Une correction qui change un dénominateur, une durée ou une conclusion mérite une entrée dans l’[historique](CHANGELOG.md).
+La relecture examine séparément l’exactitude du calcul, la portée des pièces, la méthode, la sécurité et la clarté du texte. Un test réussi garantit uniquement le comportement qu’il contrôle.

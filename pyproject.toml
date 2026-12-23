@@ -31,11 +31,11 @@ dependencies = [
 dev = ["pytest>=8,<10", "httpx2>=2,<3", "alembic>=1.13,<2"]
 
 [project.urls]
-Repository = "https://github.com/fraware/frontiere-institut-interet-public"
+Repository = "https://github.com/fraware/frontiere-interet-public"
 Homepage = "https://frontiere-observatoire-public.onrender.com"
-Issues = "https://github.com/fraware/frontiere-institut-interet-public/issues"
-Changelog = "https://github.com/fraware/frontiere-institut-interet-public/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/fraware/frontiere-institut-interet-public/tree/main/docs"
+Issues = "https://github.com/fraware/frontiere-interet-public/issues"
+Changelog = "https://github.com/fraware/frontiere-interet-public/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/fraware/frontiere-interet-public/tree/main/docs"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

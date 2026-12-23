@@ -1,10 +1,50 @@
-# Reproductibilité
+# Reproduire les résultats de Frontière
 
-FRONTIÈRE combine logiciel, données publiques et évaluations comparatives. La reproductibilité repose sur la possibilité de reconstruire séparément le comportement du logiciel, l’état du corpus et les décisions méthodologiques.
+[Accueil](../README.md) · [Guide de lecture](README.md) · [Répertoire des méthodes](INDEX.md#méthodes)
+
+Utiliser une même révision pour les sources et les programmes. Les commandes ci-dessous partent de la racine du dépôt. Les calculs sur les capacités publiques fonctionnent hors ligne avec la bibliothèque standard de Python 3.11 ou 3.12. Pour retrouver les résultats de l’édition du 23 décembre, commencer par cette copie.
+
+```bash
+git clone --depth 1 --branch atlas-2026-12-23 https://github.com/fraware/frontiere-interet-public.git
+cd frontiere-interet-public
+```
+
+## Capacités publiques
+
+```bash
+python -m scripts.panel > bilan-trajectoires.json
+python -m scripts.panel --html site_frontiere/trajectoires.html
+python -m scripts.accueil
+python -m scripts.suivi
+python -m scripts.releve
+python -m scripts.atlas --autonome Frontiere_Atlas_interactif.html
+git diff --exit-code -- capacites site_frontiere
+```
+
+Le bilan porte sur 50 tâches, 145 observations et 70 pièces. Le suivi examine 39 épisodes de rupture. La dernière commande vérifie que les tables et les pages suivies par Git n’ont pas changé. Pour comparer le fichier HTML autonome, utiliser l’empreinte du même fichier dans [la publication de référence](https://github.com/fraware/frontiere-interet-public/releases/tag/atlas-2026-12-23).
+
+La figure de couverture a été ajoutée au dépôt après la publication de l’atlas. Pour la reconstruire, utiliser la branche principale contenant [son programme](../scripts/figure_couverture.py) et exécuter `python -m scripts.figure_couverture`. Le résultat attendu est [la figure des quatre seuils](../atlas/couverture.svg). Les tâches restent dans la même colonne, classées par dernier seuil atteint puis par identifiant.
+
+## Chronologies
+
+```bash
+python scripts/verifier_corpus_public.py
+python scripts/verifier_passages_sources.py
+python scripts/auditer_filiation_chronologies.py
+python scripts/publier_chronologies.py --verifier
+```
+
+Ces contrôles vérifient les références, les localisations des passages, la filiation des versions et la concordance du document avec les données. L’[exemple de rectification](../donnees/NOTE_RECTIFICATION_ASNR_2026-10-08.md) montre comment conserver la trace d’une correction. La [relecture humaine indépendante](../evaluation/PROTOCOLE_RELECTURE_SOURCES_HISTORIQUES_V1.md) reste une opération distincte.
+
+## Journal officiel
+
+Pour reproduire la [mesure du délai entre avis et acte](DELAIS_AVIS_JORF.md), exécuter `python -m scripts.mesurer_visas > bilan.json`. Le [guide des six tables](../donnees/jorf/README.md) décrit le contrôle de l’extraction des pièces XML.
+
+La version autonome [frontiere-jorf-0.6.0.zip](https://github.com/fraware/frontiere-interet-public/releases/download/v0.6.0/frontiere-jorf-0.6.0.zip) contient les tables, le protocole et le résultat de référence. Elle s’exécute directement avec `python frontiere-jorf-0.6.0.zip > bilan.json`.
 
 ## Environnement logiciel
 
-Version minimale : Python 3.11.
+Python 3.11 ou ultérieur est nécessaire pour le logiciel.
 
 ```bash
 python -m venv .venv
@@ -12,7 +52,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Sous Windows PowerShell :
+Sous Windows, utiliser cette commande pour activer l’environnement dans PowerShell.
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -31,10 +71,10 @@ La branche principale exécute ces vérifications sur Python 3.11 et 3.12 par Gi
 
 ```bash
 python scripts/initialiser_demonstration.py
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 127.0.0.1
 ```
 
-Les données de démonstration servent à vérifier le comportement du logiciel. Elles restent distinctes des observations empiriques.
+Ouvrir [l’application locale](http://127.0.0.1:8000). Réserver son usage à la machine locale, avec des données publiques ou fictives. Consulter les [précautions de sécurité](../SECURITE.md). Les données de démonstration servent à vérifier le comportement du logiciel. Elles restent distinctes des observations empiriques.
 
 ## Reproductibilité du corpus
 
@@ -149,7 +189,7 @@ Avant toute séance, exécuter `python scripts/verifier_prevol_jeu_reserve.py`. 
 
 ## Reconstituer les dossiers de lecture de 60 avis
 
-Le [relevé du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50650078631) conserve les deux tirages ordonnés de 36 et 24 avis. Les réponses proviennent d’une nouvelle consultation. Les empreintes des tirages fixent les identifiants et leur ordre. Les empreintes des réponses contrôlent leur intégrité au sein de ce relevé. La comparaison avec les octets d’octobre reste ouverte.
+Le [relevé du 20 décembre 2026](https://github.com/fraware/frontiere-interet-public/actions/runs/50650078631) conserve les deux tirages ordonnés de 36 et 24 avis. Les réponses proviennent d’une nouvelle consultation. Les empreintes des tirages fixent les identifiants et leur ordre. Les empreintes des réponses contrôlent leur intégrité au sein de ce relevé. La comparaison avec les octets d’octobre reste ouverte.
 
 Depuis la racine du dépôt, avec le client GitHub authentifié et un répertoire temporaire privé, exécuter les commandes suivantes pendant la durée de conservation de l’index.
 
@@ -172,7 +212,7 @@ Le fichier de contrôle des acheteurs du même relevé porte l’empreinte `67d4
 
 ## Rejouer les huit traitements sur le relevé de décembre
 
-La [collecte du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50672343081) réunit les entrées et les résultats nécessaires au recalcul dans une archive. Les six [exécutions historiques](README.md#archives-et-reproduction) conservent leurs références d’origine. La collecte de décembre utilise le tirage de l’index 50650078631 et le code de la révision [4892321](https://github.com/fraware/frontiere-institut-interet-public/tree/4892321c90de4c53802326482fa0ce3acf305e94). Les huit anciennes procédures dépendent toujours de fichiers expirés.
+La [collecte du 20 décembre 2026](https://github.com/fraware/frontiere-interet-public/actions/runs/50672343081) réunit les entrées et les résultats nécessaires au recalcul dans une archive. Les six [exécutions historiques](README.md#archives-et-reproduction) conservent leurs références d’origine. La collecte de décembre utilise le tirage de l’index 50650078631 et le code de la révision [4892321](https://github.com/fraware/frontiere-interet-public/tree/4892321c90de4c53802326482fa0ce3acf305e94). Les huit anciennes procédures dépendent toujours de fichiers expirés.
 
 | Traitement | Contrôle du nouveau relevé |
 | --- | --- |
@@ -205,4 +245,4 @@ Lancer la [procédure de reconstitution](../.github/workflows/reprise-acheteurs.
 
 ## Suivi du communiqué de sélection de l’ANR
 
-Le [contrôle du 20 décembre 2026](https://github.com/fraware/frontiere-institut-interet-public/actions/runs/50671862292) a retrouvé les six publications. Pour le communiqué de sélection, l’adresse initiale répondait par une erreur 404. La [page en français](https://anr.fr/fr/actus/details/news/science-avec-et-pour-la-societe-22-laureats-pour-co-construire-les-politiques-publiques-par-lexpe/) présente les quatre éléments attendus, à savoir le titre, la date, le programme et l’objet. Son empreinte éditoriale diffère de celle d’octobre. Le relevé conserve cette distinction et signale une modification à examiner. La liste officielle de sélection fait l’objet d’un contrôle séparé.
+Le [contrôle du 20 décembre 2026](https://github.com/fraware/frontiere-interet-public/actions/runs/50671862292) a retrouvé les six publications. Pour le communiqué de sélection, l’adresse initiale répondait par une erreur 404. La [page en français](https://anr.fr/fr/actus/details/news/science-avec-et-pour-la-societe-22-laureats-pour-co-construire-les-politiques-publiques-par-lexpe/) présente les quatre éléments attendus, à savoir le titre, la date, le programme et l’objet. Son empreinte éditoriale diffère de celle d’octobre. Le relevé conserve cette distinction et signale une modification à examiner. La liste officielle de sélection fait l’objet d’un contrôle séparé.

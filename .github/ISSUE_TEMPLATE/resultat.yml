@@ -9,7 +9,7 @@ body:
     id: reference
     attributes:
       label: Étude, version et identifiant précis
-      placeholder: "v0.6.0, citations.csv, JORFTEXT000055241874"
+      placeholder: "Atlas du 23 décembre 2026, Eau de Paris, FAC04"
     validations:
       required: true
   - type: textarea
